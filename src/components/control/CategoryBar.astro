@@ -86,7 +86,7 @@
     </a>
 
     <a
-      th:href="@{/archives}"
+      th:href="@{${site.routes.archivesUri}}"
       class="category-pill shrink-0 flex items-center gap-1.5 rounded-xl px-4 py-1.5 text-sm"
       data-category-name="__archive__"
       data-no-swup
@@ -118,7 +118,7 @@
     <div class="category-divider shrink-0" aria-hidden="true"></div>
 
     <a
-      th:href="@{/categories}"
+      th:href="@{${site.routes.categoriesUri}}"
       class="category-pill shrink-0 flex items-center gap-1 rounded-xl px-3 py-1.5 text-sm"
       data-category-name="__categories__"
       data-no-swup
@@ -480,6 +480,33 @@
     var liquid = bar.querySelector(".category-liquid");
     var scroll = bar.querySelector(".category-scroll");
     if (!track || !liquid) return;
+
+    /* 特殊 pill 的路由从自身 href 派生，跟随 site.routes 自定义前缀，勿硬编码；
+       模板里归档 / 全部分类两个 pill 的 th:href 已改为 site.routes.*，派生才拿得到真实前缀。
+       bar 位于 #swup-container 之外、DOM 跨页不变，故三个路径只需在初始化时取一次。 */
+    var homePill = bar.querySelector('.category-pill[data-category-name=""]');
+    var archivePill = bar.querySelector(
+      '.category-pill[data-category-name="__archive__"]',
+    );
+    var categoriesPill = bar.querySelector(
+      '.category-pill[data-category-name="__categories__"]',
+    );
+
+    function pillPathname(pill) {
+      if (!pill) return "";
+      try {
+        return (
+          new URL(pill.href, location.origin).pathname.replace(/\/+$/, "") ||
+          "/"
+        );
+      } catch (e) {
+        return "";
+      }
+    }
+
+    var homePath = pillPathname(homePill);
+    var archivePath = pillPathname(archivePill);
+    var categoriesPath = pillPathname(categoriesPill);
 
     /* ── 运动参数 ──────────────────────────────────────────────────────────
        液体 = 中心弹簧 + 宽度弹簧 + 速度拉伸（2026-11-13 二次换核）：
@@ -948,9 +975,12 @@
       currentUrl = currentUrl || new URL(window.location.href);
       var path = currentUrl.pathname.replace(/\/+$/, "") || "/";
       var params = currentUrl.searchParams;
-      var isHome = path === "/" || path === "";
-      var isArchives = path.startsWith("/archives");
-      var isCategories = path === "/categories";
+      var isHome = path === (homePath || "/");
+      // 特殊页路由从 pill 的 href 派生（跟随 site.routes 自定义前缀）
+      var isArchives =
+        !!archivePath &&
+        (path === archivePath || path.indexOf(archivePath + "/") === 0);
+      var isCategories = !!categoriesPath && path === categoriesPath;
       var activeCategory = params.get("category") || "";
 
       var targetName = null;
