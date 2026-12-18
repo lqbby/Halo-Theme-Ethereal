@@ -1,0 +1,49 @@
+---
+// 聊天室页面模板（Halo 自定义页面，自定义模板选「聊天室」）。
+// 消息存储复用 Comment Next 插件：本页即聊天室 target，页面下所有评论即「消息」。
+import MainGridLayout from "../layouts/MainGridLayout.astro";
+import Canonical from "../components/misc/Canonical.astro";
+import ChatRoom from "../components/chat/ChatRoom.svelte";
+---
+
+<MainGridLayout
+  title="${singlePage.spec.title + ' - ' + site.title}"
+  description="${singlePage.spec.title}"
+>
+  <Fragment slot="head">
+    <Canonical path="${singlePage.status.permalink}" />
+  </Fragment>
+
+  <div
+    class="chat-page"
+    th:data-page-name="${singlePage.metadata.name}"
+    th:data-admin-name="${theme.config?.extendPages?.chat?.adminName ?: 'LQBBY'}"
+    th:data-umami-base="${#strings.isEmpty(theme.config?.extendPages?.statistics?.umamiBaseUrl) ? 'https://umami.lqbby.com:1443' : theme.config?.extendPages?.statistics?.umamiBaseUrl}"
+    th:data-umami-share="${theme.config?.extendPages?.statistics?.umamiShare == null ? '' : #strings.trim(theme.config?.extendPages?.statistics?.umamiShare)}"
+  >
+    <h1 class="chat-title" th:text="${singlePage.spec.title}">聊天室</h1>
+    <p class="chat-sub">
+      本站聊天室 · 消息由评论组件承载，发送后需遵守社区规范
+    </p>
+    <ChatRoom client:load />
+  </div>
+</MainGridLayout>
+
+<style is:global>
+  .chat-page {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 0.5rem 0 2.5rem;
+  }
+  .chat-title {
+    font-size: 1.6rem;
+    font-weight: 700;
+    margin: 0 0 0.25rem;
+    color: var(--deep-text);
+  }
+  .chat-sub {
+    font-size: 0.85rem;
+    color: var(--deep-text, #888);
+    margin: 0 0 1.1rem;
+  }
+</style>

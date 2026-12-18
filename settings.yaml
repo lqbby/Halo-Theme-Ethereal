@@ -3127,6 +3127,16 @@ spec:
                       value: ""
                       help: "图标底色与进度条颜色，留空使用主题色"
         - $formkit: group
+          name: chat
+          label: 聊天室页面
+          help: "聊天室页面的自定义配置（需在「页面」中创建页面并选「聊天室」模板）"
+          children:
+            - $formkit: text
+              name: adminName
+              label: 站长昵称
+              value: "LQBBY"
+              help: "该昵称的发言会显示「站长」勋章；Comment Next 未返回 admin 角色时的兜底判断"
+        - $formkit: group
           name: statistics
           label: 数据看板页面
           help: "请先在「页面 → 自定义页面」中创建「数据看板」页面（模板选「数据看板」）。流量类面板走 Umami 公开分享数据：先在 Umami 后台为站点开启「分享」并把分享链接填到下方，留空时对应面板只显示未配置占位、页面照常打开。旧版 siteCharts / umami / github 三个开关已被下方逐面板开关替代，历史值保留在配置里但不再生效。"
