@@ -394,7 +394,21 @@ spec:
               name: logo
               label: 菜单栏 Logo
               value: ""
-              help: "自定义菜单栏左侧 Logo 图片，留空使用主题默认图标。建议上传透明背景图片（高度约 28px），会等比缩放显示"
+              help: "自定义菜单栏左侧 Logo 图片，留空使用主题默认图标。建议上传透明背景图片，按下方「Logo 高度」等比缩放显示"
+            - $formkit: attachment
+              name: logoDark
+              label: 深色模式 Logo
+              value: ""
+              help: "深色模式下替换菜单栏 Logo，需先配置上方 Logo，留空则沿用上方 Logo"
+            - $formkit: number
+              name: logoHeight
+              label: Logo 高度
+              value: 28
+              min: 20
+              max: 52
+              step: 1
+              validation: "min:20|max:52"
+              help: "菜单栏 Logo 的显示高度（20~52 px），宽度等比缩放；移动端抽屉菜单头部不跟随"
             - $formkit: switch
               name: showTitle
               id: mobileMenu_showTitle
@@ -4185,7 +4199,7 @@ spec:
               min: 0
               max: 2000
               step: 50
-              help: "建议 300-800，设为 0 则使用原图不压缩。原图宽度不足时仅支持缩小"
+              help: "建议 300-800，0 = 原图不压缩。400/800 两档按屏幕自适应选择，本项超过 800 时追加为顶档；原图不足时仅支持缩小"
             - $formkit: number
               name: article_image_width
               if: "$get(image_processing_provider).value !== 'none'"

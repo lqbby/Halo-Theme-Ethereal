@@ -380,9 +380,9 @@ if (!guardOnce("navbar-panel-toggle")) {
   );
 })();
 // 导航栏「顶部透明、下滑玻璃」：滚动超过阈值后给 <html> 挂 .navbar-scrolled，
-// 样式由 components.css 的全屏模式段消费（仅在「全屏模式 + 首页 + 高级材质」下
-// 生效，其余情况该状态类无视觉效果）。rAF 节流；换页过渡（Swup 的 is-changing /
-// is-animating）期间保持现状，避免导航栏背景闪烁
+// 样式由 components.css 的全屏模式段消费（仅在「全屏模式 + 首页」下生效，高级材质
+// 开启/关闭各有一套；其余情况该状态类无视觉效果）。rAF 节流；换页过渡（Swup 的
+// is-changing / is-animating）期间保持现状，避免导航栏背景闪烁
 if (!window.__navbarScrollGlassBound) {
   window.__navbarScrollGlassBound = true;
 

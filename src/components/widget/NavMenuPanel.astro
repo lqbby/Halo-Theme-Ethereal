@@ -131,12 +131,13 @@ import SiteLogo from "../SiteLogo.astro";
   </div>
 </div>
 
-<!-- 手风琴模式（默认，layout.mobileMenu.style = accordion 或未配置） -->
+<!-- 手风琴模式（默认，layout.mobileMenu.style = accordion 或未配置）：
+     宽度按内容自适应，见 components.css 的 #nav-menu-panel.float-panel -->
 <div
   th:unless="${theme.config?.layout?.mobileMenu?.style == 'drawer'}"
   id="nav-menu-panel"
   th:with="menu = ${not #strings.isEmpty(theme.config?.layout?.mobileMenu?.menu) ? menuFinder.getByName(theme.config?.layout?.mobileMenu?.menu) : menuFinder.getPrimary()}"
-  class="float-panel float-panel-closed fixed right-4 px-2 py-2 w-48"
+  class="float-panel float-panel-closed fixed right-4 px-2 py-2"
 >
   <div class="contents" th:if="${menu != null}">
     <div
@@ -145,14 +146,17 @@ import SiteLogo from "../SiteLogo.astro";
     >
       <!-- 整行展开：魔改开关 mods.menuFullRowExpand 开启时给行加 menu-row-expand，
            点击整行任意位置即展开/收起（navbar.ts 事件委托处理），父项链接不再跳转 -->
+      <!-- 高亮与按压内凹都挂在整行容器上（文字 + 右侧箭头按钮一起响应），挂在
+           <a> 上会让箭头段留白；group 也随之上移，悬停箭头时文字同步变主题色。
+           scale 取 0.97，与抽屉 .nav-drawer-link 同参 -->
       <div
-        class="flex items-center"
+        class="group flex items-center rounded-lg transition hover:bg-(--btn-plain-bg-hover) active:scale-[0.97] active:bg-(--btn-plain-bg-active)"
         th:classappend="${(theme.config?.mods?.enable == null ? true : theme.config?.mods?.enable) and theme.config?.mods?.menuFullRowExpand and menuItem.children != null and !#lists.isEmpty(menuItem.children) ? ' menu-row-expand cursor-pointer' : ''}"
       >
         <a
           th:href="@{${menuItem.status.href}}"
           th:target="${menuItem.spec.target?.value}"
-          class="group flex-1 flex items-center justify-between gap-3 rounded-lg py-3 pl-3 pr-1 transition hover:bg-(--btn-plain-bg-hover) active:bg-(--btn-plain-bg-active)"
+          class="flex-1 flex items-center justify-between gap-3 py-3 pl-3 pr-1"
         >
           <span class="flex min-w-0 items-center gap-2">
             <span
@@ -203,7 +207,7 @@ import SiteLogo from "../SiteLogo.astro";
           th:with="childIcon = ${#annotations.get(childItem, 'icon')}"
           th:href="@{${childItem.status.href}}"
           th:target="${childItem.spec.target?.value}"
-          class="group flex items-center justify-between gap-3 rounded-lg py-3 pl-3 pr-1 transition hover:bg-(--btn-plain-bg-hover) active:bg-(--btn-plain-bg-active)"
+          class="group flex items-center justify-between gap-3 rounded-lg py-3 pl-3 pr-1 transition hover:bg-(--btn-plain-bg-hover) active:scale-[0.97] active:bg-(--btn-plain-bg-active)"
         >
           <span class="flex min-w-0 items-center gap-2">
             <span

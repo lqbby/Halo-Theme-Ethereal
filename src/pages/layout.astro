@@ -175,13 +175,14 @@ const contentSlot = `<th:block th:replace="\${content}" />`;
     <!-- 刷新自恢复（v1.7.30）：与 src/layouts/Layout.astro 同款（两外壳约定）。
          本壳不加载 app.ts（无位置记录器）⇒ 一般无保存值、直接放行走原生；
          保留脚本以覆盖未来两壳共享记录器的场景，并保持一致的行为边界。 -->
-<ReloadRestore />
+    <ReloadRestore />
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="author" th:content="${theme.config?.sidebar?.profile?.name}" />
     <meta property="og:site_name" th:content="${site.title}" />
-    <title th:text="${site.title}"></title>
-    <link rel="icon" th:href="${site.favicon}" />
+    <!-- 契约：调用方经 head 传标题时由其提供；本布局仅在 head 为空时输出站点标题 -->
+    <title th:if="${head == null}" th:text="${site.title}"></title>
+    <!-- favicon 由 Halo 注入，主题不输出（避免与注入重复） -->
 
     <Fragment set:html={themeSettingScript} />
     <script th:inline="javascript">

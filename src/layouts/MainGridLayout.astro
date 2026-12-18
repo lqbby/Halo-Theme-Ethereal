@@ -32,6 +32,7 @@ import { assetVersion } from "../utils/asset-version";
 interface Props {
   title?: string;
   description?: string;
+  descriptionShowIfExpr?: string;
   setOGTypeArticle?: boolean;
   isHomePage?: boolean;
   showToc?: boolean;
@@ -40,6 +41,7 @@ interface Props {
 const {
   title,
   description,
+  descriptionShowIfExpr,
   setOGTypeArticle = false,
   isHomePage = false,
   showToc = false,
@@ -191,6 +193,7 @@ const {
 <Layout
   title={title}
   description={description}
+  descriptionShowIfExpr={descriptionShowIfExpr}
   setOGTypeArticle={setOGTypeArticle}
   isHomePage={isHomePage}
 >
