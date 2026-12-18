@@ -37,7 +37,7 @@ const style = Astro.props.style || undefined;
       <!-- 文章数 -->
       <a
         th:if="${widget?.show_posts != false}"
-        th:href="@{/archives}"
+        th:href="@{${site.routes.archivesUri}}"
         class="group flex items-center justify-between rounded-lg px-3 py-2 transition-all hover:bg-(--btn-plain-bg-hover) hover:pl-4 active:bg-(--btn-plain-bg-active)"
       >
         <div class="flex items-center gap-2.5">
@@ -58,7 +58,7 @@ const style = Astro.props.style || undefined;
       <!-- 分类数 -->
       <a
         th:if="${widget?.show_categories != false}"
-        th:href="@{/categories}"
+        th:href="@{${site.routes.categoriesUri}}"
         class="group flex items-center justify-between rounded-lg px-3 py-2 transition-all hover:bg-(--btn-plain-bg-hover) hover:pl-4 active:bg-(--btn-plain-bg-active)"
       >
         <div class="flex items-center gap-2.5">
@@ -79,7 +79,7 @@ const style = Astro.props.style || undefined;
       <!-- 标签数 -->
       <a
         th:if="${widget?.show_tags != false}"
-        th:href="@{/tags}"
+        th:href="@{${site.routes.tagsUri}}"
         class="group flex items-center justify-between rounded-lg px-3 py-2 transition-all hover:bg-(--btn-plain-bg-hover) hover:pl-4 active:bg-(--btn-plain-bg-active)"
       >
         <div class="flex items-center gap-2.5">
@@ -423,11 +423,7 @@ const style = Astro.props.style || undefined;
         // 同时覆盖已在线上写下的老格式缓存（无 wordsSkipped 标记），
         // 只认标记会让这批缓存继续毒化 24 小时；该项仍关闭时缓存照常
         // 用（只取最后活动），不触发全量重拉。
-        if (
-          stats.totalWords === null &&
-          !stats.wordsFromServer &&
-          wordsEl0
-        )
+        if (stats.totalWords === null && !stats.wordsFromServer && wordsEl0)
           return false;
         if (typeof stats.wordsFromServer === "boolean") {
           return !(stats.wordsFromServer && !serverHasWords);

@@ -39,6 +39,8 @@ import "../styles/markdown.css";
 import "../styles/transition.css";
 import "../styles/speed.css";
 import "../styles/scrollbar.css";
+// 插件页也渲染导航栏（含账户面板），面板样式必须一起引入
+import "../styles/user-panel.css";
 import ReloadRestore from "../components/misc/ReloadRestore.astro";
 import { assetVersion } from "../utils/asset-version";
 
@@ -179,7 +181,11 @@ const contentSlot = `<th:block th:replace="\${content}" />`;
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="author" th:content="${theme.config?.sidebar?.profile?.name}" />
-    <meta property="og:site_name" th:content="${site.title}" />
+    <meta
+      property="og:site_name"
+      th:content="${site.title}"
+      th:if="${theme.config?.misc?.seo?.enable_metadata != false}"
+    />
     <!-- 契约：调用方经 head 传标题时由其提供；本布局仅在 head 为空时输出站点标题 -->
     <title th:if="${head == null}" th:text="${site.title}"></title>
     <!-- favicon 由 Halo 注入，主题不输出（避免与注入重复） -->

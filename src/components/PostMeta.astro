@@ -5,6 +5,8 @@ interface Props {
   hideUpdateDate?: boolean;
   hideDate?: boolean;
   hideTags?: boolean;
+  /** 仅文章页头部使用：在元数据中展示可点击的作者名，列表卡片不传 */
+  showAuthor?: boolean;
 }
 
 const {
@@ -12,6 +14,7 @@ const {
   hideUpdateDate = false,
   hideDate = false,
   hideTags = false,
+  showAuthor = false,
 } = Astro.props;
 const className = Astro.props.class;
 // 标签可见性：完全隐藏 / 仅桌面端显示 / 始终显示
@@ -36,6 +39,26 @@ const tagWrapClass = hideTags
     <span class="icon-[material-symbols--pinboard] text-xl leading-none"></span>
     <span class="text-sm leading-none">置顶</span>
   </div>
+
+  {
+    showAuthor && (
+      <div
+        class="flex items-center"
+        th:if="${post.owner != null and not #strings.isEmpty(post.owner.displayName)}"
+      >
+        <div class="meta-icon">
+          <span class="icon-[material-symbols--person-outline-rounded] text-xl" />
+        </div>
+        <a
+          th:href="@{${post.owner.permalink}}"
+          class="link-lg whitespace-nowrap text-sm font-medium text-50 transition hover:text-(--primary) active:scale-95 dark:hover:text-(--primary)"
+          th:text="${post.owner.displayName}"
+        >
+          Author
+        </a>
+      </div>
+    )
+  }
 
   <div class="flex items-center" hidden={hideDate}>
     <div class="meta-icon">

@@ -10,7 +10,7 @@ import PageHeader from "../components/control/PageHeader.astro";
 >
   <Fragment slot="head">
     <!-- SEO：canonical（解决带/不带尾斜杠的重复内容） -->
-    <Canonical path="/tags" />
+    <Canonical path="${site.routes.tagsUri}" />
   </Fragment>
   <!-- 页面 <title> 由 Layout.astro 统一输出，此处不再重复定义 -->
   <h1 class="sr-only" th:text="#{page.tags.title}">标签</h1>

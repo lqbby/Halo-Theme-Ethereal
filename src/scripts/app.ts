@@ -17,6 +17,7 @@ import "../styles/scrollbar.css";
 import "../styles/external-link-modal.css";
 import "../styles/link-apply-modal.css";
 import "../styles/profile-status.css";
+import "../styles/user-panel.css";
 
 // ── 第三方 ──
 import "overlayscrollbars/styles/overlayscrollbars.css";
@@ -578,7 +579,8 @@ function initCustomScrollbar() {
               if (!target) return;
               const rec = infiniteAnims.find(
                 (r) =>
-                  r.el === target && r.name === (a as CSSAnimation).animationName,
+                  r.el === target &&
+                  r.name === (a as CSSAnimation).animationName,
               );
               if (!rec) return;
               const dur =
@@ -592,7 +594,8 @@ function initCustomScrollbar() {
                 const alt =
                   timing.direction === "alternate" ||
                   timing.direction === "alternate-reverse";
-                a.currentTime = alt && cycles % 2 === 1 ? dur - (t % dur) : t % dur;
+                a.currentTime =
+                  alt && cycles % 2 === 1 ? dur - (t % dur) : t % dur;
               }
             } catch {
               /* ignore */

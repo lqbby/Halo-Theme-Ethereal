@@ -1,0 +1,37 @@
+---
+import PostList from "../components/PostList.astro";
+import PageHeader from "../components/control/PageHeader.astro";
+import MainGridLayout from "../layouts/MainGridLayout.astro";
+import Canonical from "../components/misc/Canonical.astro";
+---
+
+<MainGridLayout
+  title="|#{page.author.title(${author.spec.displayName})} - ${site.title}|"
+  description="#{page.author.description(${site.title}, ${author.spec.displayName})}"
+>
+  <Fragment slot="head">
+    <!-- SEO：canonical（解决带/不带尾斜杠的重复内容） -->
+    <Canonical path="${author.status.permalink}" />
+  </Fragment>
+  <!-- 页面 <title> 由 Layout.astro 统一输出，此处不再重复定义 -->
+  <!-- 头部卡：新版页头（modern，含图标水印） -->
+  <div class="card-base page-head-card onload-animation mb-4">
+    <PageHeader
+      containerClass=""
+      titleExpr="${author.spec.displayName}"
+      title="作者"
+      descriptionExpr="${author.spec.bio}"
+      iconClass="icon-[material-symbols--person-outline-rounded]"
+      eyebrow="AUTHOR"
+      stats={[
+        {
+          valueExpr: "${posts.total}",
+          value: "0",
+          labelExpr: "#{common.stat.posts}",
+          label: "文章",
+        },
+      ]}
+    />
+  </div>
+  <PostList />
+</MainGridLayout>

@@ -68,4 +68,9 @@ const withAttr = "p=" + (isExpr ? p : "'" + p + "'");
 const hrefAttr = "${site.url + p}";
 ---
 
-<link rel="canonical" th:with={withAttr} th:href={hrefAttr} />
+<link
+  rel="canonical"
+  th:with={withAttr}
+  th:href={hrefAttr}
+  th:if="${theme.config?.misc?.seo?.enable_metadata != false}"
+/>

@@ -459,6 +459,12 @@ spec:
                 - label: 始终展开
                   value: always
             - $formkit: switch
+              name: enable_user_panel
+              id: enable_user_panel
+              label: 登录面板
+              value: true
+              help: "开启后在菜单栏显示登录入口，关闭则隐藏"
+            - $formkit: switch
               name: enable_change_language
               id: enable_change_language
               label: 语言切换
@@ -4230,3 +4236,68 @@ spec:
               max: 512
               step: 32
               help: "头像图片的缩放宽度（px）。设为 0 则使用原图不压缩。建议值：512"
+    - group: misc
+      label: 杂项设置
+      formSchema:
+        - $formkit: group
+          name: auth
+          label: 认证设置
+          value:
+            loginPage: theme
+            asideContent: characters
+            asideImage: ""
+            asideHtml: ""
+          children:
+            - $formkit: select
+              name: loginPage
+              id: login_page
+              label: 登录界面
+              value: theme
+              options:
+                - label: 主题认证界面
+                  value: theme
+                - label: Halo 默认
+                  value: halo
+            - $formkit: select
+              name: asideContent
+              id: auth_aside_content
+              key: asideContent
+              preserve: true
+              if: "$get(login_page).value === 'theme'"
+              label: 左侧视觉区
+              value: characters
+              options:
+                - label: 字符动画（默认）
+                  value: characters
+                - label: 自定义图片
+                  value: image
+                - label: 自定义 HTML
+                  value: html
+              help: "自定义图片与自定义 HTML 将完全接管左栏"
+            - $formkit: attachment
+              name: asideImage
+              key: asideImage
+              preserve: true
+              if: "$get(login_page).value === 'theme' && $get(auth_aside_content).value === 'image'"
+              label: 左栏图片
+              value: ""
+              accepts:
+                - "image/*"
+              help: "铺满左栏并居中裁剪，建议竖图 3:4，支持 GIF/WebP 动图；留空则回到字符动画"
+            - $formkit: textarea
+              name: asideHtml
+              key: asideHtml
+              preserve: true
+              if: "$get(login_page).value === 'theme' && $get(auth_aside_content).value === 'html'"
+              label: 左栏 HTML
+              value: ""
+              help: "原样输出，完全接管左栏；留空则回到字符动画"
+        - $formkit: group
+          name: seo
+          label: SEO 设置
+          children:
+            - $formkit: switch
+              name: enable_metadata
+              label: 输出 canonical 与社交分享标签
+              value: true
+              help: "关闭后不再输出 canonical 与 Open Graph 标签；已通过插件提供同类标签的站点可关闭本项避免重复"

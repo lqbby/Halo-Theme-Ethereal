@@ -13,7 +13,7 @@
 
     <!-- 主题认证界面模式：自定义样式 -->
     <th:block
-      th:unless="${theme.config?.auth?.loginPage != null && theme.config?.auth?.loginPage == 'halo'}"
+      th:unless="${theme.config?.misc?.auth?.loginPage != null && theme.config?.misc?.auth?.loginPage == 'halo'}"
     >
       <style>
         :root {
@@ -175,6 +175,36 @@
           border-radius: 50%;
           filter: blur(100px);
           z-index: 0;
+        }
+
+        /* ---- 自定义左栏（图片 / HTML） ----
+           两种模式都不渲染 logo、角色与版权，内边距随之撤掉，内容尺寸交给图片或用户自行决定 */
+        .auth-aside.aside-media,
+        .auth-aside.aside-html {
+          padding: 0;
+        }
+        /* 图片铺满时撤掉网格底纹与柔光斑，否则会叠在图上发脏；
+           HTML 模式保留底色与网格作为画布，由用户内容自行覆盖 */
+        .auth-aside.aside-media {
+          background-image: none;
+        }
+        .auth-aside.aside-media::before,
+        .auth-aside.aside-media::after {
+          display: none;
+        }
+        .aside-media-img {
+          position: absolute;
+          inset: 0;
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+        }
+        .aside-custom {
+          position: relative;
+          z-index: 10;
+          width: 100%;
+          height: 100%;
+          overflow: auto;
         }
 
         .aside-top {
@@ -702,13 +732,13 @@
 
     <!-- Halo默认模式：加载 Halo 自带 CSS + JS -->
     <th:block
-      th:if="${theme.config?.auth?.loginPage != null && theme.config?.auth?.loginPage == 'halo'}"
+      th:if="${theme.config?.misc?.auth?.loginPage != null && theme.config?.misc?.auth?.loginPage == 'halo'}"
     >
       <th:block th:replace="~{gateway_fragments/common::basicStaticResources}"></th:block>
     </th:block>
     <!-- 主题模式：只加载 JS，样式由上方 <style> 提供 -->
     <th:block
-      th:unless="${theme.config?.auth?.loginPage != null && theme.config?.auth?.loginPage == 'halo'}"
+      th:unless="${theme.config?.misc?.auth?.loginPage != null && theme.config?.misc?.auth?.loginPage == 'halo'}"
     >
       <th:block th:replace="~{gateway_fragments/common::basicScriptResources}"></th:block>
     </th:block>
@@ -722,11 +752,31 @@
   <body>
     <!-- 主题认证界面 -->
     <th:block
-      th:unless="${theme.config?.auth?.loginPage != null && theme.config?.auth?.loginPage == 'halo'}"
+      th:unless="${theme.config?.misc?.auth?.loginPage != null && theme.config?.misc?.auth?.loginPage == 'halo'}"
     >
       <div class="auth-shell">
-        <!-- 左栏：动画角色面板 -->
-        <aside class="auth-aside">
+        <!-- 左栏：默认渲染角色动画，可由后台替换为自定义图片或自定义 HTML。
+             asideMode 已把「内容是否填写」并入判定，留空时回落 characters，避免左栏一片空白 -->
+        <aside
+          class="auth-aside"
+          th:with="asideMode=${theme.config?.misc?.auth?.asideContent == 'image' and !#strings.isEmpty(theme.config?.misc?.auth?.asideImage) ? 'image' : (theme.config?.misc?.auth?.asideContent == 'html' and !#strings.isEmpty(theme.config?.misc?.auth?.asideHtml) ? 'html' : 'characters')}"
+          th:classappend="${asideMode == 'image' ? 'aside-media' : (asideMode == 'html' ? 'aside-html' : '')}"
+        >
+          <!-- 自定义图片：铺满左栏，比例不一致时以中心为基准裁剪 -->
+          <img
+            th:if="${asideMode == 'image'}"
+            class="aside-media-img"
+            th:src="${theme.config?.misc?.auth?.asideImage}"
+            alt=""
+            decoding="async"
+          />
+          <!-- 自定义 HTML：原样输出，完全接管左栏 -->
+          <div
+            th:if="${asideMode == 'html'}"
+            class="aside-custom"
+            th:utext="${theme.config?.misc?.auth?.asideHtml}"
+          ></div>
+          <th:block th:if="${asideMode == 'characters'}">
           <div class="aside-top">
             <img
               class="aside-logo"
@@ -783,6 +833,7 @@
           <div class="aside-bottom">
             <span th:text="'© ' + ${site.title}">© Ethereal</span>
           </div>
+          </th:block>
         </aside>
 
         <!-- 右栏：Halo 注入的认证表单 -->
@@ -1261,7 +1312,7 @@
 
     <!-- Halo 默认认证界面 -->
     <th:block
-      th:if="${theme.config?.auth?.loginPage != null && theme.config?.auth?.loginPage == 'halo'}"
+      th:if="${theme.config?.misc?.auth?.loginPage != null && theme.config?.misc?.auth?.loginPage == 'halo'}"
     >
       <th:block th:replace="${body}" />
     </th:block>

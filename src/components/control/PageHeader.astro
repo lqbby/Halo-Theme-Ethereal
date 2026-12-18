@@ -31,6 +31,8 @@ interface Props {
   containerClass: string;
   titleExpr?: string;
   title?: string;
+  descriptionExpr?: string;
+  description?: string;
   iconClass: string;
   /** 英文大写眉题：静态设计词（如 ARCHIVES / MOMENTS），不走 i18n */
   eyebrow?: string;
@@ -41,10 +43,15 @@ const {
   containerClass,
   titleExpr,
   title = "",
+  descriptionExpr,
+  description = "",
   iconClass,
   eyebrow,
   stats,
 } = Astro.props;
+
+// th:if 里要裸表达式：剥掉 ${...} 外壳再交给 #strings.isEmpty
+const inner = (expr: string) => expr.replace(/^\$\{/, "").replace(/\}$/, "");
 
 // 右侧区（统计片 + 动作槽）是否有内容渲染：都没有时整个右区不输出
 const hasRight = Astro.slots.has("right");
@@ -80,5 +87,17 @@ const hasRight = Astro.slots.has("right");
       ) : null
     }
   </div>
+  <!-- 简介必须在标题行之外：留在左列会把统计片顶到简介底部，与标题错位 -->
+  {
+    descriptionExpr && (
+      <p
+        class="mt-2.5 max-w-[46rem] text-sm leading-relaxed text-75"
+        th:if={`\${not #strings.isEmpty(${inner(descriptionExpr)})}`}
+        th:text={descriptionExpr}
+      >
+        {description}
+      </p>
+    )
+  }
   <span class={`ph-watermark ${iconClass}`} aria-hidden="true"></span>
 </div>

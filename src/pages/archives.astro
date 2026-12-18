@@ -37,7 +37,7 @@ import { assetVersion } from "../utils/asset-version";
 const postMatchRow = `(#lists.isEmpty(param.category) and #lists.isEmpty(param.uncategorized)) or (not #lists.isEmpty(param.category) and ((post.categories != null and #lists.contains(post.categories.![spec.slug], param.category[0])) or #lists.contains(post.spec.categories, param.category[0]))) or (#lists.isEmpty(param.category) and not #lists.isEmpty(param.uncategorized) and ((post.categories == null or #lists.isEmpty(post.categories)) and (post.spec.categories == null or #lists.isEmpty(post.spec.categories))))`;
 // 页头总数走 postFinder 全量口径（CategoryBar 先例）：\${archives} 按文章分页，
 // 对 archives.items（仅当前页）求和会让「共 N 篇」恒等于第一页之和、与全站总数不符。
-const topWith = `totalPosts=\${postFinder.list({page: 1, size: 1}).total},filterActive=\${not #lists.isEmpty(param.category) or not #lists.isEmpty(param.uncategorized)}`;
+const topWith = `totalPosts=\${postFinder.list({page: 1, size: 1}).total},filterActive=\${not #lists.isEmpty(param.category) or not #lists.isEmpty(param.uncategorized)},allCategories=\${categoryFinder.listAll()}`;
 // 年份计数判空口径：months 为 null/空、单月 posts 为 null 时
 // 投影 posts.size() 会抛错整页 500，原表达式三处都没防。
 const yearCountThWith = `postCount=\${archive.months == null or #lists.isEmpty(archive.months) ? 0 : (#aggregates.sum(archive.months.![posts == null ? 0 : posts.size()]) ?: 0)}`;
@@ -48,8 +48,8 @@ const yearCountThWith = `postCount=\${archive.months == null or #lists.isEmpty(a
   description="#{page.archives.description(${site.title})}"
 >
   <Fragment slot="head">
-    <!-- SEO：canonical（解决带/不带尾斜杠的重复内容） -->
-    <Canonical path="/archives" />
+    <!-- SEO：canonical（解决带/不带尾斜杠的重复内容；跟随 site.routes 自定义前缀） -->
+    <Canonical path="${site.routes.archivesUri}" />
   </Fragment>
   <!-- 页面 <title> 由 Layout.astro 统一输出，此处不再重复定义 -->
   <div th:remove="tag" th:with={topWith}>
@@ -85,20 +85,21 @@ const yearCountThWith = `postCount=\${archive.months == null or #lists.isEmpty(a
           <span class="seg-thumb" aria-hidden="true"></span>
           <FilterTabs
             segmented
-            showIfExpr="${not #lists.isEmpty(categoryFinder.listAll())}"
-            allHrefExpr="@{/archives}"
+            showIfExpr="${not #lists.isEmpty(allCategories)}"
+            allHrefExpr="@{${site.routes.archivesUri}}"
             allActiveExpr="#lists.isEmpty(param.category) and #lists.isEmpty(param.uncategorized)"
             countClass="archive-cat-count ml-1 text-30"
-            eachExpr="category : ${categoryFinder.listAll()}"
+            eachExpr="category : ${allCategories}"
             tabTemplate={{
-              hrefExpr: "@{/archives(category=${category.spec.slug})}",
+              hrefExpr:
+                "${site.routes.archivesUri + '?category=' + category.spec.slug}",
               activeExpr: "#lists.contains(param.category, category.spec.slug)",
               labelExpr: "${category.spec.displayName}",
               countExpr: "${category.postCount}",
             }}
           />
           <FilterTab
-            hrefExpr="@{/archives?uncategorized}"
+            hrefExpr="${site.routes.archivesUri + '?uncategorized'}"
             activeExpr="not #lists.isEmpty(param.uncategorized)"
             labelExpr="#{page.archives.uncategorized}"
             label="未分类"
@@ -303,6 +304,9 @@ const yearCountThWith = `postCount=\${archive.months == null or #lists.isEmpty(a
         p = p.replace(/\/+$/, "").replace(/\/page\/\d+$/, "");
         return p || "/archives";
       }
+      // 首次执行时记下归档根路径（含自定义路由前缀）；popstate 回到归档页时
+      // 用归一化后的路径与它比较，避免仍在本页却整页刷新
+      var ARCHIVE_ROOT = archiveBasePath();
       function totalPages() {
         var box = document.getElementById("archive-list");
         var n = box
@@ -709,7 +713,7 @@ const yearCountThWith = `postCount=\${archive.months == null or #lists.isEmpty(a
       if (!window.__etherealArchivePopstateBound) {
         window.__etherealArchivePopstateBound = true;
         window.addEventListener("popstate", function () {
-          if (window.location.pathname.replace(/\/+$/, "") === "/archives") {
+          if (archiveBasePath() === ARCHIVE_ROOT) {
             var load = window.__etherealArchiveLoad;
             if (load) load(window.location.href);
           } else {
