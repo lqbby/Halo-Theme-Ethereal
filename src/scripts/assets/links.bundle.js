@@ -764,3 +764,35 @@ import { t } from "../../utils/i18n";
   // 换页后重置（SwupScriptsPlugin 会重执行本脚本，但已被 guardOnce 拦下 ⇒ 靠此监听每次重新应用）
   document.addEventListener("astro:after-swap", reset);
 })();
+
+// 页头「申请友链」锚点钮：平滑滚到申请流程卡片顶部。
+// 捕获阶段拦截：Swup 的点击委托挂在 document 冒泡阶段且按元素顶边滚动（不认偏移），
+// 不拦住会被它再滚一次并压到固定导航栏下方。（上游 2419fc3）
+(function () {
+  if (window.__linkApplyAnchorBound) return;
+  window.__linkApplyAnchorBound = true;
+
+  // 与 moment.astro 的 #comment 落位同口径：导航栏 4.5rem + 1.5rem 留白
+  var NAV_OFFSET = 6 * 16;
+
+  document.addEventListener(
+    "click",
+    function (e) {
+      var target = e.target;
+      if (!(target instanceof Element)) return;
+      if (!target.closest("#link-apply-anchor")) return;
+      var flow = document.getElementById("link-apply-flow");
+      if (!flow) return;
+      e.preventDefault();
+      e.stopPropagation();
+      window.scrollTo({
+        top: Math.max(
+          0,
+          flow.getBoundingClientRect().top + window.scrollY - NAV_OFFSET,
+        ),
+        behavior: "smooth",
+      });
+    },
+    true,
+  );
+})();

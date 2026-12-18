@@ -196,6 +196,20 @@ import { assetVersion } from "../utils/asset-version";
           >随机访问</span
         >
       </button>
+      <!-- 页头申请友链入口：显隐条件与下方 #link-apply-btn 同步；点击锚点滚到
+           申请流程卡片（行为见 links.bundle.js 的 apply-anchor IIFE）。 -->
+      <a
+        th:if="${theme.config?.links?.features?.enable_apply_btn != false and linkApplicationEnabled == true}"
+        id="link-apply-anchor"
+        href="#link-apply-flow"
+        class="act-outline group w-fit active:scale-95"
+        title="申请友链"
+        th:title="#{page.links.applyTitle}"
+        slot="right"
+      >
+        <span class="icon-[material-symbols--rocket-launch-rounded] text-base"></span>
+        <span th:text="#{page.links.applyButton}">申请友链</span>
+      </a>
     </PageHeader>
 
     <div class="px-6 pb-5 md:px-9" th:if="${not #lists.isEmpty(groups)}">
@@ -498,6 +512,7 @@ import { assetVersion } from "../utils/asset-version";
         th:with="applySteps=${theme.config?.links?.['applyFlow']?.applySteps}"
       >
         <div
+          id="link-apply-flow"
           class="flex flex-col rounded-xl border p-4 pb-3"
           style="border-color: color-mix(in oklab, var(--primary) 18%, transparent)"
         >

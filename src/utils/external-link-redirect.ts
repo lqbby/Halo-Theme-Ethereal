@@ -2,6 +2,7 @@
 import { getThemeConfig } from "./theme-config";
 import { copyText } from "./clipboard";
 import { lockPageScroll, unlockPageScroll } from "./scroll-lock";
+import { splitGraphemes } from "./text-graphemes";
 // #7：i18n 统一到 src/utils/i18n（与 Layout 注入的 __etherealI18n 同源同义，
 // 直接读 window.i18nResources，不依赖全局助手已注入）
 import { t } from "./i18n";
@@ -217,8 +218,9 @@ function createOrUpdateModal(targetUrl: string) {
     typeof rawAvatar === "string" && /^https?:\/\//i.test(rawAvatar)
       ? rawAvatar
       : "";
+  const urlChars = splitGraphemes(targetUrl);
   const displayUrl =
-    targetUrl.length > 70 ? targetUrl.slice(0, 70) + "..." : targetUrl;
+    urlChars.length > 70 ? urlChars.slice(0, 70).join("") + "..." : targetUrl;
 
   let siteName = "";
   try {

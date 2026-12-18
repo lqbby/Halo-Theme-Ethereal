@@ -140,8 +140,6 @@ const className = Astro.props.class;
     var widgetRoot =
       (document.currentScript && document.currentScript.parentElement) ||
       document;
-    var hitokotoBound = false;
-
     function getCachedData(key) {
       try {
         var raw = sessionStorage.getItem(key);
@@ -159,6 +157,9 @@ const className = Astro.props.class;
     function initHitokoto() {
       var card = widgetRoot.querySelector("#hitokotoCard");
       if (!card) return;
+      // 侧栏 DOM 跨页保留，但 Swup 换页会重执行本脚本：按节点标记保证只初始化一次
+      if (card.dataset.hitokotoInit === "true") return;
+      card.dataset.hitokotoInit = "true";
 
       var textEl = widgetRoot.querySelector("#hitokotoText");
       var authorEl = widgetRoot.querySelector("#hitokotoAuthor");
@@ -173,8 +174,11 @@ const className = Astro.props.class;
       var fallbackSource =
         card.getAttribute("data-fallback-source") || "楠南NanNan";
 
-      // 缓存按 API 区分，避免更换 API 后读到旧缓存
-      var CACHE_KEY = "hitokoto_cache_" + encodeURIComponent(API);
+      // 外部接口线路抖动常见，5s 过紧易误回退默认文案
+      var REQUEST_TIMEOUT_MS = 10000;
+
+      // 按 API 区分且只存成功结果；v2 键避开可能已缓存兜底文案的旧键
+      var CACHE_KEY = "hitokoto_cache_v2_" + encodeURIComponent(API);
 
       function fetchHitokoto() {
         // AbortSignal.timeout 在旧内核（QQ/X5/TBS，Chromium <103）不存在，
@@ -184,7 +188,7 @@ const className = Astro.props.class;
         var controller = new AbortController();
         var timer = setTimeout(function () {
           controller.abort();
-        }, 5000);
+        }, REQUEST_TIMEOUT_MS);
         function clearTimer() {
           clearTimeout(timer);
         }
@@ -228,6 +232,7 @@ const className = Astro.props.class;
             return {
               content: fallbackText,
               author: fallbackSource,
+              failed: true,
             };
           });
       }
@@ -247,7 +252,8 @@ const className = Astro.props.class;
         refreshBtn.classList.add("spinning");
         fetchHitokoto().then(function (data) {
           if (id !== card.__hitokotoRefreshId) return;
-          setCachedData(CACHE_KEY, data);
+          // 失败兜底不缓存：否则一次超时会在整个标签页会话内固定显示兜底
+          if (!data.failed) setCachedData(CACHE_KEY, data);
           updateCard(data);
           setTimeout(function () {
             refreshBtn.classList.remove("spinning");
@@ -258,7 +264,6 @@ const className = Astro.props.class;
       // 只绑定一次 click 事件（挂在 DOM dataset 上，防 Swup 重执行脚本时叠加绑定）
       if (refreshBtn && !refreshBtn.dataset.hitokotoBound) {
         refreshBtn.dataset.hitokotoBound = "1";
-        hitokotoBound = true;
         refreshBtn.addEventListener("click", refresh);
       }
 

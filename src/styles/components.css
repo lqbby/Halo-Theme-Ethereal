@@ -1022,7 +1022,7 @@
     body.navbar-blur-enabled
     .btn-card:not(.btn-regular):not(.is-active):not(
       .floating-btn .btn-card
-    ):not(.bg-\(--primary\)),
+    ):not(.pagination-pages .btn-card):not(.bg-\(--primary\)),
   html[data-banner-display="transparent"] body.navbar-blur-enabled .float-panel,
   html[data-banner-display="transparent"] body.navbar-blur-enabled .navbar-blur,
   html[data-banner-display="transparent"]
@@ -1044,7 +1044,7 @@
     body.navbar-blur-enabled
     .btn-card:not(.btn-regular):not(.is-active):not(
       .floating-btn .btn-card
-    ):not(.bg-\(--primary\)),
+    ):not(.pagination-pages .btn-card):not(.bg-\(--primary\)),
   :root.dark[data-banner-display="transparent"]
     body.navbar-blur-enabled
     .float-panel,
@@ -3868,13 +3868,13 @@ html[data-banner-display="fullscreen"][data-fullscreen-layout="hero"]
 html[data-banner-display="transparent"]
   body.navbar-blur-enabled
   .btn-card:not(.btn-regular):not(.floating-btn .btn-card):not(
-    .bg-\(--primary\)
-  ),
+    .pagination-pages .btn-card
+  ):not(.bg-\(--primary\)),
 html[data-banner-display="fullscreen"][data-fullscreen-layout="hero"]
   body.navbar-blur-enabled
   .btn-card:not(.btn-regular):not(.floating-btn .btn-card):not(
-    .bg-\(--primary\)
-  ),
+    .pagination-pages .btn-card
+  ):not(.bg-\(--primary\)),
 html[data-banner-display="transparent"] body.navbar-blur-enabled .float-panel,
 html[data-banner-display="fullscreen"][data-fullscreen-layout="hero"]
   body.navbar-blur-enabled
@@ -3901,13 +3901,13 @@ html[data-banner-display="fullscreen"][data-fullscreen-layout="hero"]
 :root.dark[data-banner-display="transparent"]
   body.navbar-blur-enabled
   .btn-card:not(.btn-regular):not(.floating-btn .btn-card):not(
-    .bg-\(--primary\)
-  ),
+    .pagination-pages .btn-card
+  ):not(.bg-\(--primary\)),
 :root.dark[data-banner-display="fullscreen"][data-fullscreen-layout="hero"]
   body.navbar-blur-enabled
   .btn-card:not(.btn-regular):not(.floating-btn .btn-card):not(
-    .bg-\(--primary\)
-  ),
+    .pagination-pages .btn-card
+  ):not(.bg-\(--primary\)),
 :root.dark[data-banner-display="transparent"]
   body.navbar-blur-enabled
   .float-panel,

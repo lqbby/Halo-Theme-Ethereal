@@ -3,6 +3,7 @@
 // 注意：@ts-nocheck 必须在文件最顶端（任何 import 之前）才生效。
 import { guardOnce } from "../../utils/once";
 import { copyText } from "../../utils/clipboard";
+import { splitGraphemes } from "../../utils/text-graphemes";
 // #7：i18n 统一到 src/utils/i18n（与 Layout 注入的 __etherealI18n 同源同义，
 // 直接读 window.i18nResources，不依赖全局助手已注入）
 import { t } from "../../utils/i18n";
@@ -152,8 +153,10 @@ import { t } from "../../utils/i18n";
     if (!text) return [];
     var lines = [],
       line = "";
-    for (var i = 0; i < text.length; i++) {
-      var ch = text.charAt(i);
+    // 按字素簇切分，避免把 emoji / 组合字符拆到两行产生乱码
+    var chars = splitGraphemes(text);
+    for (var i = 0; i < chars.length; i++) {
+      var ch = chars[i];
       if (ch === "\n") {
         lines.push(line);
         line = "";
@@ -168,6 +171,17 @@ import { t } from "../../utils/i18n";
     }
     if (line) lines.push(line);
     return lines;
+  }
+
+  // 末行超宽时按字素回退并追加省略号，避免把 emoji / 组合字符切成半个
+  function fitEllipsis(ctx, text, maxWidth) {
+    var chars = splitGraphemes(text);
+    while (
+      chars.length &&
+      ctx.measureText(chars.join("") + "...").width > maxWidth
+    )
+      chars.pop();
+    return chars.join("") + "...";
   }
 
   function roundedRect(ctx, x, y, w, h, r) {
@@ -398,9 +412,9 @@ import { t } from "../../utils/i18n";
     saveBtn.addEventListener("click", function () {
       try {
         var safeTitle =
-          (title || "post")
-            .replace(/[\\/:*?"<>|\s]+/g, "-")
+          splitGraphemes((title || "post").replace(/[\\/:*?"<>|\s]+/g, "-"))
             .slice(0, 40)
+            .join("")
             .replace(/-+$/, "") || "post";
         var link = document.createElement("a");
         link.download = safeTitle + "-share.png";
@@ -464,10 +478,7 @@ import { t } from "../../utils/i18n";
     var lines = wrapText(ctx, text, maxWidth);
     if (lines.length <= maxLines) return lines;
     var out = lines.slice(0, maxLines);
-    var last = out[maxLines - 1];
-    while (ctx.measureText(last + "...").width > maxWidth && last.length)
-      last = last.slice(0, -1);
-    out[maxLines - 1] = last + "...";
+    out[maxLines - 1] = fitEllipsis(ctx, out[maxLines - 1], maxWidth);
     return out;
   }
 
@@ -624,10 +635,7 @@ import { t } from "../../utils/i18n";
       var titleLines = wrapText(ctx, data.title, iw);
       if (titleLines.length > 2) {
         titleLines = titleLines.slice(0, 2);
-        var last = titleLines[1];
-        while (ctx.measureText(last + "...").width > iw && last.length)
-          last = last.slice(0, -1);
-        titleLines[1] = last + "...";
+        titleLines[1] = fitEllipsis(ctx, titleLines[1], iw);
       }
       var titleY = dividerY + 36;
       for (var ti = 0; ti < titleLines.length; ti++) {
@@ -750,7 +758,7 @@ import { t } from "../../utils/i18n";
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
       ctx.fillText(
-        (data.author && data.author.charAt(0)) || "?",
+        (data.author && splitGraphemes(data.author)[0]) || "?",
         avatarX + avatarSize / 2,
         avatarY + avatarSize / 2,
       );
@@ -831,10 +839,7 @@ import { t } from "../../utils/i18n";
     var lines = wrapText(ctx, title, maxW);
     if (lines.length > 2) {
       lines = lines.slice(0, 2);
-      var last = lines[1];
-      while (ctx.measureText(last + "...").width > maxW && last.length)
-        last = last.slice(0, -1);
-      lines[1] = last + "...";
+      lines[1] = fitEllipsis(ctx, lines[1], maxW);
     }
     var lineH = 54;
     var baseY = cy + coverH - 22;

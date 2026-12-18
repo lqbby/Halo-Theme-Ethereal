@@ -28,6 +28,7 @@ import { getThemeConfig, setThemeConfig } from "./theme-config";
 // #7：i18n 统一到 src/utils/i18n（与 Layout 注入的 __etherealI18n 同源同义，
 // 直接读 window.i18nResources，不依赖全局助手已注入）
 import { t } from "./i18n";
+import { splitGraphemes } from "./text-graphemes";
 
 export interface StatusOption {
   key: string;
@@ -612,7 +613,9 @@ async function applyStatus() {
   // 同时清理历史嵌套 statusText 结构；避免切换状态后旧状态文案残留。
   const textInput =
     getModal().querySelector<HTMLInputElement>("#status-text-input");
-  const text = textInput ? textInput.value.trim().slice(0, 10) : "";
+  const text = textInput
+    ? splitGraphemes(textInput.value.trim()).slice(0, 10).join("")
+    : "";
   const result = await updateJsonConfig((config) => {
     const sidebar = (config.sidebar ??= {}) as Record<string, unknown>;
     const profile = (sidebar.profile ??= {}) as Record<string, unknown>;
