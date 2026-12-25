@@ -72,7 +72,8 @@
 
   let onlineUsers = $derived.by(() => {
     if (presenceList.length > 0) {
-      return presenceList.map((p) => ({
+      return presenceList.map((p, index) => ({
+        key: p.id || `presence-${index}`,
         displayName: p.displayName,
         avatar: p.avatar || "",
         isAdmin: adminName !== "" && p.displayName === adminName,
@@ -81,13 +82,14 @@
     const cutoff = Date.now() - 5 * 60 * 1000;
     const map = new Map<
       string,
-      { displayName: string; avatar: string; isAdmin: boolean }
+      { key: string; displayName: string; avatar: string; isAdmin: boolean }
     >();
     for (const m of messages) {
       if (new Date(m.spec.creationTime).getTime() < cutoff) continue;
       const dn = m.spec.owner.displayName;
       if (!dn || map.has(dn)) continue;
       map.set(dn, {
+        key: `message-${dn}`,
         displayName: dn,
         avatar: avatarUrl(m),
         isAdmin:
@@ -628,7 +630,7 @@
         在线列表 <span class="cw-widget-count">{onlineCount}</span>
       </div>
       <div class="cw-widget-body">
-        {#each onlineUsers as u (u.displayName)}
+        {#each onlineUsers as u (u.key)}
           <div class="cw-online-user">
             {#if u.avatar}
               <img
