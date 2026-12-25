@@ -1,5 +1,6 @@
 // @ts-nocheck —— legacy 手写脚本迁入源码目录（保持 ES5 原样，不做类型改造）
 // 瞬间点赞
+import { fetchWithTimeout } from "../../utils/fetch-timeout";
 import { t } from "../../utils/i18n";
 import { toast } from "../../utils/toast";
 
@@ -44,7 +45,7 @@ import { toast } from "../../utils/toast";
         var countEl = btn.querySelector(".moment-upvote-count");
         if (countEl)
           countEl.textContent = parseInt(countEl.textContent || "0", 10) + 1;
-        fetch("/apis/api.halo.run/v1alpha1/trackers/upvote", {
+        fetchWithTimeout("/apis/api.halo.run/v1alpha1/trackers/upvote", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({

@@ -7,6 +7,7 @@
 //  - 评论是扁平结构（无嵌套回复），正好适配聊天消息流。
 //  - 发送需要 captcha（插件内部用 altcha），骨架里 postComment 先留出接口，
 //    实盘接入时要么复用插件内置验证码，要么在服务端代理。
+import { fetchWithTimeout } from "./fetch-timeout";
 
 const API_BASE = "/apis/api.commentnext.xhhao.com/v1alpha1";
 
@@ -97,10 +98,13 @@ export async function fetchComments(
     size: String(opts.size ?? 30),
     sort: "createdAt,desc",
   });
-  const res = await fetch(`${API_BASE}/comments?${params.toString()}`, {
-    credentials: "include",
-    headers: { Accept: "application/json" },
-  });
+  const res = await fetchWithTimeout(
+    `${API_BASE}/comments?${params.toString()}`,
+    {
+      credentials: "include",
+      headers: { Accept: "application/json" },
+    },
+  );
   if (!res.ok) {
     throw new Error(`拉取消息失败（${res.status}）`);
   }
@@ -127,10 +131,13 @@ export interface CNextEmoteGroup {
 
 /** 拉取表情（OwO 格式，按分组返回） */
 export async function fetchEmotes(): Promise<Record<string, CNextEmoteGroup>> {
-  const res = await fetch(`${API_BASE}/emotes?version=${CNEXT_VERSION}`, {
-    credentials: "include",
-    headers: { Accept: "application/json" },
-  });
+  const res = await fetchWithTimeout(
+    `${API_BASE}/emotes?version=${CNEXT_VERSION}`,
+    {
+      credentials: "include",
+      headers: { Accept: "application/json" },
+    },
+  );
   if (!res.ok) return {};
   return (await res.json()) as Record<string, CNextEmoteGroup>;
 }
@@ -156,7 +163,7 @@ export async function fetchUmamiActive(
   }
   if (!origin || !shareId) return null;
   try {
-    const shareRes = await fetch(
+    const shareRes = await fetchWithTimeout(
       `${origin}/api/share/${encodeURIComponent(shareId)}`,
       { headers: { Accept: "application/json" } },
     );
@@ -166,7 +173,7 @@ export async function fetchUmamiActive(
       websiteId?: string;
     };
     if (!shareData.token || !shareData.websiteId) return null;
-    const activeRes = await fetch(
+    const activeRes = await fetchWithTimeout(
       `${origin}/api/websites/${shareData.websiteId}/active`,
       {
         headers: {
@@ -179,7 +186,8 @@ export async function fetchUmamiActive(
     );
     if (!activeRes.ok) return null;
     const data = (await activeRes.json()) as { visitors?: number };
-    return typeof data.visitors === "number" ? data.visitors : null;  } catch {
+    return typeof data.visitors === "number" ? data.visitors : null;
+  } catch {
     return null;
   }
 }
@@ -191,7 +199,7 @@ export async function fetchUmamiActive(
 export async function uploadImage(file: File): Promise<string> {
   const fd = new FormData();
   fd.append("file", file);
-  const res = await fetch(`${API_BASE}/uploads/-/images`, {
+  const res = await fetchWithTimeout(`${API_BASE}/uploads/-/images`, {
     method: "POST",
     credentials: "include",
     headers: { Accept: "application/json" },
@@ -246,7 +254,7 @@ export async function toggleReaction(opts: {
   name: string;
   reaction: string;
 }): Promise<void> {
-  const res = await fetch(`${API_BASE}/target-reactions`, {
+  const res = await fetchWithTimeout(`${API_BASE}/target-reactions`, {
     method: "POST",
     credentials: "include",
     headers: {
@@ -282,7 +290,7 @@ export interface PresenceUser {
 /** 上报一次在线心跳（建议 30s 一次）。 */
 export async function sendHeartbeat(user: PresenceUser): Promise<void> {
   try {
-    await fetch(`${PRESENCE_BASE}/presence/heartbeat`, {
+    await fetchWithTimeout(`${PRESENCE_BASE}/presence/heartbeat`, {
       method: "POST",
       credentials: "include",
       headers: {
@@ -299,7 +307,7 @@ export async function sendHeartbeat(user: PresenceUser): Promise<void> {
 /** 拉取当前在线用户（服务端 60s 内有心跳的）。 */
 export async function fetchPresence(): Promise<PresenceUser[]> {
   try {
-    const res = await fetch(`${PRESENCE_BASE}/presence`, {
+    const res = await fetchWithTimeout(`${PRESENCE_BASE}/presence`, {
       credentials: "include",
       headers: { Accept: "application/json" },
     });
@@ -318,7 +326,7 @@ export async function markRead(opts: {
   displayName: string;
 }): Promise<void> {
   try {
-    await fetch(`${PRESENCE_BASE}/receipts/read`, {
+    await fetchWithTimeout(`${PRESENCE_BASE}/receipts/read`, {
       method: "POST",
       credentials: "include",
       headers: {
@@ -337,7 +345,7 @@ export async function fetchReceipts(
   messageName: string,
 ): Promise<{ id: string; displayName: string; readAt?: number }[]> {
   try {
-    const res = await fetch(
+    const res = await fetchWithTimeout(
       `${PRESENCE_BASE}/receipts?name=${encodeURIComponent(messageName)}`,
       { credentials: "include", headers: { Accept: "application/json" } },
     );
@@ -351,7 +359,8 @@ export async function fetchReceipts(
   }
 }
 
-export interface PostCommentOptions extends ChatTarget {  content: string;
+export interface PostCommentOptions extends ChatTarget {
+  content: string;
   owner: CNextOwner;
   /** altcha 验证码，视插件配置而定（allow-anonymous 时可能必填） */
   captchaCode?: string;
@@ -383,7 +392,7 @@ export async function postComment(
   };
   // 登录用户不传 owner，由 Halo 以当前登录账号填充（role 自动为 admin/member）
   if (!loggedIn) body.owner = opts.owner;
-  const res = await fetch(apiPath, {
+  const res = await fetchWithTimeout(apiPath, {
     method: "POST",
     credentials: "include",
     headers: {
@@ -411,9 +420,16 @@ export function startPolling(
   let lastTime = "";
   let timer: ReturnType<typeof setInterval> | null = null;
   let stopped = false;
+  let inFlight = false;
 
   const tick = async () => {
-    if (stopped || (typeof document !== "undefined" && document.hidden)) return;
+    if (
+      stopped ||
+      inFlight ||
+      (typeof document !== "undefined" && document.hidden)
+    )
+      return;
+    inFlight = true;
     try {
       const page = await fetchComments({
         ...opts,
@@ -427,6 +443,8 @@ export function startPolling(
       }
     } catch {
       /* 网络抖动忽略，下一轮再试 */
+    } finally {
+      inFlight = false;
     }
   };
 

@@ -23,6 +23,7 @@
 //
 // 随机性来自**服务端洗牌**，因此请求必须带 `?_=<时间戳>` 绕过 CDN 边缘缓存
 //   （否则同一 URL 不同访客会命中同一份缓存响应，就「不随机」了）。
+import { fetchWithTimeout } from "../../utils/fetch-timeout";
 (function () {
   "use strict";
 
@@ -94,10 +95,18 @@
   }
 
   function init() {
-    var boxes = Array.prototype.slice.call(
-      document.querySelectorAll("[data-hbf-endpoint]:not([data-hbf-loaded])"),
+    var allBoxes = Array.prototype.slice.call(
+      document.querySelectorAll("[data-hbf-endpoint]"),
     );
-    if (boxes.length === 0) return;
+    if (allBoxes.length === 0) return;
+    // 桌面页脚在 Swup 容器内每次换页都是新节点（未标记），移动端页脚在容器外
+    // 常驻（首屏已带标记）⇒ 只要还有未加载容器，就把全部容器一起刷新，
+    // 保证换页后两份页脚拿到同一批随机友链。
+    var hasPending = allBoxes.some(function (box) {
+      return !box.hasAttribute("data-hbf-loaded");
+    });
+    if (!hasPending) return;
+    var boxes = allBoxes;
 
     // 先全部打标：保证两份页脚只发一次请求，也防同一次换页里脚本被多次执行。
     // 但标记只是「请求进行中」的占位：失败/空数据时要在回调里摘掉（见 unmark），
@@ -127,7 +136,7 @@
       "_=" +
       Date.now();
 
-    fetch(url, { credentials: "same-origin" })
+    fetchWithTimeout(url, { credentials: "same-origin" })
       .then(function (res) {
         return res.ok ? res.json() : null;
       })

@@ -17,6 +17,7 @@ import { toast } from "../../utils/toast";
   }
 
   function openRewardModal() {
+    if (document.getElementById("post-reward-modal")) return;
     var actionBar = getActionBarConfig();
     var rs = (actionBar && actionBar.rewardSetting) || {};
     var title = (
@@ -48,6 +49,7 @@ import { toast } from "../../utils/toast";
 
     // 卡片
     var card = document.createElement("div");
+    card.id = "post-reward-modal";
     card.style.cssText =
       "position:fixed;z-index:99999;background:var(--card-bg,#fff);border-radius:var(--radius-large,16px);max-width:420px;width:calc(100% - 32px);box-shadow:0 20px 60px rgba(0,0,0,0.15);animation:ps-slide-up 0.3s ease;left:50%;top:50%;transform:translate(-50%,-50%);color:var(--deep-text,#333);overflow:hidden";
 

@@ -397,6 +397,11 @@ import { openRandomPostCarousel } from "./_random-post-carousel";
 
     fetchPool()
       .then(function (pool) {
+        // Swup 换页后旧按钮已脱离文档：不再开转盘/导航，复位状态即可
+        if (btn.isConnected === false) {
+          release();
+          return;
+        }
         var candidates = excludeCurrent(pool);
         var target = pickFrom(candidates) || pickFrom(pool);
         if (!target || !target.status || !target.status.permalink) {
@@ -431,6 +436,7 @@ import { openRandomPostCarousel } from "./_random-post-carousel";
       .catch(function (e) {
         console.warn("[featured-cards] 随机文章失败：", e);
         release();
+        if (btn.isConnected === false) return;
         go(FALLBACK_URL); // 取数不可用时也要“有去处”，别让点击落空
       });
   }

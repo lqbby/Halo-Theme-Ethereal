@@ -190,11 +190,26 @@ function loadECharts(src) {
     const s = document.createElement("script");
     s.src = src;
     s.async = true;
-    s.onload = () => {
-      if (window.echarts) resolve(window.echarts);
-      else reject(new Error("echarts global missing"));
+    let settled = false;
+    let timer: ReturnType<typeof setTimeout> | null = null;
+    const done = (err?: Error) => {
+      if (settled) return;
+      settled = true;
+      if (timer) clearTimeout(timer);
+      if (err) reject(err);
+      else resolve(window.echarts);
     };
-    s.onerror = () => reject(new Error("echarts load failed"));
+    timer = setTimeout(() => {
+      s.onload = null;
+      s.onerror = null;
+      if (s.parentNode) s.parentNode.removeChild(s);
+      done(new Error("echarts load timeout"));
+    }, FETCH_TIMEOUT);
+    s.onload = () => {
+      if (window.echarts) done();
+      else done(new Error("echarts global missing"));
+    };
+    s.onerror = () => done(new Error("echarts load failed"));
     document.head.appendChild(s);
   }).catch((err) => {
     // ⚠️ 失败**不得**留在缓存里：否则本会话后续每次调用都直接复用这个 rejected promise

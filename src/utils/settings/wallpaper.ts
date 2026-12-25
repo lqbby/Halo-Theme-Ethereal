@@ -20,18 +20,24 @@ export interface WallpaperParams {
   cardAlpha: number;
 }
 
-/** 解析数值配置：空值/非法值回退到 fallback */
-function parseNum(raw: string | undefined, fallback: number): number {
+/** 解析数值配置：空值/非法值回退到 fallback，并按区间钳制 */
+function parseNum(
+  raw: string | undefined,
+  fallback: number,
+  min: number,
+  max: number,
+): number {
   const n = Number.parseFloat(raw ?? "");
-  return Number.isFinite(n) ? n : fallback;
+  if (!Number.isFinite(n)) return fallback;
+  return Math.min(max, Math.max(min, n));
 }
 
 export function getDefaultWallpaperParams(): WallpaperParams {
   const d = getCarrier()?.dataset ?? {};
   return {
-    opacity: parseNum(d.wallpaperOpacity, 0.8),
-    blur: parseNum(d.wallpaperBlur, 10),
-    cardAlpha: parseNum(d.wallpaperCardAlpha, 0.6),
+    opacity: parseNum(d.wallpaperOpacity, 0.8, 0.3, 1),
+    blur: parseNum(d.wallpaperBlur, 10, 0, 24),
+    cardAlpha: parseNum(d.wallpaperCardAlpha, 0.6, 0.3, 1),
   };
 }
 
@@ -42,11 +48,20 @@ export function getStoredWallpaperParams(): WallpaperParams {
     opacity: parseNum(
       storageGet("wallpaperOpacity") ?? undefined,
       defaults.opacity,
+      0.3,
+      1,
     ),
-    blur: parseNum(storageGet("wallpaperBlur") ?? undefined, defaults.blur),
+    blur: parseNum(
+      storageGet("wallpaperBlur") ?? undefined,
+      defaults.blur,
+      0,
+      24,
+    ),
     cardAlpha: parseNum(
       storageGet("wallpaperCardAlpha") ?? undefined,
       defaults.cardAlpha,
+      0.3,
+      1,
     ),
   };
 }

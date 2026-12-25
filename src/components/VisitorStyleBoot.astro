@@ -105,13 +105,14 @@
 
     // 透明设置（全屏透明模式）：覆盖 body 内联变量
     if (enable && on(d.visitorWallpaper)) {
-      var num = function (key) {
+      var num = function (key, min, max) {
         var n = parseFloat(storageGet(key) || "");
-        return isNaN(n) ? null : n;
+        if (isNaN(n)) return null;
+        return Math.min(max, Math.max(min, n));
       };
-      var opacity = num("wallpaperOpacity");
-      var wBlur = num("wallpaperBlur");
-      var alpha = num("wallpaperCardAlpha");
+      var opacity = num("wallpaperOpacity", 0.3, 1);
+      var wBlur = num("wallpaperBlur", 0, 24);
+      var alpha = num("wallpaperCardAlpha", 0.3, 1);
       if (opacity != null) {
         body.style.setProperty(
           "--transparent-wallpaper-opacity",

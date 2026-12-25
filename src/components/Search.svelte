@@ -3,6 +3,8 @@
   import type { Hit, SearchResult } from "../types/searchResult";
   import { t } from "../utils/i18n";
   import { toast } from "../utils/toast";
+  import { getThemeConfig } from "../utils/theme-config";
+  import { fetchWithTimeout } from "../utils/fetch-timeout";
 
   // ⑥ 状态统一：桌面/移动端共用一份 keyword、一份 result/loading、一份防抖与
   // AbortController 管线（原先桌面/移动各一份关键词与双 timer 的结构已合并）。
@@ -154,13 +156,11 @@
   let popularLoading = false;
 
   // 与 PopularPosts.astro 同规则：base 只接受字符串（分组对象会拼出
-  // [object Object] 链接），取自 #theme-config JSON
+  // [object Object] 链接），复用 window.__themeConfig 共享缓存契约
   const getBasePath = (): string => {
     try {
-      const el = document.getElementById("theme-config");
-      if (!el) return "";
-      const cfg = JSON.parse(el.textContent || "{}") as { base?: unknown };
-      return typeof cfg.base === "string" ? cfg.base : "";
+      const cfg = getThemeConfig() as { base?: unknown } | null;
+      return cfg && typeof cfg.base === "string" ? cfg.base : "";
     } catch {
       return "";
     }
@@ -207,7 +207,7 @@
         popularSettled = true;
         return;
       }
-      const response = await fetch(
+      const response = await fetchWithTimeout(
         `/apis/api.content.halo.run/v1alpha1/posts?page=0&size=${POPULAR_MAX}&sort=stats.visit,desc`,
       );
       if (!response.ok) return;

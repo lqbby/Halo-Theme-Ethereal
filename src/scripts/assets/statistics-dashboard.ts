@@ -496,6 +496,25 @@
 
   /* 热门排行子块：Umami metrics 的路径排行（近 30 天，与对方同口径）。
      Umami v3 起 metrics 的 type 由 url 改名为 path（url 返回 400）。 */
+  function isInternalRankingPath(label) {
+    if (typeof label !== "string") return false;
+    // 仅允许站内绝对路径：拒绝 //host 协议相对路径与 /\host 变体
+    if (
+      label.charAt(0) !== "/" ||
+      label.charAt(1) === "/" ||
+      label.charAt(1) === "\\"
+    ) {
+      return false;
+    }
+    try {
+      return (
+        new URL(label, window.location.origin).origin === window.location.origin
+      );
+    } catch (e) {
+      return false;
+    }
+  }
+
   function loadRanking() {
     var panel = panelEl("pulse");
     if (!panel) return;
@@ -506,7 +525,7 @@
         var clean = rows.filter(function (r) {
           return (
             r.value > 0 &&
-            r.label.charAt(0) === "/" &&
+            isInternalRankingPath(r.label) &&
             !/\.(css|js|png|jpe?g|svg|ico|webp|woff2?|xml|txt|json)(\?|$)/i.test(
               r.label,
             )
@@ -531,7 +550,7 @@
     var max = rows[0].value || 1;
     rows.forEach(function (r, i) {
       var item = document.createElement(
-        r.label.charAt(0) === "/" ? "a" : "span",
+        isInternalRankingPath(r.label) ? "a" : "span",
       );
       item.className = "stats-ranking__item";
       if (item.tagName === "A") item.setAttribute("href", r.label);
@@ -784,9 +803,7 @@
       return {
         byDay: map,
         startISO: dayKey(start.getTime()),
-        lastPushAt: allTs.length
-          ? new Date(allTs[0]).toISOString()
-          : null,
+        lastPushAt: allTs.length ? new Date(allTs[0]).toISOString() : null,
         prevPushAt:
           distinctDayTs.length > 1
             ? new Date(distinctDayTs[1]).toISOString()

@@ -10,6 +10,7 @@
 // 由模板服务端渲染，不再经过本文件。
 //
 // Swup 换页由 SwupScriptsPlugin 重执行（DOM 已替换），data-rendered 守卫仅防重复。
+import { fetchWithTimeout } from "../../utils/fetch-timeout";
 (function () {
   function splitLines(raw) {
     if (!raw) return [];
@@ -305,7 +306,7 @@
       if (inFlight) return;
       inFlight = true;
       var bust = (url.indexOf("?") < 0 ? "?" : "&") + "t=" + Date.now();
-      fetch(url + bust, { credentials: "omit", cache: "no-store" })
+      fetchWithTimeout(url + bust, { credentials: "omit", cache: "no-store" })
         .then(function (res) {
           if (!res.ok) throw new Error("HTTP " + res.status);
           return res.json();
@@ -484,7 +485,7 @@
       "&_=" +
       Date.now();
 
-    fetch(url, { credentials: "same-origin" })
+    fetchWithTimeout(url, { credentials: "same-origin" })
       .then(function (res) {
         return res.ok ? res.json() : null;
       })
@@ -654,12 +655,23 @@
       else fold(true);
     });
 
-    // 视口宽度变化会让芯片重排、折叠高度失效 ⇒ 折叠态下重算
-    window.addEventListener("resize", function () {
-      if (!expanded && document.contains(box)) {
-        box.style.height = collapsedHeight() + "px";
+    // 视口宽度变化会让芯片重排、折叠高度失效 ⇒ 折叠态下重算。
+    // 脚本每次进页重执行：先摘掉上一份监听，避免 resize 监听逐页累积。
+    if (window.__etherealSkillResize) {
+      window.removeEventListener("resize", window.__etherealSkillResize);
+    }
+    function onSkillResize() {
+      if (!document.contains(box)) {
+        window.removeEventListener("resize", onSkillResize);
+        if (window.__etherealSkillResize === onSkillResize) {
+          window.__etherealSkillResize = null;
+        }
+        return;
       }
-    });
+      if (!expanded) box.style.height = collapsedHeight() + "px";
+    }
+    window.__etherealSkillResize = onSkillResize;
+    window.addEventListener("resize", onSkillResize);
 
     fold(false);
     btn.hidden = false;

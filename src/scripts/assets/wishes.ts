@@ -329,6 +329,7 @@ import { toast } from "../../utils/toast";
         return;
       }
       var originText = btn.textContent;
+      var board = el.board;
       btn.disabled = true;
       btn.textContent = t("page.wishes.toastSubmitting", "发布中...");
       // ⚠️ 必须带超时：请求挂住时 `.catch`/`.finally` 永不执行 ⇒ 按钮永久停在第 293~295 行
@@ -359,7 +360,7 @@ import { toast } from "../../utils/toast";
             updateCharCounter();
             if (res.data.status === "approved") {
               setTimeout(function () {
-                location.reload();
+                if (!board || board.isConnected !== false) location.reload();
               }, 800);
             }
           } else {

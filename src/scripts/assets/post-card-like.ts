@@ -2,6 +2,7 @@
 // 构建产物：public/assets/post-card-like.js（源码在 src/scripts/assets/，esbuild 编译，勿手改产物）
 // 文章卡片点赞（列表/网格/瀑布流卡片底部点赞胶囊，调 Halo upvote API 真实点赞）
 // 与 post-like.ts（详情页）共用 localStorage key，卡片/详情页点赞状态互通。
+import { fetchWithTimeout } from "../../utils/fetch-timeout";
 import { t } from "../../utils/i18n";
 import { toast } from "../../utils/toast";
 
@@ -58,7 +59,7 @@ import { toast } from "../../utils/toast";
         storageSet(key + "-count", String(count));
         if (countEl) countEl.textContent = String(count);
 
-        fetch("/apis/api.halo.run/v1alpha1/trackers/upvote", {
+        fetchWithTimeout("/apis/api.halo.run/v1alpha1/trackers/upvote", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({

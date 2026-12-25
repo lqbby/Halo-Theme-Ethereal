@@ -258,9 +258,16 @@ import { t } from "../../utils/i18n";
   function createModal(imageDataUrl, title) {
     var existing = document.getElementById("post-share-modal");
     if (existing) existing.remove();
+    var existingBackdrop = document.getElementById("post-share-backdrop");
+    if (existingBackdrop) existingBackdrop.remove();
+    if (window.__etherealShareEsc) {
+      document.removeEventListener("keydown", window.__etherealShareEsc);
+      window.__etherealShareEsc = null;
+    }
 
     // 遮罩层
     var backdrop = document.createElement("div");
+    backdrop.id = "post-share-backdrop";
     backdrop.style.cssText =
       "position:fixed;inset:0;z-index:99998;background:rgba(0,0,0,0.4);backdrop-filter:blur(4px);animation:ps-fade-in 0.25s ease";
     backdrop.addEventListener("click", close);
@@ -398,6 +405,13 @@ import { t } from "../../utils/i18n";
       // 关闭时监听器会残留（每次开弹窗泄漏一个 document 级 keydown）。
       // close() 覆盖按钮/遮罩/ESC 全部关闭路径，故移到这里。
       document.removeEventListener("keydown", escHandler);
+      if (window.__etherealShareEsc === escHandler) {
+        window.__etherealShareEsc = null;
+      }
+      if (copiedTimer) {
+        clearTimeout(copiedTimer);
+        copiedTimer = null;
+      }
       backdrop.style.transition = "opacity 0.15s ease";
       backdrop.style.opacity = "0";
       card.style.transition = "opacity 0.15s ease, transform 0.15s ease";
@@ -431,9 +445,12 @@ import { t } from "../../utils/i18n";
 
     // 两条复制路径（Clipboard API / execCommand 兜底）成功后的反馈一致：
     // 切成对勾 + 「已复制!」，2 秒后恢复链接图标。原先这段在两个分支里各写一遍。
+    var copiedTimer = null;
     function showCopied() {
       copyBtn.innerHTML = btnHtml(SVG_CHECK, t("post.copied", "已复制!"));
-      setTimeout(function () {
+      if (copiedTimer) clearTimeout(copiedTimer);
+      copiedTimer = setTimeout(function () {
+        copiedTimer = null;
         copyBtn.innerHTML = btnHtml(SVG_LINK, t("post.copyLink", "复制链接"));
       }, 2000);
     }
@@ -463,6 +480,7 @@ import { t } from "../../utils/i18n";
         close();
       }
     };
+    window.__etherealShareEsc = escHandler;
     document.addEventListener("keydown", escHandler);
     // 关闭按钮
     closeBtn.addEventListener("click", close);
@@ -943,6 +961,10 @@ import { t } from "../../utils/i18n";
       if (avatarUrl) pending++;
 
       function render() {
+        if (btn.isConnected === false) {
+          setButtonIdle(btn);
+          return;
+        }
         try {
           var canvas = document.createElement("canvas");
           canvas.width = W;
@@ -1006,6 +1028,7 @@ import { t } from "../../utils/i18n";
     if (!btn || btn.disabled) return;
     setButtonBusy(btn);
     loadQRCode(function () {
+      if (btn.isConnected === false) return;
       renderShareImage(btn);
     });
   }

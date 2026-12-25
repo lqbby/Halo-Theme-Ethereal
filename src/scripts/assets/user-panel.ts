@@ -4,6 +4,7 @@
  * 消息标题 / 正文一律 textContent 渲染（服务端数据不可信，禁止 innerHTML）。
  */
 import { getThemeConfig } from "../../utils/theme-config";
+import { fetchWithTimeout } from "../../utils/fetch-timeout";
 import { splitGraphemes } from "../../utils/text-graphemes";
 import { t } from "../../utils/i18n";
 import { toast } from "../../utils/toast";
@@ -431,7 +432,7 @@ if (panelEl && triggerEl && !window.__userPanelBound) {
         setUnread(0);
         return;
       }
-      const resp = await fetch(
+      const resp = await fetchWithTimeout(
         notificationUrl(profile.name, "/-/mark-specified-as-read"),
         {
           method: "PUT",
@@ -445,10 +446,12 @@ if (panelEl && triggerEl && !window.__userPanelBound) {
       );
       if (resp.status === 401) {
         showTip("auth");
+        markAllEl.disabled = false;
         return;
       }
       if (resp.status === 403) {
         showTip("permission");
+        markAllEl.disabled = false;
         return;
       }
       const contentType = resp.headers.get("content-type") || "";
@@ -579,7 +582,7 @@ if (panelEl && triggerEl && !window.__userPanelBound) {
   }
 
   async function fetchJson(url: string): Promise<unknown> {
-    const resp = await fetch(url, {
+    const resp = await fetchWithTimeout(url, {
       credentials: "same-origin",
       headers: { Accept: "application/json" },
     });

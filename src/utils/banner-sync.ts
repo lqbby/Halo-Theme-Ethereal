@@ -100,8 +100,14 @@ function onResize(): void {
 // 首帧错位、且除非刷新否则不会自愈。load 后视口已稳定，重算一次纠正（波浪为
 // CSS 变量驱动，改写变量后自动重解析；Chrome 下该值为幂等，无副作用）。
 // resize 同理重算；is-home 只与路径相关，由 app.ts 的 init / 换页钩子维护，
-// 此处无需重复同步
-window.addEventListener("load", refreshBannerExtend);
-window.addEventListener("resize", onResize);
+// 此处无需重复同步。
+// 顶层监听只绑一次：本模块会被 app.ts 与 banner-responsive.js（每次 Swup 换页
+// 重执行的经典脚本）各自打包一份，不守卫会随换页重复注册。
+const bannerSyncWindow = window as unknown as Record<string, unknown>;
+if (!bannerSyncWindow.__etherealBannerSyncBound) {
+  bannerSyncWindow.__etherealBannerSyncBound = true;
+  window.addEventListener("load", refreshBannerExtend);
+  window.addEventListener("resize", onResize);
+}
 
 export { syncHomeClass, isHomePath };

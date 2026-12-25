@@ -48,11 +48,17 @@ export function getHue(): number {
     return getDefaultHue();
   }
   const stored = storageGet("hue");
-  return stored ? Number.parseInt(stored, 10) : getDefaultHue();
+  const parsed = stored ? Number.parseInt(stored, 10) : NaN;
+  return Number.isFinite(parsed)
+    ? Math.min(360, Math.max(0, parsed))
+    : getDefaultHue();
 }
 
 export function setHue(hue: number): void {
-  const nextHue = isHueFixed() ? getDefaultHue() : hue;
+  const safeHue = Number.isFinite(hue)
+    ? Math.min(360, Math.max(0, hue))
+    : getDefaultHue();
+  const nextHue = isHueFixed() ? getDefaultHue() : safeHue;
   if (!isHueFixed()) {
     storageSet("hue", String(nextHue));
   }
@@ -149,7 +155,15 @@ export function getStoredTheme(): LIGHT_DARK_MODE {
 
   // 允许切换时：仅当用户手动选择过才读取 localStorage，否则始终用后台默认
   if (storageGet("__user_chose_theme")) {
-    return (storageGet("theme") as LIGHT_DARK_MODE) || defaultScheme;
+    const storedTheme = storageGet("theme");
+    if (
+      storedTheme === LIGHT_MODE ||
+      storedTheme === DARK_MODE ||
+      storedTheme === AUTO_MODE
+    ) {
+      return storedTheme;
+    }
+    return defaultScheme;
   }
   return defaultScheme;
 }

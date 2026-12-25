@@ -1,6 +1,7 @@
 // @ts-nocheck —— legacy 手写经典脚本（ES5 原样，storageGet/Set 参数隐式 any 不参与类型检查，对齐 upvote.ts）
 // 构建产物：public/assets/post-like.js（源码在 src/scripts/assets/，esbuild 编译，勿手改产物）
 import { getThemeConfig } from "./_theme-config";
+import { fetchWithTimeout } from "../../utils/fetch-timeout";
 import { t } from "../../utils/i18n";
 import { toast } from "../../utils/toast";
 
@@ -79,7 +80,7 @@ import { toast } from "../../utils/toast";
       countEl.textContent = String(count);
       countEl.style.display = "flex";
     }
-    fetch("/apis/api.halo.run/v1alpha1/trackers/upvote", {
+    fetchWithTimeout("/apis/api.halo.run/v1alpha1/trackers/upvote", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({

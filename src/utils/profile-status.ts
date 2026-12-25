@@ -25,6 +25,8 @@ import { onPageView } from "./once";
  */
 
 import { getThemeConfig, setThemeConfig } from "./theme-config";
+import { fetchWithTimeout } from "./fetch-timeout";
+import { lockPageScroll, unlockPageScroll } from "./scroll-lock";
 // #7：i18n 统一到 src/utils/i18n（与 Layout 注入的 __etherealI18n 同源同义，
 // 直接读 window.i18nResources，不依赖全局助手已注入）
 import { t } from "./i18n";
@@ -245,7 +247,7 @@ type FetchResult =
 
 async function fetchJsonConfig(): Promise<FetchResult> {
   try {
-    const resp = await fetch(getJsonConfigUrl(), {
+    const resp = await fetchWithTimeout(getJsonConfigUrl(), {
       credentials: "same-origin",
     });
     if (resp.status === 401 || resp.status === 403) {
@@ -288,7 +290,7 @@ async function updateJsonConfig(mutate: ConfigMutation): Promise<UpdateResult> {
     if (latest.etag) headers["If-Match"] = latest.etag;
 
     try {
-      const resp = await fetch(getJsonConfigUrl(), {
+      const resp = await fetchWithTimeout(getJsonConfigUrl(), {
         method: "PUT",
         headers,
         body: JSON.stringify(config),
@@ -395,8 +397,12 @@ function showModal(bodyNode: HTMLElement, footerNode: HTMLElement | null) {
     hideTimer = null;
   }
   closing = false;
+  resetModalVisual(modal);
   modal.classList.add("is-open");
-  document.body.style.overflow = "hidden";
+  if (!scrollLocked) {
+    lockPageScroll();
+    scrollLocked = true;
+  }
 }
 
 /** 构建状态选项卡片网格（4 列，选中态 is-active） */
@@ -466,6 +472,21 @@ function buildButton(
 let closing = false;
 // 关闭动画的延迟复位定时器：重开时须清理，否则陈旧定时器会把刚打开的弹窗关闭
 let hideTimer: ReturnType<typeof setTimeout> | null = null;
+let scrollLocked = false;
+
+function resetModalVisual(modal: HTMLElement) {
+  const card = modal.querySelector<HTMLElement>(".status-card");
+  const backdrop = modal.querySelector<HTMLElement>(".status-backdrop");
+  if (card) {
+    card.style.opacity = "";
+    card.style.transform = "";
+    card.style.transition = "";
+  }
+  if (backdrop) {
+    backdrop.style.opacity = "";
+    backdrop.style.transition = "";
+  }
+}
 
 function hideModal() {
   const modal = getModal();
@@ -486,18 +507,31 @@ function hideModal() {
   hideTimer = setTimeout(() => {
     hideTimer = null;
     modal.classList.remove("is-open");
-    if (card) {
-      card.style.opacity = "";
-      card.style.transform = "";
-      card.style.transition = "";
-    }
-    if (backdrop) {
-      backdrop.style.opacity = "";
-      backdrop.style.transition = "";
-    }
+    resetModalVisual(modal);
     closing = false;
-    document.body.style.overflow = "";
+    if (scrollLocked) {
+      unlockPageScroll();
+      scrollLocked = false;
+    }
   }, 150);
+}
+
+/** Swup 换页立即关闭并复位，避免挂在 body 下的模态框残留到新页面 */
+function closeImmediately() {
+  if (hideTimer) {
+    clearTimeout(hideTimer);
+    hideTimer = null;
+  }
+  closing = false;
+  const modal = document.getElementById(MODAL_ID);
+  if (modal) {
+    modal.classList.remove("is-open");
+    resetModalVisual(modal);
+  }
+  if (scrollLocked) {
+    unlockPageScroll();
+    scrollLocked = false;
+  }
 }
 
 /** 绑定不随内容变化的监听器（仅一次）：关闭按钮、背景点击、内容区委托 */
@@ -507,6 +541,12 @@ function bindModalEvents(modal: HTMLElement) {
 
   modal.querySelector(".status-backdrop")?.addEventListener("click", hideModal);
   modal.querySelector(".status-close")?.addEventListener("click", hideModal);
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key !== "Escape") return;
+    const modal = document.getElementById(MODAL_ID);
+    if (modal?.classList.contains("is-open")) hideModal();
+  });
 
   modal.addEventListener("click", (e) => {
     const target = e.target as Element | null;
@@ -684,6 +724,7 @@ export function initProfileStatus(): void {
   // Swup 换页会重建 badge DOM，需重新同步气泡文案。
   // 用共享 onPageView 去重注册（initProfileStatus 已受 bound 守卫只跑一次）。
   onPageView("profile-status", syncTooltip);
+  onPageView("profile-status-close", closeImmediately);
 
   // document 级事件委托：badge 跨页面持久，一次绑定终身有效
   document.addEventListener("click", (e) => {

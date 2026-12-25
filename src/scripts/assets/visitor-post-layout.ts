@@ -38,10 +38,6 @@ function storageRemove(key) {
   // 改用设置模块的 getVisitorSwitches() 单一真相源，消除与 setting-utils 的抄写重复。
   if (!getVisitorSwitches().appearance) {
     storageRemove("postListLayout");
-    return;
-  }
-
-  if (!getVisitorSwitches().appearance) {
     storageRemove("postListMasonry");
     return;
   }
