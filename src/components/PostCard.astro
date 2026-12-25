@@ -56,17 +56,13 @@ const cardThWith: string =
   th:with={cardThWith}
   th:classappend="${(coverEmpty ? ' no-cover' : ' has-cover') + (post.spec.pinned == true ? ' is-pinned' : '') + (theme.config?.layout?.postList?.coverContainMode == true ? ' cover-contain' : '')}"
 >
-  <div
-    class="post-card-content relative flex w-full flex-col pb-6 pl-6 pr-6 pt-6 md:pb-6 md:pl-9 md:pt-7"
-  >
+  <div class="post-card-content relative flex w-full flex-col pb-6 pl-6 pr-6 pt-6 md:pb-6 md:pl-9 md:pt-7">
     <!-- ① eyebrow 行：分类 · 日期 · [系列 chip] · 阅读时长
          ⚠️ 置顶胶囊由 PostMeta 渲染，但有封面时会被 CSS 隐藏（改由封面右上角的角标承担）——
             底栏合并后 eyebrow 行本身要挤下「日期 + 分类 + 时长」，再塞个置顶就溢出了。
          ⚠️ 系列 chip 只在**无封面**卡上出现（有封面时角标挂封面）；inline 变体在列表模式桌面端
             也会顶上来（那时封面是条窄竖条、挂不下角标），切换规则见 PostList.astro。 -->
-    <div
-      class="post-card-eyebrow mb-2 flex flex-wrap items-center gap-x-3 gap-y-1.5"
-    >
+    <div class="post-card-eyebrow mb-2 flex flex-wrap items-center gap-x-3 gap-y-1.5">
       <PostMeta hideTags={true} hideUpdateDate={true} class="post-meta" />
       <div th:remove="tag" th:if="${coverEmpty}">
         <PostCardSeriesBadge variant="inline" />
@@ -76,13 +72,13 @@ const cardThWith: string =
         class="post-card-reading-time inline-flex items-center gap-1 text-sm text-50"
         th:if="${postWordCount > 0}"
       >
-        <span
-          class="icon-[material-symbols--schedule-rounded] text-base leading-none"
-        ></span>
+        <span class="icon-[material-symbols--schedule-rounded] text-base leading-none"></span>
         <span
           class="leading-none"
-          th:text="#{postCard.readingTime(${readMinutes})}">5 分钟</span
+          th:text="#{postCard.readingTime(${readMinutes})}"
         >
+          5 分钟
+        </span>
       </span>
     </div>
 
@@ -92,15 +88,13 @@ const cardThWith: string =
       class="post-card-title relative group mb-3 block w-full font-bold text-90 transition before:absolute before:-left-[18px] before:top-2 before:hidden before:h-5 before:w-1 before:rounded-md before:bg-(--primary) hover:text-(--primary) active:text-(--title-active) dark:hover:text-(--primary) dark:active:text-(--title-active) md:before:block"
     >
       <span th:text="${post.spec.title}">Post title</span>
-      <span
-        class="post-card-arrow icon-[material-symbols--chevron-right-rounded] absolute z-30 hidden -translate-x-1 -translate-y-1/2 text-[2rem] text-(--primary) opacity-0 transition group-hover:translate-x-0 group-hover:opacity-100 top-1/2 md:inline"
-      ></span>
+      <span class="post-card-arrow icon-[material-symbols--chevron-right-rounded] absolute z-30 hidden -translate-x-1 -translate-y-1/2 text-[2rem] text-(--primary) opacity-0 transition group-hover:translate-x-0 group-hover:opacity-100 top-1/2 md:inline"></span>
     </a>
 
     <!-- ③ 摘要 -->
     <div
       class="post-card-excerpt grow mb-3.5 pr-4 text-75 transition"
-      th:classappend="${theme.config?.layout?.postList?.descriptionLines == 0 ? ' no-clamp' : ''}"
+      th:classappend="${(theme.config?.layout?.postList?.descriptionLines != null and (('' + theme.config?.layout?.postList?.descriptionLines) matches '-?\d+' ? #conversions.convert(theme.config?.layout?.postList?.descriptionLines, 'java.lang.Integer') : 2) == 0) ? ' no-clamp' : ''}"
       th:text="${post.status.excerpt}"
     >
       Excerpt
@@ -179,10 +173,10 @@ const cardThWith: string =
           th:if="${post.stats != null}"
           class="post-card-stat inline-flex items-center gap-1.5"
         >
-          <span
-            class="icon-[material-symbols--visibility-outline-rounded] text-base leading-none"
-          ></span>
-          <span class="leading-none" th:text="${post.stats.visit}">0</span>
+          <span class="icon-[material-symbols--visibility-outline-rounded] text-base leading-none"></span>
+          <span class="leading-none" th:text="${post.stats.visit}">
+            0
+          </span>
         </span>
         <a
           th:if="${post.stats != null}"
@@ -190,9 +184,10 @@ const cardThWith: string =
           th:aria-label="评论"
           class="post-card-stat post-card-stat-link inline-flex items-center gap-1.5"
         >
-          <span class="icon-[mdi--comment-text-outline] text-base leading-none"
-          ></span>
-          <span class="leading-none" th:text="${post.stats.comment}">0</span>
+          <span class="icon-[mdi--comment-text-outline] text-base leading-none"></span>
+          <span class="leading-none" th:text="${post.stats.comment}">
+            0
+          </span>
         </a>
         <button
           type="button"
@@ -203,17 +198,15 @@ const cardThWith: string =
           class="post-card-stat post-card-stat-like inline-flex cursor-pointer items-center gap-1.5 border-none bg-transparent"
         >
           <span class="relative inline-flex text-base leading-none">
-            <span
-              class="stat-heart-outline icon-[material-symbols--favorite-outline-rounded]"
-            ></span>
-            <span
-              class="stat-heart-filled icon-[material-symbols--favorite-rounded] absolute inset-0 opacity-0"
-            ></span>
+            <span class="stat-heart-outline icon-[material-symbols--favorite-outline-rounded]"></span>
+            <span class="stat-heart-filled icon-[material-symbols--favorite-rounded] absolute inset-0 opacity-0"></span>
           </span>
           <span
             class="post-card-like-count leading-none"
-            th:text="${post.stats.upvote}">0</span
+            th:text="${post.stats.upvote}"
           >
+            0
+          </span>
         </button>
       </div>
     </div>
@@ -233,31 +226,22 @@ const cardThWith: string =
       class="post-card-cover-bg"
       aria-hidden="true"
       th:if="${theme.config?.layout?.postList?.coverContainMode == true}"
-      th:style="|background-image: url('${post.spec.cover}${suffix}')|"></span>
-    <div
-      class="pointer-events-none absolute z-10 h-full w-full transition group-hover:bg-black/30 group-active:bg-black/50"
-    >
-    </div>
-    <div
-      class="pointer-events-none absolute z-20 flex h-full w-full items-center justify-center"
-    >
-      <span
-        class="icon-[material-symbols--chevron-right-rounded] scale-50 text-5xl text-white opacity-0 transition group-hover:scale-100 group-hover:opacity-100"
-      ></span>
+      th:style="|background-image: url('${post.spec.cover}${suffix}')|"
+    ></span>
+    <div class="pointer-events-none absolute z-10 h-full w-full transition group-hover:bg-black/30 group-active:bg-black/50"></div>
+    <div class="pointer-events-none absolute z-20 flex h-full w-full items-center justify-center">
+      <span class="icon-[material-symbols--chevron-right-rounded] scale-50 text-5xl text-white opacity-0 transition group-hover:scale-100 group-hover:opacity-100"></span>
     </div>
     <!-- 封面角标层（z-30 盖住上面两层遮罩）：左系列、右置顶。
          ⚠️ 父 <a> 已写死 aria-label=标题 ⇒ 这里的文字不会污染链接的可访问名。
          ⚠️ pointer-events-none：角标纯标识，点击应落到整张封面链接上。 -->
-    <span
-      class="post-card-badges pointer-events-none absolute inset-x-2 top-2 z-30 flex items-start justify-between gap-2"
-    >
+    <span class="post-card-badges pointer-events-none absolute inset-x-2 top-2 z-30 flex items-start justify-between gap-2">
       <PostCardSeriesBadge variant="cover" />
       <span
         class="post-card-pinned inline-flex shrink-0 items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-semibold text-white"
         th:if="${post.spec.pinned == true}"
       >
-        <span class="icon-[material-symbols--pinboard] text-sm leading-none"
-        ></span>
+        <span class="icon-[material-symbols--pinboard] text-sm leading-none"></span>
         <span class="leading-none">置顶</span>
       </span>
     </span>
@@ -283,12 +267,8 @@ const cardThWith: string =
     th:aria-label="${post.spec.title}"
     class="post-card-cover post-card-cover-placeholder group relative mx-4 -mb-2 mt-4 w-[calc(100%-2rem)] max-h-[20vh] overflow-hidden rounded-xl active:scale-95 aspect-[16/9] md:aspect-auto md:absolute md:bottom-3 md:right-3 md:top-3 md:mx-0 md:mb-0 md:mt-0 md:max-h-none md:w-(--post-card-cover-width)"
   >
-    <div
-      class="pointer-events-none absolute inset-0 z-10 flex h-full w-full items-center justify-center transition group-hover:bg-black/10 group-active:bg-black/20"
-    >
-      <span
-        class="icon-[material-symbols--article-outline-rounded] scale-90 text-4xl text-white/80 transition group-hover:scale-100"
-      ></span>
+    <div class="pointer-events-none absolute inset-0 z-10 flex h-full w-full items-center justify-center transition group-hover:bg-black/10 group-active:bg-black/20">
+      <span class="icon-[material-symbols--article-outline-rounded] scale-90 text-4xl text-white/80 transition group-hover:scale-100"></span>
     </div>
   </a>
 
@@ -300,12 +280,7 @@ const cardThWith: string =
     th:aria-label="${post.spec.title}"
     class="post-card-enter-btn btn-regular absolute bottom-3 right-3 top-3 flex w-[3.25rem] rounded-xl bg-(--enter-btn-bg) hover:bg-(--enter-btn-bg-hover) active:scale-95 active:bg-(--enter-btn-bg-active)"
   >
-    <span
-      class="icon-[material-symbols--chevron-right-rounded] mx-auto text-4xl text-(--primary) transition"
-    ></span>
+    <span class="icon-[material-symbols--chevron-right-rounded] mx-auto text-4xl text-(--primary) transition"></span>
   </a>
 </article>
-<div
-  class="post-card-divider mx-6 border-t-[1px] border-dashed border-black/10 transition last:border-t-0 dark:border-white/10 md:hidden"
->
-</div>
+<div class="post-card-divider mx-6 border-t-[1px] border-dashed border-black/10 transition last:border-t-0 dark:border-white/10 md:hidden"></div>

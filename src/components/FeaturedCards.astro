@@ -80,10 +80,9 @@ const TILE_COPY_LIST = Array.from({ length: TILE_COPIES }, (_, i) => i);
   th:with="
     fcItems=${posts.items},
     fcSource=${theme.config?.layout?.postList?.featuredSource ?: 'recent'},
-    fcRandom=${theme.config?.layout?.postList?.featuredRandom == null or theme.config?.layout?.postList?.featuredRandom},
-    fcRandomMode=${theme.config?.layout?.postList?.featuredRandomDisplay ?: (theme.config?.layout?.postList?.featuredRandom == false ? 'off' : (theme.config?.layout?.postList?.featuredRandomMobile == false ? 'desktop' : 'all'))},
-    fcPostMode=${theme.config?.layout?.postList?.featuredPostDisplay ?: (theme.config?.layout?.postList?.featuredPostMobile == false ? 'desktop' : 'all')}"
-  th:classappend="${(fcRandom ? '' : ' no-random') + (fcRandomMode == 'desktop' ? ' fc-hide-random-mobile' : '') + (fcRandomMode == 'mobile' ? ' fc-hide-random-desktop' : '') + (fcPostMode == 'desktop' ? ' fc-hide-post-mobile' : '') + (fcPostMode == 'mobile' ? ' fc-hide-post-desktop' : '') + (fcRandomMode == 'off' and fcPostMode == 'off' ? ' fc-both-off' : '')}"
+    fcRandomMode=${theme.config?.layout?.postList?.featuredRandomDisplay ?: 'all'},
+    fcPostMode=${theme.config?.layout?.postList?.featuredPostDisplay ?: 'all'}"
+  th:classappend="${(fcRandomMode == 'off' ? ' no-random' : '') + (fcRandomMode == 'desktop' ? ' fc-hide-random-mobile' : '') + (fcRandomMode == 'mobile' ? ' fc-hide-random-desktop' : '') + (fcPostMode == 'desktop' ? ' fc-hide-post-mobile' : '') + (fcPostMode == 'mobile' ? ' fc-hide-post-desktop' : '') + (fcRandomMode == 'off' and fcPostMode == 'off' ? ' fc-both-off' : '')}"
   th:attr="
     data-source=${fcSource},
     data-img-provider=${theme.config?.performance?.imageProcessing?.provider ?: 'none'},
@@ -91,68 +90,64 @@ const TILE_COPY_LIST = Array.from({ length: TILE_COPIES }, (_, i) => i);
   th:style="|animation-delay: var(--content-delay)|"
 >
   <!-- 脚本要用的文案（中文只在模板里，见文件头「实现取舍 ④」） -->
-  <span class="hidden" data-label-popular th:text="#{featured.badge.popular}"
-    >热门文章</span
-  >
-  <span class="hidden" data-label-recent th:text="#{featured.badge.recent}"
-    >最近文章</span
-  >
-  <span class="hidden" data-label-random th:text="#{featured.random.title}"
-    >随机一篇文章</span
-  >
-  <span class="hidden" data-label-hint th:text="#{featured.ring.hint}"
-    >按 Esc 取消</span
-  >
+  <span class="hidden" data-label-popular th:text="#{featured.badge.popular}">
+    热门文章
+  </span>
+  <span class="hidden" data-label-recent th:text="#{featured.badge.recent}">
+    最近文章
+  </span>
+  <span class="hidden" data-label-random th:text="#{featured.random.title}">
+    随机一篇文章
+  </span>
+  <span class="hidden" data-label-hint th:text="#{featured.ring.hint}">
+    按 Esc 取消
+  </span>
 
   <!-- ============ 左：随机一篇（点击 → 全屏转盘把一篇文章「转」出来） ============ -->
   <button
     type="button"
     id="featured-random"
     class="featured-card featured-card--random"
-    th:if="${fcRandom and fcRandomMode != 'off'}"
+    th:if="${fcRandomMode != 'off'}"
     th:aria-label="#{featured.random.title}"
     th:title="#{featured.random.title}"
   >
     <span class="featured-random-face" aria-hidden="true">
-      <span class="featured-random-face-title" th:text="${site.title}"
-        >Ethereal</span
-      >
-      <span class="featured-random-face-desc" th:text="#{featured.random.desc}"
-        >看点什么好呢</span
-      >
+      <span class="featured-random-face-title" th:text="${site.title}">
+        Ethereal
+      </span>
+      <span class="featured-random-face-desc" th:text="#{featured.random.desc}">
+        看点什么好呢
+      </span>
 
       <!-- 斜向流动的图标群：容器 -30° + 整行循环位移 = 「斜着往下动」 -->
       <span class="featured-random-tags">
         <span class="featured-random-tags-group">
           <span class="featured-random-tags-scroll">
-            {
-              TILE_COPY_LIST.map(() =>
-                TILE_PAIRS.map((pair) => (
-                  <span class="featured-random-tags-pair">
-                    {pair.map((tile) => (
-                      <span
-                        class="featured-random-tags-icon"
-                        style={`--tile-bg:${tile.color}`}
-                      >
-                        <span class={`${tile.icon} text-2xl leading-none`} />
-                      </span>
-                    ))}
-                  </span>
-                )),
-              )
-            }
+            {TILE_COPY_LIST.map(() =>
+              TILE_PAIRS.map((pair) => (
+                <span class="featured-random-tags-pair">
+                  {pair.map((tile) => (
+                    <span
+                      class="featured-random-tags-icon"
+                      style={`--tile-bg:${tile.color}`}
+                    >
+                      <span class={`${tile.icon} text-2xl leading-none`} />
+                    </span>
+                  ))}
+                </span>
+              )),
+            )}
           </span>
         </span>
       </span>
     </span>
 
     <span class="featured-random-action">
-      <span class="leading-none" th:text="#{featured.random.action}"
-        >摇一篇</span
-      >
-      <span
-        class="icon-[material-symbols--arrow-right-alt-rounded] text-base leading-none"
-      ></span>
+      <span class="leading-none" th:text="#{featured.random.action}">
+        摇一篇
+      </span>
+      <span class="icon-[material-symbols--arrow-right-alt-rounded] text-base leading-none"></span>
     </span>
 
     <!-- 悬停态：整卡翻成主色渐变面板，文案换成副文案
@@ -160,16 +155,12 @@ const TILE_COPY_LIST = Array.from({ length: TILE_COPIES }, (_, i) => i);
             这里是 `featured.random.hover`（随便逛逛）—— 想换字只改 i18n，别动结构。
          aria-hidden：读屏仍念 button 自己的 aria-label（随机一篇文章），不重复。 -->
     <span class="featured-random-hover" aria-hidden="true">
-      <span
-        class="featured-random-plane icon-[material-symbols--send-rounded] leading-none"
-      ></span>
+      <span class="featured-random-plane icon-[material-symbols--send-rounded] leading-none"></span>
       <span class="featured-random-banner">
-        <span class="leading-none" th:text="#{featured.random.hover}"
-          >随便逛逛</span
-        >
-        <span
-          class="featured-random-banner-arrow icon-[material-symbols--arrow-right-alt-rounded] leading-none"
-        ></span>
+        <span class="leading-none" th:text="#{featured.random.hover}">
+          随便逛逛
+        </span>
+        <span class="featured-random-banner-arrow icon-[material-symbols--arrow-right-alt-rounded] leading-none"></span>
       </span>
     </span>
   </button>
@@ -195,9 +186,7 @@ const TILE_COPY_LIST = Array.from({ length: TILE_COPIES }, (_, i) => i);
       >
         <!-- 右上角星标（对齐参考图右上角那枚星） -->
         <span class="featured-star" aria-hidden="true">
-          <span
-            class="icon-[material-symbols--star-rounded] text-[1.15rem] leading-none"
-          ></span>
+          <span class="icon-[material-symbols--star-rounded] text-[1.15rem] leading-none"></span>
         </span>
 
         <!-- 封面：单元素 + is-cover-empty 类（脚本要双向切换有无封面） -->
@@ -209,9 +198,7 @@ const TILE_COPY_LIST = Array.from({ length: TILE_COPIES }, (_, i) => i);
           <span class="featured-veil"></span>
           <span class="featured-arrow">
             <span class="featured-arrow-chip">
-              <span
-                class="icon-[material-symbols--chevron-right-rounded] text-4xl leading-none"
-              ></span>
+              <span class="icon-[material-symbols--chevron-right-rounded] text-4xl leading-none"></span>
             </span>
           </span>
           <!-- ⚠️🔴 必须用 th:attr 而不是 th:src —— 真机实测（scripts/tools/ThRenderProbe.java 的语义电池）：
@@ -230,9 +217,7 @@ const TILE_COPY_LIST = Array.from({ length: TILE_COPIES }, (_, i) => i);
             decoding="async"
           />
           <span class="featured-cover-fallback" aria-hidden="true">
-            <span
-              class="icon-[material-symbols--article-outline-rounded] text-5xl leading-none text-(--primary)"
-            ></span>
+            <span class="icon-[material-symbols--article-outline-rounded] text-5xl leading-none text-(--primary)"></span>
           </span>
         </span>
 
@@ -240,25 +225,29 @@ const TILE_COPY_LIST = Array.from({ length: TILE_COPIES }, (_, i) => i);
           <span
             class="featured-title"
             data-featured-title
-            th:text="${fcPost.spec.title}">Post title</span
+            th:text="${fcPost.spec.title}"
           >
+            Post title
+          </span>
           <span
             class="featured-excerpt"
             data-featured-excerpt
-            th:text="${fcPost.status.excerpt}">Excerpt</span
+            th:text="${fcPost.status.excerpt}"
           >
+            Excerpt
+          </span>
 
           <!-- 底行：左「来源徽章 + 分类色块」，右「日期」（对齐参考图） -->
           <span class="featured-card-foot">
             <span class="featured-badge featured-badge--source">
-              <span
-                class="icon-[material-symbols--local-fire-department-rounded] text-[.9rem] leading-none"
-              ></span>
+              <span class="icon-[material-symbols--local-fire-department-rounded] text-[.9rem] leading-none"></span>
               <span
                 class="leading-none"
                 data-featured-badge
-                th:text="#{featured.badge.recent}">最近文章</span
+                th:text="#{featured.badge.recent}"
               >
+                最近文章
+              </span>
             </span>
             <span
               class="featured-cat"
@@ -273,19 +262,19 @@ const TILE_COPY_LIST = Array.from({ length: TILE_COPIES }, (_, i) => i);
                 class="leading-none"
                 data-featured-cat
                 th:text="${not #lists.isEmpty(fcPost.categories) ? fcPost.categories[0].spec.displayName : ''}"
-                >分类</span
               >
+                分类
+              </span>
             </span>
             <span class="featured-meta">
-              <span
-                class="icon-[material-symbols--calendar-today-outline-rounded] text-[.9rem] leading-none"
-              ></span>
+              <span class="icon-[material-symbols--calendar-today-outline-rounded] text-[.9rem] leading-none"></span>
               <span
                 class="leading-none"
                 data-featured-date
                 th:text="${#dates.format(fcPost.spec.publishTime, 'yyyy-MM-dd')}"
-                >2026-01-01</span
               >
+                2026-01-01
+              </span>
             </span>
           </span>
         </span>
@@ -300,9 +289,7 @@ const TILE_COPY_LIST = Array.from({ length: TILE_COPIES }, (_, i) => i);
         data-dir="prev"
         th:aria-label="#{featured.nav.prev}"
       >
-        <span
-          class="icon-[material-symbols--chevron-left-rounded] text-xl leading-none"
-        ></span>
+        <span class="icon-[material-symbols--chevron-left-rounded] text-xl leading-none"></span>
       </button>
       <button
         type="button"
@@ -310,9 +297,7 @@ const TILE_COPY_LIST = Array.from({ length: TILE_COPIES }, (_, i) => i);
         data-dir="next"
         th:aria-label="#{featured.nav.next}"
       >
-        <span
-          class="icon-[material-symbols--chevron-right-rounded] text-xl leading-none"
-        ></span>
+        <span class="icon-[material-symbols--chevron-right-rounded] text-xl leading-none"></span>
       </button>
     </div>
   </div>
@@ -321,7 +306,8 @@ const TILE_COPY_LIST = Array.from({ length: TILE_COPIES }, (_, i) => i);
 <!-- 行为脚本（经典脚本产物）：左卡随机跳转（全屏转盘）+ 右卡按来源填充与换档 -->
 <script
   src={`${import.meta.env.BASE_URL.replace(/\/+$/, "")}/assets/featured-cards.js?v=${assetVersion("assets/featured-cards.js")}`}
-  defer></script>
+  defer
+></script>
 
 <style is:global>
   /* ===== 顶部两卡行 =====

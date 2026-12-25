@@ -67,7 +67,9 @@ function createShareAction({
       event.preventDefault();
       const shareUrl = new URL(href, window.location.href).href;
       if (navigator.share) {
-        void navigator.share({ title, url: shareUrl });
+        void navigator.share({ title, url: shareUrl }).catch(() => {
+          // 用户取消分享（AbortError）或环境拒绝时静默忽略
+        });
         return;
       }
       // #5：统一到 copyText（Clipboard API + execCommand 兜底）——

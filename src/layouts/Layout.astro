@@ -382,7 +382,7 @@ const themeSettingScript = `<script type="application/json" id="theme-config" da
       // Thymeleaf 运行时注入后台配色配置（Elvis 操作符同时覆盖两种可能的路径）
       var __ecs =
         /*[[${theme.config?.style?.colorScheme?.color_scheme}]]*/ "auto";
-      var __eecs = /*[[${theme.config?.layout?.mobileMenu?.enable_change_color_scheme ?: theme.config?.style?.colorScheme?.enable_change_color_scheme}]]*/ true;
+      var __eecs = /*[[${theme.config?.layout?.mobileMenu?.enable_change_color_scheme}]]*/ true;
     </script>
     <script th:inline="javascript">
       // 默认语言引导：后台「样式设置 → 主题语言 → 默认语言」非跟随系统时，

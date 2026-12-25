@@ -100,7 +100,7 @@ const className = Astro.props.class;
   <div
     class="hitokoto-card px-3"
     id="hitokotoCard"
-    th:attr="data-api=${widget?.hitokoto_api ?: widget?.api},
+    th:attr="data-api=${widget?.hitokoto_api},
       data-fallback-text=${widget?.fallback_text},
       data-fallback-source=${widget?.fallback_source}"
   >
@@ -120,8 +120,7 @@ const className = Astro.props.class;
         th:title="#{widget.hitokoto.refresh}"
         th:aria-label="#{widget.hitokoto.refresh}"
       >
-        <span class="icon-[material-symbols--refresh-rounded] iconify-spin"
-        ></span>
+        <span class="icon-[material-symbols--refresh-rounded] iconify-spin"></span>
       </button>
     </div>
     <div class="hitokoto-author-row">

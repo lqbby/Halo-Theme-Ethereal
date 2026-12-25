@@ -225,10 +225,7 @@ const {
       th:if="${mode == 'single' and !isVideo}"
       class="banner-reveal relative h-full w-full overflow-hidden opacity-0 scale-105 transition duration-[var(--dur-banner,700ms)]"
     >
-      <div
-        class="pointer-events-none absolute inset-0 bg-opacity-50 transition dark:bg-black/10"
-      >
-      </div>
+      <div class="pointer-events-none absolute inset-0 bg-opacity-50 transition dark:bg-black/10"></div>
       <!-- 桌面首图始终 eager+high：mobileActive 是「是否配置移动端独立来源」的
           服务端判定，与当前视口无关；桌面视口下 #banner 才是首屏 LCP 图，
           若按 mobileActive 降级 lazy，LCP 图在初始 HTML 里既无 preload 又 lazy，
@@ -280,7 +277,8 @@ const {
         muted
         loop
         playsinline
-        tabindex="-1"></video>
+        tabindex="-1"
+      ></video>
       <button
         id="banner-play-btn"
         th:if="${theme.config?.style?.bannerStyle?.showPauseBtn == null or theme.config?.style?.bannerStyle?.showPauseBtn}"
@@ -288,8 +286,7 @@ const {
         aria-label="暂停播放"
         class="absolute bottom-24 right-4 z-20 flex h-9 w-9 items-center justify-center rounded-full bg-black/60 text-white/85 transition-colors hover:bg-black/70 active:bg-black/80"
       >
-        <span class="icon-[material-symbols--pause-rounded] text-[1.25rem]"
-        ></span>
+        <span class="icon-[material-symbols--pause-rounded] text-[1.25rem]"></span>
       </button>
     </div>
     <div
@@ -366,7 +363,8 @@ const {
           loop
           playsinline
           preload="none"
-          tabindex="-1"></video>
+          tabindex="-1"
+        ></video>
         <button
           id="banner-play-btn-mobile"
           th:if="${theme.config?.style?.bannerStyle?.showPauseBtn == null or theme.config?.style?.bannerStyle?.showPauseBtn}"
@@ -374,8 +372,7 @@ const {
           aria-label="暂停播放"
           class="absolute bottom-24 right-4 z-20 flex h-9 w-9 items-center justify-center rounded-full bg-black/60 text-white/85 transition-colors hover:bg-black/70 active:bg-black/80"
         >
-          <span class="icon-[material-symbols--pause-rounded] text-[1.25rem]"
-          ></span>
+          <span class="icon-[material-symbols--pause-rounded] text-[1.25rem]"></span>
         </button>
       </div>
       <div
@@ -414,9 +411,7 @@ const {
          显隐仍由 th:if + components.css 的 html[data-banner-display] 规则共同控制。
          可见文本（credit.text）即天然可访问名，不设 aria-label；text 留空时运行时
          兜底为「© 当前年份 + 站点名」。 -->
-    <div
-      class="pointer-events-none absolute inset-x-0 bottom-0 z-20 mx-auto w-full xl:w-[92vw] max-w-(--page-width)"
-    >
+    <div class="pointer-events-none absolute inset-x-0 bottom-0 z-20 mx-auto w-full xl:w-[92vw] max-w-(--page-width)">
       <a
         id="banner-credit"
         th:if="${theme.config?.style?.bannerStyle?.credit?.enable != false and !#strings.isEmpty(theme.config?.style?.bannerStyle?.credit?.url)}"
@@ -425,16 +420,12 @@ const {
         rel="noopener"
         class="group pointer-events-auto onload-animation absolute bottom-4 right-4 flex h-9 items-center justify-center rounded-full bg-black/60 px-3 transition-all hover:bg-black/70 hover:pr-9 active:bg-black/80"
       >
-        <span
-          class="icon-[material-symbols--copyright-outline-rounded] mr-1 text-[1.25rem] text-white/75"
-        ></span>
+        <span class="icon-[material-symbols--copyright-outline-rounded] mr-1 text-[1.25rem] text-white/75"></span>
         <span
           class="text-xs text-white/75"
           th:text="${!#strings.isEmpty(theme.config?.style?.bannerStyle?.credit?.text) ? theme.config?.style?.bannerStyle?.credit?.text : '© ' + #dates.year(#dates.createNow()) + ' ' + site.title}"
         ></span>
-        <span
-          class="icon-[fa6-solid--arrow-up-right-from-square] absolute right-4 text-[0.75rem] text-(--primary) opacity-0 transition group-hover:opacity-100"
-        ></span>
+        <span class="icon-[fa6-solid--arrow-up-right-from-square] absolute right-4 text-[0.75rem] text-(--primary) opacity-0 transition group-hover:opacity-100"></span>
       </a>
     </div>
 
@@ -451,9 +442,7 @@ const {
       aria-label="向下滚动查看内容"
       class="scroll-down-indicator"
     >
-      <span
-        class="scroll-down-icon icon-[material-symbols--keyboard-arrow-down-rounded]"
-      ></span>
+      <span class="scroll-down-icon icon-[material-symbols--keyboard-arrow-down-rounded]"></span>
     </button>
   </div>
 
@@ -613,9 +602,7 @@ const {
           data-main-content
           class="col-span-2 min-w-0 md:col-span-1 md:row-start-1 md:col-start-2 flex flex-col gap-4"
         >
-          <div
-            th:if="${theme.config?.layout?.pageLayout?.categoryBar == null or theme.config?.layout?.pageLayout?.categoryBar}"
-          >
+          <div th:if="${theme.config?.layout?.pageLayout?.categoryBar == null or theme.config?.layout?.pageLayout?.categoryBar}">
             <CategoryBar />
           </div>
           <main id="swup-container" class="transition-swup-fade min-w-0">
@@ -663,40 +650,38 @@ const {
   </div>
 
   <div id="toc-container">
-    {
-      showToc ? (
+    {showToc ? (
+      <div
+        class="absolute z-0 hidden w-full xl:block"
+        th:classappend="${theme.config?.layout?.pageLayout?.layoutMode == 'two-column' ? '' : 'xl:!hidden'}"
+      >
         <div
-          class="absolute z-0 hidden w-full xl:block"
-          th:classappend="${theme.config?.layout?.pageLayout?.layoutMode == 'two-column' ? '' : 'xl:!hidden'}"
+          class="relative mx-auto max-w-(--page-width)"
+          th:with="tocEnabled=${theme.config?.post == null or theme.config?.post?.toc?.enable_toc == null or theme.config?.post?.toc?.enable_toc}"
         >
           <div
-            class="relative mx-auto max-w-(--page-width)"
-            th:with="tocEnabled=${theme.config?.post == null or theme.config?.post?.toc?.enable_toc == null or theme.config?.post?.toc?.enable_toc}"
+            id="toc-wrapper"
+            th:if="${tocEnabled}"
+            class="absolute -right-(--toc-width) top-0 hidden w-(--toc-width) items-center transition lg:block"
           >
             <div
-              id="toc-wrapper"
-              th:if="${tocEnabled}"
-              class="absolute -right-(--toc-width) top-0 hidden w-(--toc-width) items-center transition lg:block"
+              id="toc-inner-wrapper"
+              data-toc-scroll
+              class="hide-scrollbar fixed top-14 h-[calc(100vh-20rem)] w-(--toc-width) overflow-x-hidden overflow-y-scroll"
             >
-              <div
-                id="toc-inner-wrapper"
-                data-toc-scroll
-                class="hide-scrollbar fixed top-14 h-[calc(100vh-20rem)] w-(--toc-width) overflow-x-hidden overflow-y-scroll"
-              >
-                <div id="toc" class="transition-swup-fade h-full w-full">
-                  <div class="h-8 w-full" />
-                  <TOC showEmptyMessage={false} />
-                  <div class="h-8 w-full" />
-                </div>
+              <div id="toc" class="transition-swup-fade h-full w-full">
+                <div class="h-8 w-full" />
+                <TOC showEmptyMessage={false} />
+                <div class="h-8 w-full" />
               </div>
             </div>
-            <div id="toc" th:unless="${tocEnabled}" />
           </div>
+          <div id="toc" th:unless="${tocEnabled}" />
         </div>
-      ) : (
-        <div id="toc" />
-      )
-    }
+      </div>
+    ) : (
+      <div id="toc" />
+    )}
   </div>
 
   <!-- 移动端目录弹窗（I29）：swup 容器，换页时整容器替换 → 弹窗自动关闭、
@@ -708,36 +693,34 @@ const {
     th:with="tocBtnEnabled=${theme.config?.layout?.floatingButtons == null or theme.config?.layout?.floatingButtons?.enable_toc}, tocEnabled=${theme.config?.post == null or theme.config?.post?.toc?.enable_toc == null or theme.config?.post?.toc?.enable_toc}"
     aria-hidden="true"
   >
-    {
-      showToc ? (
-        <div th:if="${tocBtnEnabled and tocEnabled}" th:remove="tag">
-          <div
-            class="toc-popup-card card-base pointer-events-auto"
-            role="dialog"
-            aria-modal="false"
-            th:aria-label="#{widget.toc.title}"
-          >
-            <div class="shrink-0">
-              <h3
-                class="relative mb-2 ml-8 mt-4 text-lg font-bold text-neutral-900 transition before:absolute before:left-[-16px] before:top-1/2 before:h-4 before:w-1 before:-translate-y-1/2 before:rounded-md before:bg-(--primary) dark:text-neutral-100"
-                th:text="#{widget.toc.title}"
-              >
-                目录
-              </h3>
-            </div>
-            <div
-              id="toc-popup-scroll"
-              data-toc-scroll
-              class="toc-popup-scroll hide-scrollbar min-h-0 flex-1 overflow-x-hidden overflow-y-auto px-2 pb-3"
+    {showToc ? (
+      <div th:if="${tocBtnEnabled and tocEnabled}" th:remove="tag">
+        <div
+          class="toc-popup-card card-base pointer-events-auto"
+          role="dialog"
+          aria-modal="false"
+          th:aria-label="#{widget.toc.title}"
+        >
+          <div class="shrink-0">
+            <h3
+              class="relative mb-2 ml-8 mt-4 text-lg font-bold text-neutral-900 transition before:absolute before:left-[-16px] before:top-1/2 before:h-4 before:w-1 before:-translate-y-1/2 before:rounded-md before:bg-(--primary) dark:text-neutral-100"
+              th:text="#{widget.toc.title}"
             >
-              <TOC showEmptyMessage={true} />
-            </div>
+              目录
+            </h3>
+          </div>
+          <div
+            id="toc-popup-scroll"
+            data-toc-scroll
+            class="toc-popup-scroll hide-scrollbar min-h-0 flex-1 overflow-x-hidden overflow-y-auto px-2 pb-3"
+          >
+            <TOC showEmptyMessage={true} />
           </div>
         </div>
-      ) : (
-        <div />
-      )
-    }
+      </div>
+    ) : (
+      <div />
+    )}
   </div>
 
   <!-- Banner 脚本：所有页面均加载（脚本自身有全局守卫，非首页无副作用），
@@ -749,27 +732,32 @@ const {
   <div th:with={bannerThWith()} th:remove="tag">
     <script
       src={`${import.meta.env.BASE_URL.replace(/\/+$/, "")}/assets/banner-responsive.js?v=${assetVersion("assets/banner-responsive.js")}`}
-      defer></script>
+      defer
+    ></script>
     <script
       th:if="${mode == 'carousel' or (mobileActive and mobileMode == 'carousel')}"
       src={`${import.meta.env.BASE_URL.replace(/\/+$/, "")}/assets/banner-carousel.js?v=${assetVersion("assets/banner-carousel.js")}`}
       data-swup-ignore-script
-      defer></script>
+      defer
+    ></script>
     <script
       th:if="${(mode == 'single' and isVideo) or (mobileActive and mobileIsVideo)}"
       src={`${import.meta.env.BASE_URL.replace(/\/+$/, "")}/assets/banner-media.js?v=${assetVersion("assets/banner-media.js")}`}
       data-swup-ignore-script
-      defer></script>
+      defer
+    ></script>
     <script
       th:if="${mobileActive}"
       src={`${import.meta.env.BASE_URL.replace(/\/+$/, "")}/assets/banner-src-switch.js?v=${assetVersion("assets/banner-src-switch.js")}`}
-      defer></script>
+      defer
+    ></script>
     <!-- 暗色壁纸切换：监听 html.dark 变化，把带 data-theme-src 的 banner 图片
          在亮/暗两套壁纸间切换（无 data-theme-src 时无副作用） -->
     <script
       src={`${import.meta.env.BASE_URL.replace(/\/+$/, "")}/assets/banner-theme-switch.js?v=${assetVersion("assets/banner-theme-switch.js")}`}
       data-swup-ignore-script
-      defer></script>
+      defer
+    ></script>
     <!-- 2026-11-19：banner-typewriter / banner-drop 已移除 —— HomeHeroCard 重写后
          不再渲染 #banner-subtitle，两者读到的元素恒为 null，属死管线（ocr 评审指出）。
          副标题现在由 content-in 入场 + is-motion-settled 定格管理。 -->
@@ -781,7 +769,8 @@ const {
       th:if="${theme.config?.style?.styleSwitches?.sakura == true or theme.config?.layout?.mobileMenu?.visitorStyle?.enable != false}"
       src={`${import.meta.env.BASE_URL.replace(/\/+$/, "")}/assets/sakura.js?v=${assetVersion("assets/sakura.js")}-${assetVersion("assets/sakura-worker.js")}-${assetVersion("assets/images/effects/sakura.png")}`}
       data-swup-ignore-script
-      defer></script>
+      defer
+    ></script>
   </div>
 
   <script is:inline data-swup-ignore-script>
@@ -803,27 +792,25 @@ const {
     })();
   </script>
 
-  {
-    /* 随机钓鱼：原为内联脚本（约 170 行，每页重复下发），已外置为经典脚本
+  {/* 随机钓鱼：原为内联脚本（约 170 行，每页重复下发），已外置为经典脚本
       public/assets/random-fish.js（源码 src/scripts/assets/random-fish.ts）。
-      门控条件与原先完全一致：总开关 mods.enable 且 enable_random_fish 未显式关闭 */
-  }
+      门控条件与原先完全一致：总开关 mods.enable 且 enable_random_fish 未显式关闭 */}
   <script
-    th:if="${(theme.config?.mods?.enable == null ? true : theme.config?.mods?.enable) && ((theme.config?.extendPages?.friends != null ? theme.config?.extendPages?.friends?.enable_random_fish : theme.config?.friends?.enable_random_fish) == null || (theme.config?.extendPages?.friends != null ? theme.config?.extendPages?.friends?.enable_random_fish : theme.config?.friends?.enable_random_fish))}"
+    th:if="${(theme.config?.mods?.enable == null ? true : theme.config?.mods?.enable) && (theme.config?.extendPages?.friends?.enable_random_fish == null || theme.config?.extendPages?.friends?.enable_random_fish)}"
     src={`${import.meta.env.BASE_URL.replace(/\/+$/, "")}/assets/random-fish.js?v=${assetVersion("assets/random-fish.js")}`}
     data-swup-ignore-script
-    defer></script>
+    defer
+  ></script>
 
-  {
-    /* 页脚友情链接「随机」渲染（源码 src/scripts/assets/footer-friends.ts）。
+  {/* 页脚友情链接「随机」渲染（源码 src/scripts/assets/footer-friends.ts）。
       门控条件必须与 components/FooterFriendLinks.astro 的 <nav> th:if **完全一致**
       （PluginLinks + Ethereal 配套 + 总开关），否则会出现「脚本在跑但容器不在」或反之。
       放在布局层而不是组件里：一页有两份页脚（桌面/移动），放组件里会下发两次。
       🔴 脚本必须幂等 —— @swup/scripts-plugin 每次 content:replace 会重建并重执行
-        整个 document 的所有 <script>（详见脚本头部注释）。 */
-  }
+        整个 document 的所有 <script>（详见脚本头部注释）。 */}
   <script
     th:if="${pluginFinder.available('PluginLinks') && pluginFinder.available('ethereal-companion') && theme.config?.footer?.friendLinks?.enable_friend_links == true}"
     src={`${import.meta.env.BASE_URL.replace(/\/+$/, "")}/assets/footer-friends.js?v=${assetVersion("assets/footer-friends.js")}`}
-    defer></script>
+    defer
+  ></script>
 </Layout>

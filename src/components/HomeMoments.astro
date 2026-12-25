@@ -40,8 +40,7 @@
  * - 瞬间与项目都 SSR 渲染，JS 只负责：① 瞬间富文本 content.raw → 首行纯文本
  *   回填（隐藏 span 传值，避免 HTML 转义外露）；② 把内容补足到「一屏以上」再
  *   克隆成两半做无缝滚动；③ 标签胶囊提取去重计数。
- * - 开关：theme.config.layout.homeMoments.show（v1.7.39 起；旧路径 postList.showHomeMoments 仍兼容），
- *   数量：homeMoments.count（旧 postList.homeMomentsCount 兼容）
+ * - 开关：theme.config.layout.homeMoments.show；数量：layout.homeMoments.count
  * - Finder 用 ?. 空安全：插件未装时短路为 null，只显示空态，绝不崩页。
  */
 ---
@@ -49,8 +48,9 @@
 <section
   id="home-moments"
   class="card-base onload-animation relative mb-4 overflow-hidden px-4 py-4"
-  th:if="${(theme.config?.layout?.homeMoments?.show ?: theme.config?.layout?.postList?.showHomeMoments) == null or (theme.config?.layout?.homeMoments?.show ?: theme.config?.layout?.postList?.showHomeMoments)}"
-  th:with="homeMoments = ${momentFinder?.list({size: (theme.config?.layout?.homeMoments?.count ?: theme.config?.layout?.postList?.homeMomentsCount) ?: 10})},
+  th:if="${theme.config?.layout?.homeMoments?.show != false}"
+  th:with="homeMomentsCount=${theme.config?.layout?.homeMoments?.count != null ? (('' + theme.config?.layout?.homeMoments?.count) matches '-?\d+' ? #conversions.convert(theme.config?.layout?.homeMoments?.count, 'java.lang.Integer') : 10) : 10},
+           homeMoments = ${momentFinder?.list({size: homeMomentsCount})},
            homeProjects = ${projectFinder?.listBy('', '', '', '', 1, 999)}"
 >
   <!-- 装饰性覆盖层：父级 home-moments-wrap 为 pointer-events-none，本层继承后
@@ -65,13 +65,13 @@
       th:href="@{/moments}"
       class="home-moments-badge group flex shrink-0 items-center gap-1.5 rounded-lg bg-(--btn-regular-bg) px-3 py-1.5 transition hover:bg-(--btn-regular-bg-hover) active:scale-95"
     >
-      <span
-        class="icon-[material-symbols--auto-awesome-outline-rounded] text-base text-(--primary)"
-      ></span>
+      <span class="icon-[material-symbols--auto-awesome-outline-rounded] text-base text-(--primary)"></span>
       <span
         class="text-sm font-bold text-(--btn-content)"
-        th:text="#{page.moments.title}">瞬间</span
+        th:text="#{page.moments.title}"
       >
+        瞬间
+      </span>
     </a>
 
     <!-- 左半：瞬间（向左滚）。SSR 渲染最近瞬间条目（momentFinder 由瞬间插件注入
@@ -99,13 +99,16 @@
             <span
               class="home-moment-owner text-sm font-bold text-(--primary)"
               th:if="${moment.owner != null and not #strings.isEmpty(moment.owner.displayName)}"
-              th:text="${moment.owner.displayName}">作者</span
+              th:text="${moment.owner.displayName}"
             >
+              作者
+            </span>
             <span
               class="text-sm text-(--primary)"
               th:if="${moment.owner != null and not #strings.isEmpty(moment.owner.displayName)}"
-              >：</span
             >
+              ：
+            </span>
             <!-- 带配图的瞬间：给一枚「图片」徽章（纯装饰，读屏由链接文字承担） -->
             <span
               class="home-moment-media icon-[material-symbols--image-outline-rounded] text-sm text-50"
@@ -119,15 +122,18 @@
                  行内多段会被 HTML 折叠成单空格，视觉截断交给 .home-moment-text 的 nowrap+ellipsis。 -->
             <span
               class="home-moment-text text-sm text-50"
-              th:text="${momentText}"></span>
+              th:text="${momentText}"
+            ></span>
             <span
               class="home-moment-dot mx-3 inline-block h-1 w-1 shrink-0 rounded-full bg-(--primary)/40"
-              aria-hidden="true"></span>
+              aria-hidden="true"
+            ></span>
             <span
               class="home-moment-tag-data"
               style="display:none"
               th:each="tagName : ${moment.spec.tags}"
-              th:text="${tagName}"></span>
+              th:text="${tagName}"
+            ></span>
           </a>
         </div>
       </div>
@@ -168,8 +174,10 @@
         id="home-moments-hint"
         class="home-moments-hint"
         aria-hidden="true"
-        hidden>拖动可调整比例</span
+        hidden
       >
+        拖动可调整比例
+      </span>
     </div>
 
     <!-- 右半：项目名称（1.4.54 起与左半同向、都向左滚，见文件头「运动方向」），只跑名称 -->
@@ -190,11 +198,14 @@
           >
             <span
               class="home-moment-text text-sm text-50"
-              th:text="${project.title}">项目</span
+              th:text="${project.title}"
             >
+              项目
+            </span>
             <span
               class="home-moment-dot mx-3 inline-block h-1 w-1 shrink-0 rounded-full bg-(--primary)/40"
-              aria-hidden="true"></span>
+              aria-hidden="true"
+            ></span>
           </a>
         </div>
       </div>
@@ -226,11 +237,11 @@
     >
       <span
         class="text-sm font-bold text-(--btn-content)"
-        th:text="#{page.portfolio.title}">项目</span
+        th:text="#{page.portfolio.title}"
       >
-      <span
-        class="icon-[material-symbols--rocket-launch-outline-rounded] text-base text-(--primary)"
-      ></span>
+        项目
+      </span>
+      <span class="icon-[material-symbols--rocket-launch-outline-rounded] text-base text-(--primary)"></span>
     </a>
   </div>
 
@@ -238,8 +249,7 @@
   <div
     id="home-moments-tags"
     class="relative z-10 mt-3 flex flex-wrap items-center gap-2"
-  >
-  </div>
+  ></div>
 </section>
 
 <style is:global>

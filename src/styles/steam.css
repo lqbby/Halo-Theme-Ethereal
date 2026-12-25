@@ -68,8 +68,9 @@
   height: 100%;
   border-radius: var(--radius-large);
   object-fit: cover;
-  /* 未加载/加载失败时露出容器底色，不留白色破图块 */
-  background: var(--btn-regular-bg);
+  /* 未加载/加载失败时露出容器底色，不留白色破图块（只写 background-color，
+     不用 background 简写，避免未分层规则压掉 image-loading.css 的占位背景） */
+  background-color: var(--btn-regular-bg);
 }
 
 /* 状态点：离线=灰、在线=绿、正在游戏=主题主色。
@@ -385,7 +386,7 @@
 }
 
 /* 封面缺失/加载失败：图片淡出，露出容器底色 + 占位图标。
-   占位图标用主题现成的 Iconify 掩码类（icon-[…]，见 steam.astro），
+   占位图标用主题现成的 Iconify 掩码类（icon- 前缀，见 steam.astro），
    由 Tailwind/@iconify 插件生成 mask-image + 背景色，**不额外请求资源**，
    也避免手写 SVG path（手编 path 极易画歪，且无法跟随 --btn-content 取色）。 */
 .steam-cover.is-broken img {

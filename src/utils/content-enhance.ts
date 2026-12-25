@@ -110,8 +110,14 @@ export function initContentEnhance() {
     enhanceHeadings(root);
 
     // L3 短代码：动态 import，避免非短代码页面加载解析逻辑。
-    import("./shortcode").then(({ renderShortcodes }) => {
-      renderShortcodes(root);
-    });
+    import("./shortcode")
+      .then(({ renderShortcodes }) => {
+        renderShortcodes(root);
+      })
+      .catch((err) => {
+        // 模块加载失败时撤销增强标记，下次 page:view 还能重试
+        console.error("[content-enhance] shortcode module load failed:", err);
+        delete root.dataset.contentEnhanced;
+      });
   });
 }

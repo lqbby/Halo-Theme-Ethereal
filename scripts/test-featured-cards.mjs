@@ -540,11 +540,10 @@ console.log(`产物目录：${tplDir}\n`);
 
   // ---- 左卡（随机一篇）：斜向常驻流动 ----
   check(
-    "左卡是 <button>，且被 fcRandom 设置门控",
+    "左卡是 <button>，且被 fcRandomMode 设置门控",
     /<button[^>]*id="featured-random"/.test(idx) &&
-      // 门控已演进为「开关 + 显示范围」双条件（featuredRandomDisplay），
-      // 与 seriesDisplay 同一轮改造；旧断言只认 th:if="${fcRandom}" 已过时。
-      idx.includes("th:if=\"${fcRandom and fcRandomMode != 'off'}\""),
+      // 显示范围门控：featuredRandomDisplay 缺省 all，off 时隐藏
+      idx.includes("th:if=\"${fcRandomMode != 'off'}\""),
   );
   check(
     "左卡图标格 12×3=36 格、6×3=18 列",
@@ -1288,4 +1287,4 @@ console.log("[11] 无封面文章：切 is-cover-empty 并摘掉 src");
 console.log(
   `\n通过 ${pass} 项${fails.length ? `，失败 ${fails.length} 项：\n - ${fails.join("\n - ")}` : "，全部通过"}`,
 );
-process.exitCode = (fails.length ? 1 : 0);
+process.exitCode = fails.length ? 1 : 0;

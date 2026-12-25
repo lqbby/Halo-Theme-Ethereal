@@ -6,7 +6,7 @@
 //   P1 移动端列表的 FormKit 条件字段 key 必须与左栏区分（`mobile_widget_*`）——
 //      同名 key 会在 preserve 下互相覆盖（上游明示）；三条列表的 select id 也须互异
 //   P2 三个小组件数组都要有 itemLabels（否则后台条目列出全部字段，上游已示范写法）
-//   P3 小组件里的图标必须用 span + icon-[...]（astro-icon 的 <Icon> 走 sprite，
+//   P3 小组件里的图标必须用 span + icon- 前缀类（astro-icon 的 <Icon> 走 sprite，
 //      仅在首次使用处输出 <symbol>；该处由 Thymeleaf 运行期决定渲不渲染时图标全丢）
 //   P4 构建期图标遮罩前缀守卫（ensure-icon-mask-prefix）必须挂在 astro:build:done
 import { readFileSync, readdirSync } from "node:fs";
@@ -76,10 +76,10 @@ for (const name of ["widgets", "mobileWidgets", "rightWidgets"]) {
   const i = idx(`name: ${name}`);
   const seg = src.slice(i, i + 12).join("\n");
   check(
-    `P2 ${name} 有 itemLabels（$value.value / $value.name）`,
+    `P2 ${name} 有 itemLabels（$value.value）`,
     /itemLabels:/.test(seg) &&
       /label: \$value\.value/.test(seg) &&
-      /label: \$value\.name/.test(seg),
+      !/label: \$value\.name/.test(seg),
     true,
   );
 }
@@ -87,12 +87,12 @@ for (const name of ["widgets", "mobileWidgets", "rightWidgets"]) {
 {
   const mp = readFileSync(join(W, "MusicPlayer.astro"), "utf8");
   check(
-    "P3 MusicPlayer 不含 astro-icon <Icon>（改用 icon-[...] span）",
+    "P3 MusicPlayer 不含 astro-icon <Icon>（改用 icon- 前缀类 span）",
     !/<Icon\b/.test(mp) && !/astro-icon/.test(mp),
     true,
   );
   check(
-    "P3b MusicPlayer 的图标改用 icon-[...]（抽查播放键）",
+    "P3b MusicPlayer 的图标改用 icon- 前缀类（抽查播放键）",
     /icon-\[material-symbols--play-arrow-rounded\]/.test(mp),
     true,
   );
@@ -214,4 +214,4 @@ for (const name of ["widgets", "mobileWidgets", "rightWidgets"]) {
 }
 
 console.log(failures === 0 ? "\n✅ 全部通过" : `\n❌ ${failures} 项失败`);
-process.exitCode = (failures === 0 ? 0 : 1);
+process.exitCode = failures === 0 ? 0 : 1;

@@ -20,16 +20,10 @@ const currentYear = new Date().getFullYear();
     class="relative mx-8 my-6 flex items-center justify-center md:mx-32"
   >
     <!-- 贯穿渐隐线：中部最浓、两端透明；星芒位于正中覆盖断口 -->
-    <span
-      class="pointer-events-none absolute left-0 right-0 top-1/2 h-px -translate-y-1/2 bg-gradient-to-r from-transparent via-(--primary)/25 to-transparent"
-    ></span>
+    <span class="pointer-events-none absolute left-0 right-0 top-1/2 h-px -translate-y-1/2 bg-gradient-to-r from-transparent via-(--primary)/25 to-transparent"></span>
     <!-- 居中星芒徽标（底色圆遮罩，避免细线穿过星星） -->
-    <span
-      class="relative z-10 inline-flex size-7 items-center justify-center rounded-full bg-(--page-bg) text-(--primary)"
-    >
-      <span
-        class="absolute inset-0 rounded-full border border-(--primary)/30 transition"
-      ></span>
+    <span class="relative z-10 inline-flex size-7 items-center justify-center rounded-full bg-(--page-bg) text-(--primary)">
+      <span class="absolute inset-0 rounded-full border border-(--primary)/30 transition"></span>
       <svg
         viewBox="0 0 24 24"
         class="size-3.5 drop-shadow-sm"
@@ -45,8 +39,7 @@ const currentYear = new Date().getFullYear();
   <div
     th:unless="${footerStar}"
     class="mx-8 my-10 border-t border-dashed border-(--primary)/15 transition dark:border-(--primary)/20 md:mx-32"
-  >
-  </div>
+  ></div>
 
   <!-- 页脚友情链接：两种形态二选一（2026-09-13 调整）
        · 卡片样式（魔改开 且 footer.style == 'card'）→ 嵌进下方卡片页脚顶行的中间空白，
@@ -72,39 +65,53 @@ const currentYear = new Date().getFullYear();
     class="mb-12 flex flex-col items-center justify-center rounded-2xl px-6 text-center text-sm text-50 transition"
   >
     <div class="flex flex-wrap items-center justify-center gap-x-2 gap-y-1">
-      <span
-        >&copy; <span id="copyright-year">{currentYear}</span>{" "}
+      <span>
+        &copy; <span id="copyright-year">{currentYear}</span>{" "}
         <span th:text="${site.title}">Ethereal</span>.{" "}
-        <span th:text="#{footer.rights}">All Rights Reserved.</span></span
-      >
+        <span th:text="#{footer.rights}">All Rights Reserved.</span>
+      </span>
       <span class="whitespace-nowrap">
         <span
           th:if="${theme.config?.footer?.displayLinks?.enable_privacy != null ? theme.config?.footer?.displayLinks?.enable_privacy : false}"
           th:remove="tag"
-          >/&nbsp;<a
+        >
+          /&nbsp;
+          <a
             class="link font-medium text-(--primary)"
             th:href="@{${theme.config?.footer?.displayLinks?.privacy_url != null ? theme.config?.footer?.displayLinks?.privacy_url : '/privacy'}}"
-            th:text="#{common.privacyPolicy}">隐私政策</a
-          ></span
-        >
+            th:text="#{common.privacyPolicy}"
+          >
+            隐私政策
+          </a>
+        </span>
         <span
           th:if="${pluginFinder.available('PluginFeed') && (theme.config?.footer?.displayLinks?.enable_rss == null || theme.config?.footer?.displayLinks?.enable_rss)}"
           th:remove="tag"
-          >&nbsp;/&nbsp;<a
+        >
+          &nbsp;/&nbsp;
+          <a
             class="link font-medium text-(--primary)"
             target="_blank"
-            th:href="@{/rss.xml}">RSS</a
-          ></span
-        >
+            rel="noopener noreferrer"
+            th:href="@{/rss.xml}"
+          >
+            RSS
+          </a>
+        </span>
         <span
           th:if="${pluginFinder.available('PluginSitemap') && (theme.config?.footer?.displayLinks?.enable_sitemap == null || theme.config?.footer?.displayLinks?.enable_sitemap)}"
           th:remove="tag"
-          >&nbsp;/&nbsp;<a
+        >
+          &nbsp;/&nbsp;
+          <a
             class="link font-medium text-(--primary)"
             target="_blank"
-            th:href="@{/sitemap.xml}">Sitemap</a
-          ></span
-        >
+            rel="noopener noreferrer"
+            th:href="@{/sitemap.xml}"
+          >
+            Sitemap
+          </a>
+        </span>
       </span>
     </div>
     <!-- 自定义页脚链接 -->
@@ -119,21 +126,27 @@ const currentYear = new Date().getFullYear();
         <span
           th:if="${not #strings.isEmpty(link.html)}"
           th:remove="tag"
-          th:utext="${link.html}"></span>
+          th:utext="${link.html}"
+        ></span>
         <span th:unless="${not #strings.isEmpty(link.html)}" th:remove="tag">
           <span th:if="${not stat.first}"> / </span>
           <a
             th:if="${not #strings.isEmpty(link.url)}"
             class="link font-medium text-(--primary)"
             target="_blank"
+            rel="noopener noreferrer"
             th:href="${link.url}"
-            th:text="${link.name}">Link</a
+            th:text="${link.name}"
           >
+            Link
+          </a>
           <span
             th:unless="${not #strings.isEmpty(link.url)}"
             class="link font-medium text-(--primary)"
-            th:text="${link.name}">Link</span
+            th:text="${link.name}"
           >
+            Link
+          </span>
         </span>
       </span>
     </div>
@@ -146,10 +159,12 @@ const currentYear = new Date().getFullYear();
         class="inline-flex items-center gap-1 link font-medium text-(--primary)"
         th:href="${theme.config?.footer?.beian?.icp_link}"
         target="_blank"
+        rel="noopener noreferrer"
       >
-        <span class="icon-[material-symbols--verified-outline-rounded] h-4 w-4"
-        ></span>
-        <span class="text-sm" th:text="${theme.config?.footer?.beian?.icp_text}"
+        <span class="icon-[material-symbols--verified-outline-rounded] h-4 w-4"></span>
+        <span
+          class="text-sm"
+          th:text="${theme.config?.footer?.beian?.icp_text}"
         ></span>
       </a>
       <a
@@ -157,6 +172,7 @@ const currentYear = new Date().getFullYear();
         class="inline-flex items-center gap-1 link font-medium text-(--primary)"
         th:href="${theme.config?.footer?.beian?.gongan_link}"
         target="_blank"
+        rel="noopener noreferrer"
       >
         <img
           src={`/themes/Ethereal/assets/images/ghs.png?v=${assetVersion("assets/images/ghs.png")}`}
@@ -169,7 +185,8 @@ const currentYear = new Date().getFullYear();
         />
         <span
           class="text-sm"
-          th:text="${theme.config?.footer?.beian?.gongan_text}"></span>
+          th:text="${theme.config?.footer?.beian?.gongan_text}"
+        ></span>
       </a>
     </div>
     <div
@@ -180,13 +197,20 @@ const currentYear = new Date().getFullYear();
       <a
         class="link font-medium text-(--primary)"
         target="_blank"
-        href="https://www.halo.run">Halo</a
-      >{" "}&{" "}
+        rel="noopener noreferrer"
+        href="https://www.halo.run"
+      >
+        Halo
+      </a>{" "}
+      &{" "}
       <a
         class="link font-medium text-(--primary)"
         target="_blank"
-        href="https://github.com/AloneNanNan/halo-theme-ethereal">Ethereal</a
+        rel="noopener noreferrer"
+        href="https://github.com/AloneNanNan/halo-theme-ethereal"
       >
+        Ethereal
+      </a>
     </div>
   </footer>
 
@@ -202,13 +226,9 @@ const currentYear = new Date().getFullYear();
          自动吃掉 justify-between 留下的空白；窄屏（<sm）整行折成纵向，
          友链自然落到身份与社交之间，不会溢出。
          ⚠️ 用 order 类保证折行后顺序仍是 身份 → 友链 → 社交（DOM 顺序即如此，无需额外处理）。 -->
-    <div
-      class="flex flex-col gap-5 px-6 pb-6 pt-6 sm:flex-row sm:items-center sm:justify-between sm:px-8"
-    >
+    <div class="flex flex-col gap-5 px-6 pb-6 pt-6 sm:flex-row sm:items-center sm:justify-between sm:px-8">
       <div class="min-w-0">
-        <div
-          class="relative mb-1.5 pl-5 text-xl font-bold text-neutral-900 transition before:absolute before:left-0 before:top-1/2 before:h-5 before:w-1 before:-translate-y-1/2 before:rounded-md before:bg-(--primary) dark:text-neutral-100"
-        >
+        <div class="relative mb-1.5 pl-5 text-xl font-bold text-neutral-900 transition before:absolute before:left-0 before:top-1/2 before:h-5 before:w-1 before:-translate-y-1/2 before:rounded-md before:bg-(--primary) dark:text-neutral-100">
           <span th:text="${site.title}">Ethereal</span>
         </div>
         <div
@@ -238,57 +258,64 @@ const currentYear = new Date().getFullYear();
           rel="noopener noreferrer"
           class="btn-regular size-9 rounded-lg transition-transform duration-200 hover:-translate-y-0.5 hover:scale-105 active:scale-90"
           th:utext="${social.social_icon.value}"
-        >
-        </a>
+        ></a>
       </div>
     </div>
 
     <!-- 分隔线 -->
-    <div
-      class="mx-6 border-t border-dashed border-(--primary)/15 transition dark:border-(--primary)/20 sm:mx-8"
-    >
-    </div>
+    <div class="mx-6 border-t border-dashed border-(--primary)/15 transition dark:border-(--primary)/20 sm:mx-8"></div>
 
     <!-- 底部：版权/链接（左） + 备案/署名（右） -->
-    <div
-      class="flex flex-col gap-3 px-6 py-5 text-sm text-50 sm:flex-row sm:items-center sm:justify-between sm:px-8"
-    >
+    <div class="flex flex-col gap-3 px-6 py-5 text-sm text-50 sm:flex-row sm:items-center sm:justify-between sm:px-8">
       <!-- 左：版权 + 链接 + 自定义链接 -->
       <div class="flex min-w-0 flex-col gap-1.5">
         <div class="flex flex-wrap items-center gap-x-2 gap-y-1">
-          <span
-            >&copy; <span id="copyright-year-card">{currentYear}</span>
+          <span>
+            &copy; <span id="copyright-year-card">{currentYear}</span>
             <span th:text="${site.title}">Ethereal</span>.
-            <span th:text="#{footer.rights}">All Rights Reserved.</span></span
-          >
+            <span th:text="#{footer.rights}">All Rights Reserved.</span>
+          </span>
           <span class="whitespace-nowrap">
             <span
               th:if="${theme.config?.footer?.displayLinks?.enable_privacy != null ? theme.config?.footer?.displayLinks?.enable_privacy : false}"
               th:remove="tag"
-              >/&nbsp;<a
+            >
+              /&nbsp;
+              <a
                 class="link font-medium text-(--primary)"
                 th:href="@{${theme.config?.footer?.displayLinks?.privacy_url != null ? theme.config?.footer?.displayLinks?.privacy_url : '/privacy'}}"
-                >隐私政策</a
-              ></span
-            >
+              >
+                隐私政策
+              </a>
+            </span>
             <span
               th:if="${pluginFinder.available('PluginFeed') && (theme.config?.footer?.displayLinks?.enable_rss == null || theme.config?.footer?.displayLinks?.enable_rss)}"
               th:remove="tag"
-              >&nbsp;/&nbsp;<a
+            >
+              &nbsp;/&nbsp;
+              <a
                 class="link font-medium text-(--primary)"
                 target="_blank"
-                th:href="@{/rss.xml}">RSS</a
-              ></span
-            >
+                rel="noopener noreferrer"
+                th:href="@{/rss.xml}"
+              >
+                RSS
+              </a>
+            </span>
             <span
               th:if="${pluginFinder.available('PluginSitemap') && (theme.config?.footer?.displayLinks?.enable_sitemap == null || theme.config?.footer?.displayLinks?.enable_sitemap)}"
               th:remove="tag"
-              >&nbsp;/&nbsp;<a
+            >
+              &nbsp;/&nbsp;
+              <a
                 class="link font-medium text-(--primary)"
                 target="_blank"
-                th:href="@{/sitemap.xml}">Sitemap</a
-              ></span
-            >
+                rel="noopener noreferrer"
+                th:href="@{/sitemap.xml}"
+              >
+                Sitemap
+              </a>
+            </span>
           </span>
         </div>
 
@@ -304,7 +331,8 @@ const currentYear = new Date().getFullYear();
             <span
               th:if="${not #strings.isEmpty(link.html)}"
               th:remove="tag"
-              th:utext="${link.html}"></span>
+              th:utext="${link.html}"
+            ></span>
             <span
               th:unless="${not #strings.isEmpty(link.html)}"
               th:remove="tag"
@@ -314,14 +342,19 @@ const currentYear = new Date().getFullYear();
                 th:if="${not #strings.isEmpty(link.url)}"
                 class="link font-medium text-(--primary)"
                 target="_blank"
+                rel="noopener noreferrer"
                 th:href="${link.url}"
-                th:text="${link.name}">Link</a
+                th:text="${link.name}"
               >
+                Link
+              </a>
               <span
                 th:unless="${not #strings.isEmpty(link.url)}"
                 class="link font-medium text-(--primary)"
-                th:text="${link.name}">Link</span
+                th:text="${link.name}"
               >
+                Link
+              </span>
             </span>
           </span>
         </div>
@@ -339,19 +372,20 @@ const currentYear = new Date().getFullYear();
             class="inline-flex items-center gap-1 link font-medium text-(--primary)"
             th:href="${theme.config?.footer?.beian?.icp_link}"
             target="_blank"
+            rel="noopener noreferrer"
           >
-            <span
-              class="icon-[material-symbols--verified-outline-rounded] h-4 w-4"
-            ></span>
+            <span class="icon-[material-symbols--verified-outline-rounded] h-4 w-4"></span>
             <span
               class="text-sm"
-              th:text="${theme.config?.footer?.beian?.icp_text}"></span>
+              th:text="${theme.config?.footer?.beian?.icp_text}"
+            ></span>
           </a>
           <a
             th:if="${not #strings.isEmpty(theme.config?.footer?.beian?.gongan_text)}"
             class="inline-flex items-center gap-1 link font-medium text-(--primary)"
             th:href="${theme.config?.footer?.beian?.gongan_link}"
             target="_blank"
+            rel="noopener noreferrer"
           >
             <img
               src={`/themes/Ethereal/assets/images/ghs.png?v=${assetVersion("assets/images/ghs.png")}`}
@@ -364,26 +398,31 @@ const currentYear = new Date().getFullYear();
             />
             <span
               class="text-sm"
-              th:text="${theme.config?.footer?.beian?.gongan_text}"></span>
+              th:text="${theme.config?.footer?.beian?.gongan_text}"
+            ></span>
           </a>
         </div>
 
         <!-- 主题署名 -->
-        <div
-          th:if="${theme.config?.footer?.displayLinks?.enable_theme_credit == null || theme.config?.footer?.displayLinks?.enable_theme_credit}"
-        >
+        <div th:if="${theme.config?.footer?.displayLinks?.enable_theme_credit == null || theme.config?.footer?.displayLinks?.enable_theme_credit}">
           <span th:text="#{footer.poweredBy}">Powered by</span>{" "}
           <a
             class="link font-medium text-(--primary)"
             target="_blank"
-            href="https://www.halo.run">Halo</a
-          >{" "}&{" "}
+            rel="noopener noreferrer"
+            href="https://www.halo.run"
+          >
+            Halo
+          </a>{" "}
+          &{" "}
           <a
             class="link font-medium text-(--primary)"
             target="_blank"
+            rel="noopener noreferrer"
             href="https://github.com/AloneNanNan/halo-theme-ethereal"
-            >Ethereal</a
           >
+            Ethereal
+          </a>
         </div>
       </div>
     </div>
