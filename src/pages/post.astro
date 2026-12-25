@@ -2,7 +2,6 @@
 import PostMeta from "../components/PostMeta.astro";
 import MainGridLayout from "../layouts/MainGridLayout.astro";
 import Canonical from "../components/misc/Canonical.astro";
-import ContentWidgetsStyle from "../components/misc/ContentWidgetsStyle.astro";
 import {
   imageSuffixThWith,
   CDN_SUFFIX_PATTERNS,
@@ -24,8 +23,6 @@ const basePath = import.meta.env.BASE_URL.replace(/\/+$/, "");
   showToc={true}
 >
   <Fragment slot="head">
-    <!-- content-widgets 插件基础样式（单点维护在 ContentWidgetsStyle 组件） -->
-    <ContentWidgetsStyle />
     <!-- og:title 由 Layout.astro 统一输出；此处仅保留文章特有 og 元数据 -->
     <!-- SEO：canonical（Halo 核心不会自动注入，需主题输出） -->
     <Canonical path="${post.status.permalink}" />
