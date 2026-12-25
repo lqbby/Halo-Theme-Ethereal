@@ -11,6 +11,7 @@ import Navbar from "../components/Navbar.astro";
 import Footer from "../components/Footer.astro";
 import ConfigCarrier from "../components/ConfigCarrier.astro";
 import PageTruncationGuard from "../components/misc/PageTruncationGuard.astro";
+import GlobalI18n from "../components/GlobalI18n.astro";
 import VisitorStyleBoot from "../components/VisitorStyleBoot.astro";
 import {
   DEFAULT_THEME,
@@ -193,6 +194,7 @@ const contentSlot = `<th:block th:replace="\${content}" />`;
     <!-- favicon 由 Halo 注入，主题不输出（避免与注入重复） -->
 
     <Fragment set:html={themeSettingScript} />
+    <GlobalI18n />
     <script th:inline="javascript">
       // 后台配色配置（与 Layout.astro 同式，供下方暗色模式初始化读取）
       var __ecs =

@@ -32,7 +32,16 @@
   function detectCurrent(): string {
     const match = document.cookie.match(/(?:^|;\s*)language=([^;]*)/);
     const value = match ? match[1].trim() : "";
-    return window.__etherealLangTag(value || document.documentElement.lang);
+    const raw = value || document.documentElement.lang;
+    if (typeof window.__etherealLangTag === "function") {
+      return window.__etherealLangTag(raw);
+    }
+    const l = String(raw || "").toLowerCase();
+    if (l.indexOf("zh-tw") !== -1 || l.indexOf("zh-hant") !== -1) {
+      return "zh-TW";
+    }
+    if (l.indexOf("zh") === 0) return "zh-CN";
+    return "en";
   }
 
   function onDocumentClick(e: MouseEvent) {
@@ -60,7 +69,12 @@
     if (window.__etherealLangSwitching) return;
     window.__etherealLangSwitching = true;
     // 写语言 cookie（复用全局助手）+ 显式选择标记：标记存在时默认语言引导不再覆盖访客选择
-    window.__etherealSetLanguage(code);
+    if (typeof window.__etherealSetLanguage === "function") {
+      window.__etherealSetLanguage(code);
+    } else {
+      document.cookie =
+        "language=" + code + "; path=/; max-age=31536000; samesite=Lax";
+    }
     document.cookie =
       "ethereal_lang_chosen=1; path=/; max-age=31536000; samesite=Lax";
     // 服务端模板文案随 locale 变化，必须整页重载重渲染。

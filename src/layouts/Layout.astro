@@ -4,6 +4,7 @@ import FullscreenHeroEffect from "../components/FullscreenHeroEffect.astro";
 import PageTruncationGuard from "../components/misc/PageTruncationGuard.astro";
 import VisitorStyleBoot from "../components/VisitorStyleBoot.astro";
 import WelcomePopup from "../components/control/WelcomePopup.astro";
+import GlobalI18n from "../components/GlobalI18n.astro";
 import WaveEffect from "../components/WaveEffect.astro";
 import {
   speedCustomStyleThWith,
@@ -48,140 +49,6 @@ const bannerVersion = ASSET_VERSION;
 // th:classappend 用 Thymeleaf 表达式直接计算（theme 为 Halo 运行期变量，
 // 不能在前端 JS 直接读，否则本地 astro build 预渲染会 ReferenceError）。
 // 总开关 mods.enable 默认开；逐项开关 cardPattern/pageWidth 默认开，且受总开关门控。
-
-const i18nInlineScript = `<script th:inline="javascript">
-  window.i18nResources = {
-    "search.loading": \`[(#{search.loading})]\`,
-    "search.noResults": \`[(#{search.noResults})]\`,
-    "search.failed": \`[(#{search.failed})]\`,
-    "search.noResultsFor": \`[(#{search.noResultsFor})]\`,
-    "search.panel": \`[(#{search.panel})]\`,
-    "search.placeholder": \`[(#{search.placeholder})]\`,
-    "search.popular": \`[(#{search.popular})]\`,
-    "search.recent": \`[(#{search.recent})]\`,
-    "search.clearRecent": \`[(#{search.clearRecent})]\`,
-    "search.shortcutHint": \`[(#{search.shortcutHint})]\`,
-    "theme.color": \`[(#{theme.color})]\`,
-    "theme.dark": \`[(#{theme.dark})]\`,
-    "theme.light": \`[(#{theme.light})]\`,
-    "theme.resetDefault": \`[(#{theme.resetDefault})]\`,
-    "theme.system": \`[(#{theme.system})]\`,
-    "display.layout": \`[(#{display.layout})]\`,
-    "display.tabAppearance": \`[(#{display.tabAppearance})]\`,
-    "display.tabWallpaper": \`[(#{display.tabWallpaper})]\`,
-    "display.tabEffects": \`[(#{display.tabEffects})]\`,
-    "display.effectsSettings": \`[(#{display.effectsSettings})]\`,
-    "display.layoutList": \`[(#{display.layoutList})]\`,
-    "display.layoutGrid": \`[(#{display.layoutGrid})]\`,
-    "display.cardStyle": \`[(#{display.cardStyle})]\`,
-    "display.cardHoverLift": \`[(#{display.cardHoverLift})]\`,
-    "display.navbarBlur": \`[(#{display.navbarBlur})]\`,
-    "display.navbarScroll": \`[(#{display.navbarScroll})]\`,
-    "display.navbarScrollAutoHide": \`[(#{display.navbarScrollAutoHide})]\`,
-    "display.navbarScrollAutoHideDesc": \`[(#{display.navbarScrollAutoHideDesc})]\`,
-    "display.navbarScrollAlways": \`[(#{display.navbarScrollAlways})]\`,
-    "display.navbarScrollAlwaysDesc": \`[(#{display.navbarScrollAlwaysDesc})]\`,
-    "display.pageWide": \`[(#{display.pageWide})]\`,
-    "display.pageWideDesc": \`[(#{display.pageWideDesc})]\`,
-    "display.cardPattern": \`[(#{display.cardPattern})]\`,
-    "display.cardShell": \`[(#{display.cardShell})]\`,
-    "display.masonry": \`[(#{display.masonry})]\`,
-    "display.wallpaper": \`[(#{display.wallpaper})]\`,
-    "display.wallpaperOpacity": \`[(#{display.wallpaperOpacity})]\`,
-    "display.wallpaperBlur": \`[(#{display.wallpaperBlur})]\`,
-    "display.wallpaperCardAlpha": \`[(#{display.wallpaperCardAlpha})]\`,
-    "display.wallpaperMode": \`[(#{display.wallpaperMode})]\`,
-    "display.wallpaperModeDisabled": \`[(#{display.wallpaperModeDisabled})]\`,
-    "display.wallpaperModeBanner": \`[(#{display.wallpaperModeBanner})]\`,
-    "display.wallpaperModeFullscreen": \`[(#{display.wallpaperModeFullscreen})]\`,
-    "display.wallpaperModeTransparent": \`[(#{display.wallpaperModeTransparent})]\`,
-    "display.wallpaperSettings": \`[(#{display.wallpaperSettings})]\`,
-    "display.bannerTitle": \`[(#{display.bannerTitle})]\`,
-    "display.wave": \`[(#{display.wave})]\`,
-    "display.sakura": \`[(#{display.sakura})]\`,
-    "display.sakuraDesc": \`[(#{display.sakuraDesc})]\`,
-    "display.resetDone": \`[(#{display.resetDone})]\`,
-    "nav.language": \`[(#{nav.language})]\`,
-    "nav.lightDark": \`[(#{nav.lightDark})]\`,
-    "widget.music.noPlaying": \`[(#{widget.music.noPlaying})]\`,
-    "widget.music.lyrics": \`[(#{widget.music.lyrics})]\`,
-    "widget.music.volume": \`[(#{widget.music.volume})]\`,
-    "widget.music.playMode": \`[(#{widget.music.playMode})]\`,
-    "widget.music.prev": \`[(#{widget.music.prev})]\`,
-    "widget.music.next": \`[(#{widget.music.next})]\`,
-    "widget.music.playlist": \`[(#{widget.music.playlist})]\`,
-    "widget.music.noLyrics": \`[(#{widget.music.noLyrics})]\`,
-    "widget.music.loadingLyrics": \`[(#{widget.music.loadingLyrics})]\`,
-    "widget.music.failedLyrics": \`[(#{widget.music.failedLyrics})]\`,
-    "widget.music.noSongs": \`[(#{widget.music.noSongs})]\`,
-    "widget.music.error": \`[(#{widget.music.error})]\`,
-    "widget.music.play": \`[(#{widget.music.play})]\`,
-    "widget.music.pause": \`[(#{widget.music.pause})]\`,
-    "widget.music.progress": \`[(#{widget.music.progress})]\`,
-    "widget.music.noCover": \`[(#{widget.music.noCover})]\`,
-    "widget.music.cover": \`[(#{widget.music.cover})]\`,
-    "widget.weather.loading": \`[(#{widget.weather.loading})]\`,
-    "widget.weather.error": \`[(#{widget.weather.error})]\`,
-    "widget.weather.noKey": \`[(#{widget.weather.noKey})]\`,
-    "widget.weather.updated": \`[(#{widget.weather.updated})]\`,
-    "widget.weather.humidity": \`[(#{widget.weather.humidity})]\`,
-    "widget.weather.busy": \`[(#{widget.weather.busy})]\`,
-    "widget.popularPosts.loading": \`[(#{widget.popularPosts.loading})]\`,
-    "widget.popularPosts.empty": \`[(#{widget.popularPosts.empty})]\`,
-    "widget.popularPosts.noTitle": \`[(#{widget.popularPosts.noTitle})]\`,
-    "widget.popularPosts.tenThousand": \`[(#{widget.popularPosts.tenThousand})]\`,
-    "widget.siteStats.tenThousand": \`[(#{widget.siteStats.tenThousand})]\`,
-    "widget.siteStats.today": \`[(#{widget.siteStats.today})]\`,
-    "widget.siteStats.yesterday": \`[(#{widget.siteStats.yesterday})]\`,
-    "widget.siteStats.daysAgo": \`[(#{widget.siteStats.daysAgo})]\`,
-    "widget.siteStats.monthsAgo": \`[(#{widget.siteStats.monthsAgo})]\`,
-    "widget.siteStats.yearsAgo": \`[(#{widget.siteStats.yearsAgo})]\`,
-    "welcome.close": \`[(#{welcome.close})]\`,
-    "common.close": \`[(#{common.close})]\`,
-    "common.copyFailed": \`[(#{common.copyFailed})]\`,
-    "common.likeFailed": \`[(#{common.likeFailed})]\`,
-    "fragment.layout.toToc": \`[(#{fragment.layout.toToc})]\`,
-    "post.sharePoster": \`[(#{post.sharePoster})]\`,
-    "post.previewAlt": \`[(#{post.previewAlt})]\`,
-    "post.copyLink": \`[(#{post.copyLink})]\`,
-    "post.saveImage": \`[(#{post.saveImage})]\`,
-    "post.saveFailed": \`[(#{post.saveFailed})]\`,
-    "post.copied": \`[(#{post.copied})]\`,
-    "post.scanCode": \`[(#{post.scanCode})]\`,
-    "post.rewardSupport": \`[(#{post.rewardSupport})]\`,
-    "post.wechat": \`[(#{post.wechat})]\`,
-    "post.alipay": \`[(#{post.alipay})]\`,
-    "post.noQrConfigured": \`[(#{post.noQrConfigured})]\`,
-    "profile.switchStatus": \`[(#{profile.switchStatus})]\`,
-    "profile.customTextPlaceholder": \`[(#{profile.customTextPlaceholder})]\`,
-    "profile.confirmSwitch": \`[(#{profile.confirmSwitch})]\`,
-    "profile.gotIt": \`[(#{profile.gotIt})]\`,
-    "profile.noPermission": \`[(#{profile.noPermission})]\`,
-    "profile.networkError": \`[(#{profile.networkError})]\`,
-    "external_link.title": \`[(#{external_link.title})]\`,
-    "external_link.back": \`[(#{external_link.back})]\`,
-    "external_link.continue": \`[(#{external_link.continue})]\`,
-    "external_link.copy_link": \`[(#{external_link.copy_link})]\`,
-    "external_link.auto_redirect": \`[(#{external_link.auto_redirect})]\`,
-    "external_link.copied": \`[(#{external_link.copied})]\`,
-    "page.friends.fishing": \`[(#{page.friends.fishing})]\`,
-    "page.friends.randomFish": \`[(#{page.friends.randomFish})]\`,
-    "page.friends.noRandomPosts": \`[(#{page.friends.noRandomPosts})]\`,
-    "page.links.drawing": \`[(#{page.links.drawing})]\`,
-    "page.links.randomVisit": \`[(#{page.links.randomVisit})]\`,
-    "page.links.noRandomLinks": \`[(#{page.links.noRandomLinks})]\`,
-    "page.archives.count": \`[(#{page.archives.count})]\`,
-    "page.archives.subtitleCount": \`[(#{page.archives.subtitleCount})]\`,
-    "page.archives.filterTab": \`[(#{page.archives.filterTab})]\`,
-    "page.archives.uncategorized": \`[(#{page.archives.uncategorized})]\`,
-    "nav.home": \`[(#{nav.home})]\`,
-    "post.relatedTitle": \`[(#{post.relatedTitle})]\`,
-    "resume.label": \`[(#{resume.label})]\`,
-    "resume.progress": \`[(#{resume.progress})]\`,
-    "resume.continue": \`[(#{resume.continue})]\`,
-    "userPanel.markAllReadFailed": \`[(#{userPanel.markAllReadFailed})]\`,
-  };
-</script>`;
 
 // （暂缓）：曾尝试在输出前用 #strings.replace 将 "</" 替换为 "<\/" 堵 script 闭合，
 // 但表达式字面量中的 "</" 会使 attoparser 在模板解析阶段抛错（全站 500），
@@ -412,43 +279,7 @@ const themeSettingScript = `<script type="application/json" id="theme-config" da
     <!-- favicon 由 Halo 注入（系统设置里配置），主题不输出，避免重复标签与空 href -->
 
     <Fragment set:html={themeSettingScript} />
-    <Fragment set:html={i18nInlineScript} />
-    <!-- data-swup-ignore-script：纯 window 作用域的函数定义（幂等、无 DOM 依赖）——
-         Swup scripts-plugin 每次换页会克隆执行全文档脚本，此处豁免以省去
-         replaceWith 克隆与重复解析（v1.7.23 换页冻结减负）。资源数据脚本
-         （i18nInlineScript）不可豁免：它是每页数据、必须随新页重执行。 -->
-    <script is:inline data-swup-ignore-script>
-      // 全局 i18n 助手（单一来源）：供各页面内联脚本与 Svelte 组件共用，
-      // 避免多处重复实现（历史各脚本自带的 t() 已陆续收敛到此）。
-      (function () {
-        var read = function (key, fallback) {
-          var res = window.i18nResources || {};
-          var value = res[key];
-          return value && value.indexOf("#{") === -1 ? value : fallback;
-        };
-        window.__etherealI18n = read;
-        // 语言标签归一化：zh-tw/zh-hant → zh-TW，zh* → zh-CN，其余 → en
-        window.__etherealLangTag = function (lang) {
-          var l = String(lang || "").toLowerCase();
-          if (l.indexOf("zh-tw") !== -1 || l.indexOf("zh-hant") !== -1) {
-            return "zh-TW";
-          }
-          if (l.indexOf("zh") === 0) return "zh-CN";
-          return "en";
-        };
-        // 写入 language cookie（前台切换 / 默认语言引导共用同一格式）
-        window.__etherealSetLanguage = function (lang) {
-          document.cookie =
-            "language=" + lang + "; path=/; max-age=31536000; samesite=Lax";
-        };
-        // 大数格式化：中文站以「万」为单位（÷10000），英文站以 k 为单位（÷1000）
-        window.__etherealBigNum = function (num, unitKey, unitFallback) {
-          var unit = read(unitKey, unitFallback || "k");
-          var divisor = unit === "k" ? 1000 : 10000;
-          return (num / divisor).toFixed(1).replace(/\.0$/, "") + unit;
-        };
-      })();
-    </script>
+    <GlobalI18n />
     <!-- 侧边栏组件视口懒加载助手：仅当容器进入可视区（提前 300px）才执行 init，
          避免首屏一次性执行/请求所有侧边栏 widget（天气、一言、站点统计、
          音乐、最近评论），降低 LCP/TBT。不支持 IntersectionObserver 的老内核
