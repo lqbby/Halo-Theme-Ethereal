@@ -11,6 +11,20 @@ import { toast } from "../../utils/toast";
 (function () {
   var SPIN_DELAY = 1500; // 摇摆等待时长（ms）
   var spinning = false; // 防止重复点击
+  var swingTimer = null;
+
+  // 只接受解析后协议为 http(s) 的链接（站内相对路径解析后同样放行）
+  function safeHref(href) {
+    if (!href || href === "#") return "";
+    try {
+      var url = new URL(href, location.href);
+      return url.protocol === "http:" || url.protocol === "https:"
+        ? url.href
+        : "";
+    } catch (e) {
+      return "";
+    }
+  }
 
   // 收集当前页面已渲染的朋友圈文章链接（兼容不同朋友圈插件标题类名）
   function getUrls() {
@@ -19,8 +33,8 @@ import { toast } from "../../utils/toast";
     );
     var urls = [];
     for (var i = 0; i < links.length; i++) {
-      var href = links[i].getAttribute("href");
-      if (href && href !== "#") urls.push(href);
+      var href = safeHref(links[i].getAttribute("href"));
+      if (href) urls.push(href);
     }
     return urls;
   }
@@ -28,6 +42,10 @@ import { toast } from "../../utils/toast";
   // 停止摇摆，恢复按钮
   function stopSwing(btn) {
     spinning = false;
+    if (swingTimer) {
+      clearTimeout(swingTimer);
+      swingTimer = null;
+    }
     btn.classList.remove("spinning");
     var label = btn.querySelector(".random-fish-label");
     if (label) label.textContent = t("page.friends.randomFish", "随机钓鱼");
@@ -40,13 +58,26 @@ import { toast } from "../../utils/toast";
     btn.classList.add("spinning");
     if (label) label.textContent = t("page.friends.fishing", "正在钓...");
     if (icon) icon.style.setProperty("--swing-duration", "0.5s");
-    setTimeout(function () {
-      // Swup 换页后旧按钮已脱离文档：跳过回调，避免在新页面误触发
+    swingTimer = setTimeout(function () {
+      swingTimer = null;
+      // Swup 换页后旧按钮已脱离文档：复位摇摆态并跳过回调，避免卡死或误触发
       // fetchFriendUrls/遮罩/swup.navigate（旧计时器不跨换页清理的兜底）。
-      if (!btn.isConnected) return;
+      if (!btn.isConnected) {
+        stopSwing(btn);
+        return;
+      }
       callback();
     }, SPIN_DELAY);
   }
+
+  // 换页时若摇摆计时器仍挂起，清掉并复位（避免旧回调在新页误触发）
+  window.addEventListener("astro:after-swap", function () {
+    if (swingTimer) {
+      clearTimeout(swingTimer);
+      swingTimer = null;
+      spinning = false;
+    }
+  });
 
   // 移除跳转遮罩（幂等：不存在时 no-op）
   function removeOverlay() {
@@ -174,14 +205,19 @@ import { toast } from "../../utils/toast";
           ".friends-item-title, .moment-item-title, .friend-item-title",
         );
         for (var i = 0; i < links.length; i++) {
-          var href = links[i].getAttribute("href");
-          if (href && href !== "#") urls.push(href);
+          var href = safeHref(links[i].getAttribute("href"));
+          if (href) urls.push(href);
         }
         if (!urls.length) {
           toast(
             t("page.friends.noRandomPosts", "暂无朋友圈文章可随机跳转"),
             "info",
           );
+          stopSwing(btn);
+          return;
+        }
+        // 换页后旧按钮已脱离文档：不再触发遮罩/导航，并复位按钮状态
+        if (!btn.isConnected) {
           stopSwing(btn);
           return;
         }

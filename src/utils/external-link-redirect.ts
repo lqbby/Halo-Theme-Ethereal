@@ -225,7 +225,7 @@ function createOrUpdateModal(targetUrl: string) {
 
   let siteName = "";
   try {
-    siteName = new URL(targetUrl).hostname;
+    siteName = new URL(targetUrl, window.location.origin).hostname;
   } catch {
     siteName = targetUrl;
   }
@@ -509,11 +509,6 @@ export function initExternalLinkRedirect() {
       }) as Element | undefined;
       if (!anchor) return;
 
-      // 下载链接一律放行：download 属性表示下载而非导航，不应被外链跳转拦截。
-      // 否则会对程序化 <a download> 的 click 执行 preventDefault，导致
-      // 下载无反应（如文章分享海报的"保存图片"被 data: 协议黑名单误伤）。
-      if (anchor.hasAttribute("download")) return;
-
       const href =
         anchor.getAttribute("href") || anchor.getAttribute("xlink:href");
       if (!href) return;
@@ -527,6 +522,17 @@ export function initExternalLinkRedirect() {
         // 畸形 URL：放行默认行为（浏览器自身容错处理；
         // 无法通过 new URL 解析的输入也构造不出可执行 scheme，无绕过面）
         return;
+      }
+
+      // 下载链接仅放行安全协议（http(s) / blob / data:image），
+      // 不安全协议（如 <a download href="javascript:...">）继续走下方黑名单拦截。
+      if (anchor.hasAttribute("download")) {
+        const safeDownload =
+          url.protocol === "http:" ||
+          url.protocol === "https:" ||
+          url.protocol === "blob:" ||
+          (url.protocol === "data:" && /^data:image\//i.test(url.href));
+        if (safeDownload) return;
       }
 
       // 危险 scheme 黑名单：javascript:/data:/vbscript: 可在页面上下文执行脚本，

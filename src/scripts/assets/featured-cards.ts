@@ -411,17 +411,22 @@ import { openRandomPostCarousel } from "./_random-post-carousel";
           return;
         }
         var built = buildFaces(pool, target, FACE_COUNT);
-        openRandomPostCarousel({
+        var closeCarousel = openRandomPostCarousel({
           faces: built.faces,
           targetIndex: built.targetIndex,
           ariaLabel: ariaLabel,
           hint: hint,
           onComplete: function () {
+            (window as any).__randomPostCarouselClose = null;
             release();
             go(url);
           },
-          onCancel: release,
+          onCancel: function () {
+            (window as any).__randomPostCarouselClose = null;
+            release();
+          },
         });
+        (window as any).__randomPostCarouselClose = closeCarousel;
       })
       .catch(function (e) {
         console.warn("[featured-cards] 随机文章失败：", e);
@@ -477,6 +482,16 @@ import { openRandomPostCarousel } from "./_random-post-carousel";
   if (!window.__featuredCardsLifecycle) {
     window.__featuredCardsLifecycle = true;
     var teardown = function () {
+      // 先取消转盘自身动画/定时器并走取消回调，避免 bfcache 恢复后 rAF 跑完触发跳转
+      var closeCarousel = (window as any).__randomPostCarouselClose;
+      if (typeof closeCarousel === "function") {
+        (window as any).__randomPostCarouselClose = null;
+        try {
+          closeCarousel(false);
+        } catch (e) {
+          /* 转盘已关闭：忽略 */
+        }
+      }
       var open = document.querySelector(".random-post-overlay");
       if (open && open.parentNode) open.parentNode.removeChild(open);
       document.body.classList.remove("random-post-open");

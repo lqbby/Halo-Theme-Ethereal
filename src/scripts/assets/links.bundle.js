@@ -6,6 +6,7 @@ import {
 } from "../../utils/scroll-lock";
 import { copyText } from "../../utils/clipboard";
 import { toast } from "../../utils/toast";
+import { fetchWithTimeout } from "../../utils/fetch-timeout";
 // #7：i18n 统一到 src/utils/i18n（与 Layout 注入的 __etherealI18n 同源同义，
 // 直接读 window.i18nResources，不依赖全局助手已注入）
 import { t } from "../../utils/i18n";
@@ -283,7 +284,10 @@ import { t } from "../../utils/i18n";
     if (now < state.captchaCooldownUntil) return;
     state.captchaCooldownUntil = now + 1500;
 
-    fetch(API_BASE + "/captcha", { method: "POST", credentials: "omit" })
+    fetchWithTimeout(API_BASE + "/captcha", {
+      method: "POST",
+      credentials: "omit",
+    })
       .then(function (res) {
         // 插件对验证码生成限流（每 IP 每分钟 10 次），直接给简单提示
         if (res.status === 429) {
@@ -337,7 +341,9 @@ import { t } from "../../utils/i18n";
 
   function closeModal() {
     var modal = getModal();
-    if (!modal || state.submitting) return;
+    if (!modal || state.submitting || !modal.classList.contains("is-open")) {
+      return;
+    }
     modal.classList.remove("is-open");
     modal.setAttribute("aria-hidden", "true");
     unlockPageScroll();
@@ -399,7 +405,7 @@ import { t } from "../../utils/i18n";
 
     setSubmitting(true);
 
-    fetch(API_BASE, {
+    fetchWithTimeout(API_BASE, {
       method: "POST",
       credentials: "omit",
       headers: { "Content-Type": "application/json" },
@@ -510,6 +516,7 @@ import { t } from "../../utils/i18n";
 
   var SPIN_DELAY = 1500; // 旋转等待时长（ms）
   var spinning = false; // 防止重复点击
+  var spinTimer = null;
 
   // 通过临时 <a> 元素点击，让外链跳转模态框拦截
   function openViaAnchor(url) {
@@ -526,6 +533,10 @@ import { t } from "../../utils/i18n";
   // 停止旋转，恢复按钮
   function stopSpin(btn) {
     spinning = false;
+    if (spinTimer) {
+      clearTimeout(spinTimer);
+      spinTimer = null;
+    }
     btn.classList.remove("spinning");
     var label = btn.querySelector(".random-visit-label");
     if (label) label.textContent = t("page.links.randomVisit", "随机访问");
@@ -536,12 +547,25 @@ import { t } from "../../utils/i18n";
     btn.classList.add("spinning");
     var label = btn.querySelector(".random-visit-label");
     if (label) label.textContent = t("page.links.drawing", "抽取中...");
-    setTimeout(function () {
-      // Swup 换页后旧按钮已脱离文档：跳过回调，避免在新页面 collectUrls/openViaAnchor 误开标签
-      if (!btn.isConnected) return;
+    spinTimer = setTimeout(function () {
+      spinTimer = null;
+      // Swup 换页后旧按钮已脱离文档：复位旋转态并跳过回调，避免卡死或误开标签
+      if (!btn.isConnected) {
+        stopSpin(btn);
+        return;
+      }
       callback();
     }, SPIN_DELAY);
   }
+
+  // 换页时若旋转计时器仍挂起，清掉并复位（避免旧回调在新页误触发）
+  document.addEventListener("astro:after-swap", function () {
+    if (spinTimer) {
+      clearTimeout(spinTimer);
+      spinTimer = null;
+      spinning = false;
+    }
+  });
 
   // 从页面已渲染的友链卡片中收集链接。
   // 友链 <a> 带 data-link-group（分组显示名），与后台「随机访问分组」填写的名称一致，
