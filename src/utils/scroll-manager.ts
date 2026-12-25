@@ -17,8 +17,14 @@ const NAVBAR_HEIGHT_PX = 72;
 const BASE_SPACING_PX = 16; // 基础间距（1rem = 16px）
 // 移动/平板（<1441px）共用抽屉菜单，导航栏不随滚动隐藏；
 // 桌面端（≥1441px）才启用 classic 整条滑走（胶囊收拢的 1441px 桌面断点
-// 在 navbar-collapse.ts 内自管）
-const MOBILE_BREAKPOINT = 1441;
+// 在 navbar-collapse.ts 内自管）。统一用 matchMedia 与 CSS 断点判定一致，
+// 避免非整数视口下 innerWidth 取整与 CSS 判定相反。
+const DESKTOP_MEDIA_QUERY = "(min-width: 1441px)";
+function isDesktopViewport(): boolean {
+  return typeof window.matchMedia === "function"
+    ? window.matchMedia(DESKTOP_MEDIA_QUERY).matches
+    : window.innerWidth >= 1441;
+}
 
 const bannerEnabled = Boolean(document.getElementById("banner-wrapper"));
 
@@ -272,7 +278,7 @@ function scrollFunction() {
   const delta = scrollY - lastScrollY;
   lastScrollY = scrollY;
   if (
-    window.innerWidth >= MOBILE_BREAKPOINT &&
+    isDesktopViewport() &&
     bannerEnabled &&
     navbar &&
     document.documentElement.dataset.navbarFixed !== "true"
@@ -317,7 +323,7 @@ export function scrollDownToContent(): void {
     (parseFloat(cs.fontSize) || 16);
   const navbarEl = document.getElementById("navbar");
   const classicHides =
-    window.innerWidth >= MOBILE_BREAKPOINT &&
+    isDesktopViewport() &&
     navbarEl &&
     !navbarEl.classList.contains("navbar-style-floating-pill") &&
     document.documentElement.dataset.navbarFixed !== "true";
@@ -387,7 +393,7 @@ window.addEventListener(
     resizeRaf = requestAnimationFrame(() => {
       resizeRaf = 0;
       if (
-        window.innerWidth < MOBILE_BREAKPOINT ||
+        !isDesktopViewport() ||
         !bannerEnabled ||
         document
           .getElementById("navbar")

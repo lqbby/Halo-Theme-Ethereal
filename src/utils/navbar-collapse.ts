@@ -45,10 +45,14 @@ const RECOLLAPSE_DELAY_MS = 5000;
 const FOLD_DURATION_MS = 320;
 /** 折叠动画中段关键帧位置（其余项淡出完成的时刻占比） */
 const FOLD_FADE_END = 0.54;
-/** 桌面端断点：与 Navbar.astro 的 1441px 断点一致，菜单 <1441px 不可见 */
-const DESKTOP_MIN_WIDTH = 1441;
-/** 折叠 WAAPI 动画仅在宽屏启用（rainzt 同值；窄屏只走 CSS 类切换） */
-const FOLD_MIN_WIDTH = 1440;
+/** 桌面端断点：与 Navbar.astro / CSS 的 1441px 断点一致（统一用 matchMedia，避免非整数视口缝隙） */
+const DESKTOP_MEDIA_QUERY = "(min-width: 1441px)";
+/** 是否处于桌面端视口（≥1441px） */
+function isDesktopViewport(): boolean {
+  return typeof window.matchMedia === "function"
+    ? window.matchMedia(DESKTOP_MEDIA_QUERY).matches
+    : window.innerWidth >= 1441;
+}
 
 /** 四态机当前态（单一真相源；类名只是它的投影） */
 type NavbarCollapseState =
@@ -117,7 +121,7 @@ function foldAnimate(
     !links.classList.contains("is-layout-ready") ||
     !activeItem ||
     activeIndex < 0 ||
-    window.innerWidth <= FOLD_MIN_WIDTH ||
+    !isDesktopViewport() ||
     window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
     typeof activeItem.animate !== "function"
   ) {
@@ -391,7 +395,7 @@ export function remeasureNavbarCollapse(): void {
   // 仅胶囊模式量宽/收拢；classic 下本函数是空操作（init 已门控，此处
   // 再守一道，防外部直接调用时给 classic 菜单打上收拢标记）。
   if (!nav.classList.contains("navbar-style-floating-pill")) return;
-  if (window.innerWidth < DESKTOP_MIN_WIDTH) {
+  if (!isDesktopViewport()) {
     links.classList.remove("is-layout-ready");
     // 缩到 1441 以下时顺手复位收拢态（ocr 真 bug A2）：只摘 is-layout-ready
     // 不够——nav 上残留的 scrolled 让 .nav-compact-active 规则（特异度高于
@@ -668,7 +672,7 @@ function setState(
 function isControllerDisabled(): boolean {
   return (
     document.documentElement.dataset.navbarFixed === "true" ||
-    window.innerWidth < DESKTOP_MIN_WIDTH ||
+    !isDesktopViewport() ||
     document.documentElement.classList.contains("is-changing") ||
     document.documentElement.classList.contains("is-animating")
   );

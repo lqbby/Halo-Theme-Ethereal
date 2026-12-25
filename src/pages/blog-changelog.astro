@@ -569,8 +569,8 @@ import { assetVersion } from "../utils/asset-version";
          任何选择器（含 !important）都覆盖不了，实测只有父层能接背景；
          卡片透明，父层磨砂底会透过卡片显示，效果一致。
          仅本页生效：body:has(.cl-list) 限定（Swup 换页样式残留也不影响他页）；
-         仅桌面胶囊模式（≥1024px，与 components.css 的透明规则同断点）。 */
-      @media (min-width: 1024px) {
+         仅桌面胶囊模式（≥1441px，与 components.css 的透明规则同断点）。 */
+      @media (min-width: 1441px) {
         html.navbar-scrolled
           body:has(.cl-list)
           .navbar-style-floating-pill

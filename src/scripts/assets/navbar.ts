@@ -335,7 +335,7 @@ if (!guardOnce("navbar-panel-toggle")) {
 // <1441px 时桌面导航栏被 invisible 隐藏，无需此交互，显式跳过避免误判
 (function () {
   if (!window.matchMedia("(pointer: coarse)").matches) return;
-  if (window.matchMedia("(max-width: 1440px)").matches) return;
+  if (!window.matchMedia("(min-width: 1441px)").matches) return;
   // 本 IIFE 位于上方 __navbarPanelToggleBound 守卫之外，脚本每次被
   // SwupScriptsPlugin 重执行都会再注册一个 window 级 capture 监听
   // （N 次换页 = N 个监听器，同一次点击被重复处理）。
