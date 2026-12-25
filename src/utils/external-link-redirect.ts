@@ -1,6 +1,7 @@
 // 外链跳转提示（模态框方案）
 import { getThemeConfig } from "./theme-config";
 import { copyText } from "./clipboard";
+import { toast } from "./toast";
 import { lockPageScroll, unlockPageScroll } from "./scroll-lock";
 import { splitGraphemes } from "./text-graphemes";
 // #7：i18n 统一到 src/utils/i18n（与 Layout 注入的 __etherealI18n 同源同义，
@@ -308,17 +309,23 @@ function bindStaticListeners(modal: HTMLElement) {
     const label = copyBtn.querySelector(
       "span:last-child",
     ) as HTMLElement | null;
-    if (icon) icon.className = "icon-[material-symbols--check-rounded]";
-    if (label) {
-      label.style.cssText = "";
-      label.textContent = t("external_link.copied", "已复制");
-    }
-    copyBtn.style.color = "var(--primary)";
     copyBtn.disabled = true;
-    // #5：统一到 copyText（Clipboard API + execCommand 兜底）；原 then/catch 里
-    // 重复两遍的恢复逻辑合并为一处，仅真的失败时告警
+    // #5：统一到 copyText（Clipboard API + execCommand 兜底）；成功才切对勾并提示，
+    // 失败立即恢复按钮并弹错误 toast
     copyText(text).then((ok) => {
-      if (!ok) console.warn("[ExternalLink] Clipboard write failed");
+      if (!ok) {
+        console.warn("[ExternalLink] Clipboard write failed");
+        toast(t("common.copyFailed", "复制失败"), "error");
+        copyBtn.disabled = false;
+        return;
+      }
+      if (icon) icon.className = "icon-[material-symbols--check-rounded]";
+      if (label) {
+        label.style.cssText = "";
+        label.textContent = t("external_link.copied", "已复制");
+      }
+      copyBtn.style.color = "var(--primary)";
+      toast(t("external_link.copied", "已复制"), "success");
       setTimeout(() => {
         if (icon)
           icon.className =

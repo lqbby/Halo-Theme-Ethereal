@@ -1,5 +1,8 @@
 // @ts-nocheck —— legacy 手写脚本迁入源码目录（保持 ES5 原样，不做类型改造）
 // 瞬间点赞
+import { t } from "../../utils/i18n";
+import { toast } from "../../utils/toast";
+
 (function () {
   // localStorage 安全访问：隐私模式/禁存储下 getItem/setItem/removeItem 会抛
   // SecurityError（如 Safari 无痕），直接调用会让点赞初始化中断；统一 try/catch，
@@ -59,6 +62,7 @@
             // 并以短暂抖动闪烁提示用户（新增 upvote-failed 类，避免新增 i18n 键）。
             // 参考 copy.js 的失败恢复写法（还原状态后复原）。
             console.warn("[Upvote] 点赞失败", e && e.message);
+            toast(t("common.likeFailed", "点赞失败，请稍后再试"), "error");
             storageRemove(key);
             btn.classList.remove("text-(--primary)");
             btn.style.pointerEvents = "";

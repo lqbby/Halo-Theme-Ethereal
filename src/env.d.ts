@@ -20,6 +20,11 @@ interface Window {
   };
   // 自定义悬浮按钮位置重算（BackToTop.astro 注入）：内置按钮显隐变化后调用
   __etherealFloatingControlsReposition?: () => void;
+  // 全局 toast（src/utils/toast.ts）：供内联脚本 / classic 脚本跨 bundle 调用
+  __etherealToast?: (
+    message: string,
+    type?: "info" | "success" | "error",
+  ) => void;
   // Banner 首屏揭示（MainGridLayout 紧随 #banner-wrapper 的内联脚本注入）：
   // 媒体就绪 + 首帧已绘制后摘 opacity-0/scale-105；app.ts 在 Swup 换页后复用
   __etherealRevealBanners?: () => void;

@@ -5,6 +5,8 @@
  */
 import { getThemeConfig } from "../../utils/theme-config";
 import { splitGraphemes } from "../../utils/text-graphemes";
+import { t } from "../../utils/i18n";
+import { toast } from "../../utils/toast";
 
 const USER_INFO_URL = "/apis/uc.api.halo.run/v1alpha1/users/-";
 const NOTIFICATION_BASE = "/apis/api.notification.halo.run/v1alpha1/userspaces";
@@ -458,7 +460,10 @@ if (panelEl && triggerEl && !window.__userPanelBound) {
         .querySelectorAll<HTMLElement>("[data-unread-dot]")
         .forEach((dot) => dot.remove());
     } catch {
-      showTip("error");
+      toast(
+        t("userPanel.markAllReadFailed", "全部已读失败，请稍后再试"),
+        "error",
+      );
       markAllEl.disabled = false;
     }
   });

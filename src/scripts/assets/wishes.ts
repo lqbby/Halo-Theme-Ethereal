@@ -3,6 +3,7 @@
 // 功能：卡片随机散布、拖动（限定画布内）、类型筛选、类型切换、
 //       颜色选择、发布便签、AI 润色、字符计数、纪念日计数
 import { fetchWithTimeout } from "../../utils/fetch-timeout";
+import { toast } from "../../utils/toast";
 (function () {
   var API = "/apis/anonymous.wishboard.aobp.cn/v1alpha1";
   // 便签颜色唯一来源：卡片背景与发布栏颜色圆点共用，避免多处色值不一致
@@ -19,7 +20,6 @@ import { fetchWithTimeout } from "../../utils/fetch-timeout";
   var currentType = "";
   var types = [];
   var zCounter = 200;
-  var toastTimer = null;
   var initRetries = 0;
 
   var isMobile =
@@ -48,7 +48,6 @@ import { fetchWithTimeout } from "../../utils/fetch-timeout";
   function cacheElements() {
     el.board = document.getElementById("wishBoard");
     el.body = document.querySelector(".wish-board-body");
-    el.toast = document.getElementById("wishToast");
     el.contentInput = document.getElementById("wishContentInput");
     el.nickInput = document.getElementById("wishNickInput");
     el.charCounter = document.getElementById("wishCharCounter");
@@ -319,12 +318,13 @@ import { fetchWithTimeout } from "../../utils/fetch-timeout";
       var nickname = nick ? nick.value.trim() : "";
       var max = parseInt(input.getAttribute("maxlength") || "200", 10);
       if (!content) {
-        toast(t("page.wishes.toastEmpty", "写点什么吧"));
+        toast(t("page.wishes.toastEmpty", "写点什么吧"), "error");
         return;
       }
       if (content.length > max) {
         toast(
           format(t("page.wishes.toastTooLong", "内容超过 {0} 字限制"), max),
+          "error",
         );
         return;
       }
@@ -353,6 +353,7 @@ import { fetchWithTimeout } from "../../utils/fetch-timeout";
           if (res.ok) {
             toast(
               res.data.message || t("page.wishes.toastSubmitted", "发布成功"),
+              "success",
             );
             input.value = "";
             updateCharCounter();
@@ -364,11 +365,12 @@ import { fetchWithTimeout } from "../../utils/fetch-timeout";
           } else {
             toast(
               res.data.error || t("page.wishes.toastSubmitFail", "提交失败"),
+              "error",
             );
           }
         })
         .catch(function () {
-          toast(t("page.wishes.toastNetworkError", "网络错误"));
+          toast(t("page.wishes.toastNetworkError", "网络错误"), "error");
         })
         .finally(function () {
           btn.disabled = false;
@@ -396,7 +398,7 @@ import { fetchWithTimeout } from "../../utils/fetch-timeout";
     btn.addEventListener("click", function () {
       var content = input.value.trim();
       if (!content) {
-        toast(t("page.wishes.toastPolishFirst", "先写点内容再润色"));
+        toast(t("page.wishes.toastPolishFirst", "先写点内容再润色"), "error");
         return;
       }
       var originText = btn.textContent;
@@ -421,15 +423,16 @@ import { fetchWithTimeout } from "../../utils/fetch-timeout";
           if (!res.ok) {
             toast(
               res.data.error || t("page.wishes.toastPolishFail", "润色失败"),
+              "error",
             );
           } else if (res.data.polished) {
             input.value = res.data.polished;
             updateCharCounter();
-            toast(t("page.wishes.toastPolishDone", "润色完成"));
+            toast(t("page.wishes.toastPolishDone", "润色完成"), "success");
           }
         })
         .catch(function () {
-          toast(t("page.wishes.toastPolishFail", "润色失败"));
+          toast(t("page.wishes.toastPolishFail", "润色失败"), "error");
         })
         .finally(function () {
           btn.disabled = false;
@@ -472,18 +475,6 @@ import { fetchWithTimeout } from "../../utils/fetch-timeout";
       );
     }
     content.innerHTML = text;
-  }
-
-  /* ===== Toast ===== */
-  function toast(msg) {
-    var tEl = el.toast;
-    if (!tEl) return;
-    tEl.textContent = msg;
-    tEl.classList.add("show");
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(function () {
-      tEl.classList.remove("show");
-    }, 2500);
   }
 
   /* ===== 主初始化 ===== */

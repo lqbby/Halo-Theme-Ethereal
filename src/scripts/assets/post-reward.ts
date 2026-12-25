@@ -4,6 +4,7 @@ import { getThemeConfig } from "./_theme-config";
 // #7：i18n 统一到 src/utils/i18n（与 Layout 注入的 __etherealI18n 同源同义，
 // 直接读 window.i18nResources，不依赖全局助手已注入）
 import { t } from "../../utils/i18n";
+import { toast } from "../../utils/toast";
 
 (function () {
   "use strict";
@@ -25,7 +26,7 @@ import { t } from "../../utils/i18n";
     var alipay = (rs.alipay_qr || "").trim();
 
     if (!wechat && !alipay) {
-      alert(t("post.noQrConfigured", "博主暂未配置收款二维码"));
+      toast(t("post.noQrConfigured", "博主暂未配置收款二维码"), "info");
       return;
     }
 

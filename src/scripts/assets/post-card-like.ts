@@ -2,6 +2,9 @@
 // 构建产物：public/assets/post-card-like.js（源码在 src/scripts/assets/，esbuild 编译，勿手改产物）
 // 文章卡片点赞（列表/网格/瀑布流卡片底部点赞胶囊，调 Halo upvote API 真实点赞）
 // 与 post-like.ts（详情页）共用 localStorage key，卡片/详情页点赞状态互通。
+import { t } from "../../utils/i18n";
+import { toast } from "../../utils/toast";
+
 (function () {
   // localStorage 安全访问：隐私模式/禁存储下 getItem/setItem/removeItem 会抛
   // SecurityError（如 Safari 无痕），统一 try/catch，读取失败按「未点赞」处理。
@@ -72,6 +75,7 @@
           .catch(function (e) {
             // 点赞失败：回滚乐观更新（计数 -1、撤销实心、清除本地标记、抖动提示）
             console.warn("[CardLike] 点赞失败", e && e.message);
+            toast(t("common.likeFailed", "点赞失败，请稍后再试"), "error");
             storageRemove(key);
             storageRemove(key + "-count");
             btn.classList.remove("liked");

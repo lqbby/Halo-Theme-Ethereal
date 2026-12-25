@@ -3,6 +3,7 @@
 // 注意：@ts-nocheck 必须在文件最顶端（任何 import 之前）才生效。
 import { guardOnce } from "../../utils/once";
 import { copyText } from "../../utils/clipboard";
+import { toast } from "../../utils/toast";
 import { splitGraphemes } from "../../utils/text-graphemes";
 // #7：i18n 统一到 src/utils/i18n（与 Layout 注入的 __etherealI18n 同源同义，
 // 直接读 window.i18nResources，不依赖全局助手已注入）
@@ -424,6 +425,7 @@ import { t } from "../../utils/i18n";
         document.body.removeChild(link);
       } catch (e) {
         console.error("保存失败:", e);
+        toast(t("post.saveFailed", "图片保存失败，请稍后再试"), "error");
       }
     });
 
@@ -441,11 +443,17 @@ import { t } from "../../utils/i18n";
     copyBtn.addEventListener("click", function () {
       try {
         copyText(getCurrentUrl()).then(function (ok) {
-          if (ok) showCopied();
-          else console.error("复制失败");
+          if (ok) {
+            showCopied();
+            toast(t("post.copied", "已复制!"), "success");
+          } else {
+            console.error("复制失败");
+            toast(t("common.copyFailed", "复制失败"), "error");
+          }
         });
       } catch (e) {
         console.error("复制失败:", e);
+        toast(t("common.copyFailed", "复制失败"), "error");
       }
     });
 

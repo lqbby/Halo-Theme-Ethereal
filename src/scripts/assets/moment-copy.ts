@@ -8,6 +8,9 @@
 //   解析为绝对地址：不依赖站点域名变量，任意域名 / 子路径部署都正确；
 // - 反馈：按钮加 .is-copied（链环图标切对勾，CSS 在 components.css，1.5s 后移除）；
 // - 幂等：data-copy-bound 守卫；Swup 换页后由 ScriptsPlugin 重执行重新绑定。
+import { t } from "../../utils/i18n";
+import { toast } from "../../utils/toast";
+
 (function () {
   function fallbackCopy(text: string): boolean {
     var ta = document.createElement("textarea");
@@ -63,9 +66,11 @@
           copyText(url)
             .then(function () {
               flashCopied(btn);
+              toast(t("post.copied", "已复制!"), "success");
             })
             .catch(function (e) {
               console.warn("[MomentCopy] 复制失败", e);
+              toast(t("common.copyFailed", "复制失败"), "error");
             });
         });
       });

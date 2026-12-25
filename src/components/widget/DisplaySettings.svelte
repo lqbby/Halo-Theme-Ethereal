@@ -62,14 +62,20 @@
     type BannerDisplayMode,
   } from "../../utils/setting-utils";
   import { t } from "../../utils/i18n";
+  import { toast } from "../../utils/toast";
 
   /* ── 主题色（原有） ── */
   let hue = $state(getHue());
   const defaultHue = getDefaultHue();
   const hueFixed = isHueFixed();
 
+  function notifyReset() {
+    toast(t("display.resetDone", "已恢复默认"), "success");
+  }
+
   function resetHue() {
     hue = getDefaultHue();
+    notifyReset();
   }
 
   $effect(() => {
@@ -272,11 +278,13 @@
   function resetFullscreenLayoutBtn() {
     resetFullscreenLayout();
     fullscreenLayout = getDefaultFullscreenLayout();
+    notifyReset();
   }
 
   function resetWallpaperModeBtn() {
     resetWallpaperMode();
     wallpaperMode = getDefaultBannerDisplay();
+    notifyReset();
   }
 
   function resetWallpaperSettingsBtn() {
@@ -284,6 +292,7 @@
     resetBannerTitle();
     wave = getDefaultWave();
     bannerTitle = getDefaultBannerTitle();
+    notifyReset();
   }
 
   function chooseLayout(mode: PostListLayoutMode) {
@@ -294,6 +303,7 @@
   function resetLayout() {
     resetPostListLayout();
     layout = getDefaultPostListLayout();
+    notifyReset();
   }
 
   function chooseNavbarScroll(mode: NavbarScrollMode) {
@@ -304,6 +314,7 @@
   function resetNavbarScrollBtn() {
     resetNavbarScroll();
     navbarScroll = getDefaultNavbarScroll();
+    notifyReset();
   }
 
   function toggleNavbarBlur() {
@@ -346,6 +357,7 @@
     resetCardShell();
     cardShell = getDefaultCardShell();
     postListMasonry = getDefaultPostListMasonry();
+    notifyReset();
   }
 
   function applyOpacity() {
@@ -366,6 +378,7 @@
     wallpaperOpacity = Math.round(p.opacity * 100);
     wallpaperBlur = Math.round(p.blur);
     wallpaperCardAlpha = Math.round(p.cardAlpha * 100);
+    notifyReset();
   }
 </script>
 

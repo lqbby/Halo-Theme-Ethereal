@@ -1,6 +1,8 @@
 // @ts-nocheck —— legacy 手写经典脚本（ES5 原样，storageGet/Set 参数隐式 any 不参与类型检查，对齐 upvote.ts）
 // 构建产物：public/assets/post-like.js（源码在 src/scripts/assets/，esbuild 编译，勿手改产物）
 import { getThemeConfig } from "./_theme-config";
+import { t } from "../../utils/i18n";
+import { toast } from "../../utils/toast";
 
 // 文章点赞按钮（Halo API 服务端存储）
 (function () {
@@ -94,6 +96,7 @@ import { getThemeConfig } from "./_theme-config";
       .catch(function (e) {
         // 点赞失败：回滚乐观更新（计数 -1、撤销已赞、清除本地标记、抖动提示）
         console.warn("[Like] 点赞失败", e && e.message);
+        toast(t("common.likeFailed", "点赞失败，请稍后再试"), "error");
         storageRemove(key);
         storageRemove(key + "-count");
         likeBtn.classList.remove("liked");

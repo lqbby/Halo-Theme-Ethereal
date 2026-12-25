@@ -53,6 +53,7 @@ const i18nInlineScript = `<script th:inline="javascript">
   window.i18nResources = {
     "search.loading": \`[(#{search.loading})]\`,
     "search.noResults": \`[(#{search.noResults})]\`,
+    "search.failed": \`[(#{search.failed})]\`,
     "search.noResultsFor": \`[(#{search.noResultsFor})]\`,
     "search.panel": \`[(#{search.panel})]\`,
     "search.placeholder": \`[(#{search.placeholder})]\`,
@@ -99,6 +100,7 @@ const i18nInlineScript = `<script th:inline="javascript">
     "display.wave": \`[(#{display.wave})]\`,
     "display.sakura": \`[(#{display.sakura})]\`,
     "display.sakuraDesc": \`[(#{display.sakuraDesc})]\`,
+    "display.resetDone": \`[(#{display.resetDone})]\`,
     "nav.language": \`[(#{nav.language})]\`,
     "nav.lightDark": \`[(#{nav.lightDark})]\`,
     "widget.music.noPlaying": \`[(#{widget.music.noPlaying})]\`,
@@ -136,11 +138,14 @@ const i18nInlineScript = `<script th:inline="javascript">
     "widget.siteStats.yearsAgo": \`[(#{widget.siteStats.yearsAgo})]\`,
     "welcome.close": \`[(#{welcome.close})]\`,
     "common.close": \`[(#{common.close})]\`,
+    "common.copyFailed": \`[(#{common.copyFailed})]\`,
+    "common.likeFailed": \`[(#{common.likeFailed})]\`,
     "fragment.layout.toToc": \`[(#{fragment.layout.toToc})]\`,
     "post.sharePoster": \`[(#{post.sharePoster})]\`,
     "post.previewAlt": \`[(#{post.previewAlt})]\`,
     "post.copyLink": \`[(#{post.copyLink})]\`,
     "post.saveImage": \`[(#{post.saveImage})]\`,
+    "post.saveFailed": \`[(#{post.saveFailed})]\`,
     "post.copied": \`[(#{post.copied})]\`,
     "post.scanCode": \`[(#{post.scanCode})]\`,
     "post.rewardSupport": \`[(#{post.rewardSupport})]\`,
@@ -174,6 +179,7 @@ const i18nInlineScript = `<script th:inline="javascript">
     "resume.label": \`[(#{resume.label})]\`,
     "resume.progress": \`[(#{resume.progress})]\`,
     "resume.continue": \`[(#{resume.continue})]\`,
+    "userPanel.markAllReadFailed": \`[(#{userPanel.markAllReadFailed})]\`,
   };
 </script>`;
 
@@ -1337,6 +1343,13 @@ const themeSettingScript = `<script type="application/json" id="theme-config" da
          data-banner-display / data-fullscreen-layout 自门控，无条件加载） -->
     <FullscreenHeroEffect />
 
+    <!-- 全局 toast 容器：必须在 Swup 容器外，常驻复用；插件页外壳缺失时由 toast.ts 兜底创建 -->
+    <div
+      class="ethereal-toast"
+      data-ethereal-toast
+      role="status"
+      aria-live="polite"
+    ></div>
     <!-- <halo:footer /> 页脚扩展点：后台「代码注入 → 页脚」与页脚类插件的输出挂载于此
          （字符串注入避免 Astro 把 <halo:footer /> 改写为 <halo :footer>；全站只此一份，
          勿移入 Swup 容器）。必须位于哨兵元素之前，保证哨兵仍是文档最末元素。 -->

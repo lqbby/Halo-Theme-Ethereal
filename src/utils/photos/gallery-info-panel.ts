@@ -5,6 +5,7 @@ import {
   type PhotoGalleryItemData,
 } from "./gallery-data";
 import { copyText } from "../clipboard";
+import { toast } from "../toast";
 
 function createActionLink({
   className = "",
@@ -71,7 +72,10 @@ function createShareAction({
       }
       // #5：统一到 copyText（Clipboard API + execCommand 兜底）——
       // 原写法在无 clipboard 时静默失败，用户点了没反应
-      void copyText(shareUrl);
+      void copyText(shareUrl).then((ok) => {
+        if (ok) toast(t("post.copied", "已复制!"), "success");
+        else toast(t("common.copyFailed", "复制失败"), "error");
+      });
     },
   });
 }

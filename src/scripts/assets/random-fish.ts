@@ -4,6 +4,7 @@ import { onSwupHook } from "../../utils/once";
 // #7：i18n 统一到 src/utils/i18n（与 Layout 注入的 __etherealI18n 同源同义，
 // 直接读 window.i18nResources，不依赖全局助手已注入）
 import { t } from "../../utils/i18n";
+import { toast } from "../../utils/toast";
 // 随机钓鱼 - 点击按钮鱼钩摇摆 1.5 秒后随机跳转朋友圈文章
 // 放到 swup-container 外部 + 事件委托，保证直接访问和 Swup 导航都生效
 // 构建产物：public/assets/random-fish.js（esbuild 编译，勿手改产物）
@@ -177,7 +178,10 @@ import { t } from "../../utils/i18n";
           if (href && href !== "#") urls.push(href);
         }
         if (!urls.length) {
-          alert(t("page.friends.noRandomPosts", "暂无朋友圈文章可随机跳转"));
+          toast(
+            t("page.friends.noRandomPosts", "暂无朋友圈文章可随机跳转"),
+            "info",
+          );
           stopSwing(btn);
           return;
         }
@@ -186,7 +190,7 @@ import { t } from "../../utils/i18n";
       .catch(function (err) {
         clearTimer();
         console.warn("[random-fish] fetch friends page failed:", err);
-        alert("获取朋友圈文章失败，请稍后重试");
+        toast("获取朋友圈文章失败，请稍后重试", "error");
         stopSwing(btn);
       });
   }

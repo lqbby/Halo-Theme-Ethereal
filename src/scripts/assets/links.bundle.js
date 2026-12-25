@@ -5,6 +5,7 @@ import {
   unlockPageScroll,
 } from "../../utils/scroll-lock";
 import { copyText } from "../../utils/clipboard";
+import { toast } from "../../utils/toast";
 // #7：i18n 统一到 src/utils/i18n（与 Layout 注入的 __etherealI18n 同源同义，
 // 直接读 window.i18nResources，不依赖全局助手已注入）
 import { t } from "../../utils/i18n";
@@ -197,7 +198,12 @@ import { t } from "../../utils/i18n";
           // #5：统一到 copyText（Clipboard API + execCommand 兜底）；
           // restore 无论成败都要跑，仅失败时告警
           copyText(text).then(function (ok) {
-            if (!ok) console.warn("[Copy] Clipboard write failed");
+            if (ok) {
+              toast(t("post.copied", "已复制!"), "success");
+            } else {
+              console.warn("[Copy] Clipboard write failed");
+              toast(t("common.copyFailed", "复制失败"), "error");
+            }
             restore();
           });
         }
@@ -270,23 +276,6 @@ import { t } from "../../utils/i18n";
     }
   }
 
-  function clearMessage() {
-    var msg = document.getElementById("link-apply-message");
-    if (msg) {
-      msg.textContent = "";
-      msg.className = "link-apply-message";
-    }
-  }
-
-  function showMessage(text, type) {
-    var msg = document.getElementById("link-apply-message");
-    if (!msg) return;
-    msg.textContent = text;
-    msg.className =
-      "link-apply-message is-visible" +
-      (type === "success" ? " is-success" : " is-error");
-  }
-
   // 获取 / 刷新验证码：每次获取都产生新的挑战，旧的挑战自动失效
   function refreshCaptcha() {
     // 1.5 秒点击冷却，防止连点刷出并发请求触发插件限流
@@ -298,7 +287,7 @@ import { t } from "../../utils/i18n";
       .then(function (res) {
         // 插件对验证码生成限流（每 IP 每分钟 10 次），直接给简单提示
         if (res.status === 429) {
-          showMessage("操作太频繁，稍后再试");
+          toast("操作太频繁，稍后再试", "error");
           throw new Error("captcha-rate-limited");
         }
         if (!res.ok) throw new Error("captcha unavailable");
@@ -325,7 +314,7 @@ import { t } from "../../utils/i18n";
         if (img) img.removeAttribute("src");
         // 限流提示已在 429 分支给出，此处不再覆盖
         if (!err || err.message !== "captcha-rate-limited") {
-          showMessage("验证码加载失败，请稍后重试");
+          toast("验证码加载失败，请稍后重试", "error");
         }
       });
   }
@@ -336,7 +325,6 @@ import { t } from "../../utils/i18n";
     modal.classList.add("is-open");
     modal.setAttribute("aria-hidden", "false");
     lockPageScroll();
-    clearMessage();
     // 仅在首次打开时自动加载验证码，之后打开保留上次验证码不刷新
     if (!state.captchaLoaded) refreshCaptcha();
     var input = modal.querySelector('input[name="displayName"]');
@@ -371,22 +359,21 @@ import { t } from "../../utils/i18n";
   function submitApplication() {
     var form = document.getElementById("link-apply-form");
     if (!form || state.submitting) return;
-    clearMessage();
 
     var url = form.elements.url.value.trim();
     var displayName = form.elements.displayName.value.trim();
     var captchaCode = form.elements.captchaCode.value.trim();
 
     if (!url || !displayName) {
-      showMessage("请填写必填项（网站地址、网站名称）");
+      toast("请填写必填项（网站地址、网站名称）", "error");
       return;
     }
     if (!captchaCode) {
-      showMessage("请输入验证码");
+      toast("请输入验证码", "error");
       return;
     }
     if (!state.challengeId) {
-      showMessage("验证码加载失败，请点击验证码重试");
+      toast("验证码加载失败，请点击验证码重试", "error");
       return;
     }
 
@@ -420,7 +407,7 @@ import { t } from "../../utils/i18n";
     })
       .then(function (res) {
         if (res.status === 201) {
-          showMessage("申请已提交，请等待审核", "success");
+          toast("申请已提交，请等待审核", "success");
           form.reset();
           return;
         }
@@ -432,14 +419,14 @@ import { t } from "../../utils/i18n";
               ERROR_MESSAGES[key] ||
               (problem.detail ? String(problem.detail) : "") ||
               DEFAULT_ERROR;
-            showMessage(text);
+            toast(text, "error");
           })
           .catch(function () {
-            showMessage(DEFAULT_ERROR);
+            toast(DEFAULT_ERROR, "error");
           });
       })
       .catch(function () {
-        showMessage(DEFAULT_ERROR);
+        toast(DEFAULT_ERROR, "error");
       })
       .finally(function () {
         setSubmitting(false);
@@ -591,7 +578,7 @@ import { t } from "../../utils/i18n";
   function doRandomVisit(btn) {
     var urls = collectUrls(btn);
     if (urls.length === 0) {
-      alert(t("page.links.noRandomLinks", "暂无可随机访问的友链"));
+      toast(t("page.links.noRandomLinks", "暂无可随机访问的友链"), "info");
       stopSpin(btn);
       return;
     }

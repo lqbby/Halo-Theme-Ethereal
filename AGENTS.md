@@ -142,6 +142,13 @@ Halo 应用市场的 Markdown 渲染器不支持 `<picture>`（GitHub 深浅色�
 - 样式 `src/styles/image-loading.css`（整文件包在 `@layer components`，与 `components.css` / `hero-wallpaper.css` 同层，避免无分层规则压过组件层对图片背景/动画的既有声明）；状态脚本 `src/scripts/assets/image-loading.ts`（经典脚本产物 `image-loading.js`）。样式需同时引入 `src/scripts/app.ts` 与 `src/pages/layout.astro`，脚本需同时输出在 `src/layouts/Layout.astro` 与 `src/pages/layout.astro`，否则插件页不生效。
 - 占位画在 `img` 自身背景，加载完成/失败加 `.img-loaded` 移除；捕获阶段监听覆盖动态插入图，Swup `content:replace` 后重扫。透明底 / 自带底色 / 图标 / 页脚 / 二维码 / 灯箱 / 表情等不适用占位的图片必须列入 CSS 排除名单（本地 hero 角色贴纸、hero 头像、关于页/朋友圈头像、统计页透明插画、验证码等已排除）。导航 classic / floating_pill 两档只按 `.nav-menu-icon img` / `.navbar-icon img` 排除菜单图标，站点 Logo（`.navbar-logo`）两档都保留占位。
 
+## 全局 toast 通知
+
+- **容器与样式**：常驻容器 `[data-ethereal-toast]` 渲染在 `Layout.astro` 的 `</body>` 前、`<halo:footer />` 之前（必须在 Swup 容器外）；`src/styles/toast.css` 需同时被 `src/scripts/app.ts` 与 `src/pages/layout.astro` 引入（插件页也渲染 Navbar 的样式面板与账户面板，漏引会无样式）。插件页没有 `Layout.astro` 的容器，`toast.ts` 缺失时会兜底创建。
+- **调用与共享**：`src/utils/toast.ts` 导出 `toast(message, type)`，`type` 为 `info` / `success` / `error`（`info` / `success` 2200ms，`error` 3200ms），单实例覆盖式；挂 `window.__etherealToast` 供内联脚本调用。经典脚本各自打包一份本模块，计时器必须挂 `window.__etherealToastTimer`，否则多条脚本的提示会互相覆盖/提前消失。
+- **层级**：`toast.css` 的 `z-index`（100001）必须高于 `external-link-modal`（100000）与 `link-apply-modal`（9999），否则模态框内的提示会被遮住。
+- **文案与边界**：脚本用到的文案走 `i18nResources`（`utils/i18n.ts` 或 `window.__etherealI18n`），需同步三份 `i18n/*.properties` 与 `Layout.astro` 的 `i18nInlineScript`（`pages/layout.astro` 无 i18n 注入时走中文 fallback）；提交类模态框成功后不自动关闭；背景加载失败（一言 / 天气 / 音乐 / 热门文章）维持内联展示不弹 toast；页面私有 toast（wishes）已统一移除，新增提示一律走全局 toast。
+
 ## 提交规范
 
 提交信息格式：`<type>: <中文描述> (#N)`，`type` 参考 `feat`（新功能）/ `fix`（修复）/ `chore`（构建、版本等），issue 编号写在括号里，多个用空格分隔（如 `(#17 #19)`）。复杂改动在提交信息正文用 `-` 逐项列出。
