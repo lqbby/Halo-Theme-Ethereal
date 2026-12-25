@@ -552,6 +552,12 @@ spec:
               name: customButtons
               label: 自定义按钮
               help: "自定义浮动按钮，按钮将显示在默认按钮上方"
+              itemFormMode: accordion
+              itemLabels:
+                - type: text
+                  label: $value.name
+                - type: text
+                  label: $value.url
               children:
                 - $formkit: text
                   name: name
@@ -935,6 +941,7 @@ spec:
                   label: 链接
                   value: []
                   help: "未选图标的条目将按名称渲染为文字按钮，图标与名称都留空的条目不显示"
+                  itemFormMode: accordion
                   itemLabels:
                     - type: text
                       label: $value.name
@@ -1027,6 +1034,7 @@ spec:
                 - name: RSS
                   url: /rss.xml
               help: "首页 Hero 卡片下方的快捷导航；后台可增删改、调顺序。全部删空则不显示导航行"
+              itemFormMode: accordion
               itemLabels:
                 - type: text
                   label: $value.name
@@ -1363,6 +1371,7 @@ spec:
               name: widgets
               label: 左侧边栏小部件
               help: "在左侧边栏显示的部件，按顺序排列；点击部件进行详细配置"
+              itemFormMode: accordion
               itemLabels:
                 - type: text
                   label: $value.value
@@ -1702,6 +1711,7 @@ spec:
               name: mobileWidgets
               label: 移动端小组件（<768px）
               help: "仅移动端（<768px）显示的小组件，按顺序排列；留空则移动端沿用「内容 → 左栏 → 右栏」顺序"
+              itemFormMode: accordion
               itemLabels:
                 - type: text
                   label: $value.value
@@ -2033,6 +2043,7 @@ spec:
               name: rightWidgets
               label: 右侧边栏小部件
               help: "仅三栏布局（布局设置中的页面布局）下生效，两栏布局时不显示右侧边栏;点击部件进行详细配置"
+              itemFormMode: accordion
               itemLabels:
                 - type: text
                   label: $value.value
@@ -2439,6 +2450,12 @@ spec:
               if: "$get(enable_profile_switch).value"
               preserve: true
               label: 社交媒体
+              itemFormMode: accordion
+              itemLabels:
+                - type: text
+                  label: $value.name
+                - type: text
+                  label: $value.url
               children:
                 - $formkit: iconify
                   name: social_icon
@@ -2922,6 +2939,12 @@ spec:
               label: 打赏者名单
               value: []
               help: "留空则不显示打赏者名单卡片；头像留空显示昵称首字"
+              itemFormMode: accordion
+              itemLabels:
+                - type: text
+                  label: $value.name
+                - type: text
+                  label: $value.amount
               children:
                 - $formkit: text
                   name: name
@@ -2995,6 +3018,10 @@ spec:
                   name: items
                   label: 条目
                   help: "按时间顺序添加条目（建议新的在前）。开始/结束时间用日期选择器选择，结束时间留空表示「至今」"
+                  itemFormMode: accordion
+                  itemLabels:
+                    - type: text
+                      label: $value.title
                   children:
                     - $formkit: text
                       name: title
@@ -3086,6 +3113,10 @@ spec:
                   name: items
                   label: 技能
                   help: "添加你的技能，每项生成一张卡片"
+                  itemFormMode: accordion
+                  itemLabels:
+                    - type: text
+                      label: $value.name
                   children:
                     - $formkit: text
                       name: name
@@ -3439,6 +3470,10 @@ spec:
                   preserve: true
                   label: 项目列表
                   help: "按顺序展示，建议 3~6 个；全部删除则卡片自动隐藏"
+                  itemFormMode: accordion
+                  itemLabels:
+                    - type: text
+                      label: $value.title
                   children:
                     - $formkit: text
                       name: title
@@ -3547,6 +3582,10 @@ spec:
                   preserve: true
                   label: 兜底条目
                   help: "正常情况下卡片会自动同步更新日志，用不到这里；仅当更新日志没有任何记录时才回退显示这些手填条目，全部留空则卡片隐藏"
+                  itemFormMode: accordion
+                  itemLabels:
+                    - type: text
+                      label: $value.title
                   children:
                     - $formkit: text
                       name: title
@@ -3718,6 +3757,12 @@ spec:
                       url: https://github.com/lqbby
                     - label: 博客
                       url: https://www.lqbby.com
+                  itemFormMode: accordion
+                  itemLabels:
+                    - type: text
+                      label: $value.label
+                    - type: text
+                      label: $value.url
                   children:
                     - $formkit: text
                       name: label
@@ -3762,6 +3807,12 @@ spec:
                   name: items
                   label: 节点列表
                   help: "按时间正序添加，最后一个会标记为当前版本"
+                  itemFormMode: accordion
+                  itemLabels:
+                    - type: text
+                      label: $value.version
+                    - type: text
+                      label: $value.label
                   children:
                     - $formkit: text
                       name: version
@@ -3788,6 +3839,10 @@ spec:
                   name: items
                   label: 记录列表
                   help: "按日期倒序添加（最新在上）"
+                  itemFormMode: accordion
+                  itemLabels:
+                    - type: text
+                      label: $value.title
                   children:
                     - $formkit: text
                       name: date
@@ -3902,6 +3957,12 @@ spec:
               name: items
               label: 链接项
               help: "在页脚添加自定义超链接或HTML内容，填写HTML后优先渲染HTML，覆盖名称和链接"
+              itemFormMode: accordion
+              itemLabels:
+                - type: text
+                  label: $value.name
+                - type: text
+                  label: $value.url
               children:
                 - $formkit: text
                   name: name
@@ -4058,6 +4119,10 @@ spec:
                   desc: "在本页下方评论区留言提交申请"
                 - title: "等待审核"
                   desc: "确认信息无误后会尽快添加您的友链"
+              itemFormMode: accordion
+              itemLabels:
+                - type: text
+                  label: $value.title
               children:
                 - $formkit: text
                   name: title
@@ -4089,6 +4154,10 @@ spec:
                     <li>本博客严格遵守中华人民共和国法律法规，友情链接及其他外链，仅为了方便学习与交流而收集整理</li>
                     <li>本人能力有限，无法逐一甄别每篇文章的全部内容，也无法实时跟进并确认原作者后续是否对链接内容进行篡改，包括但不限于发布违法信息、植入恶意代码、诱导点击或破坏用户计算机等行为</li>
                     </ul>
+              itemFormMode: accordion
+              itemLabels:
+                - type: text
+                  label: $value.title
               children:
                 - $formkit: text
                   name: title
