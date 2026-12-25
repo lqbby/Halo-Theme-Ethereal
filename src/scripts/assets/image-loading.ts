@@ -48,5 +48,5 @@
     window.swup.hooks.on("content:replace", scan);
   };
   if (window.swup?.hooks) bindSwup();
-  else document.addEventListener("swup:enable", bindSwup);
+  else document.addEventListener("swup:enable", bindSwup, { once: true });
 })();

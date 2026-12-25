@@ -1,7 +1,7 @@
 // @ts-check
 // 构建后处理（issue #83）：兜底补回 iconify mask 图标规则被 CSS 工具链裁掉的 -webkit- 前缀。
 //
-// 背景：主题的 icon-[...] 图标是 CSS 遮罩图标（background-color: currentColor +
+// 背景：主题的 icon- 前缀图标是 CSS 遮罩图标（background-color: currentColor +
 // mask-image: var(--svg)），遮罩 SVG 的固有尺寸是 24×24，靠 mask-size:100% 100% 缩进
 // 1em 的方框里。Chromium < 120（OPPO/一加自带 HeyTap 浏览器 115、老微信内置内核等）
 // 只认 -webkit-mask-image/-size/-repeat，不认无前缀的 mask-*：

@@ -352,6 +352,22 @@
     };
   }
 
+  // 表情图标来自插件 /emotes 的 HTML 字符串（约定为 <img>）：只提取首个 img 并校验
+  // http(s) 地址后以真实 img 元素渲染，避免直接 {@html} 注入
+  function parseEmoteIcon(html: string): { src: string; alt: string } | null {
+    try {
+      const doc = new DOMParser().parseFromString(html || "", "text/html");
+      const img = doc.querySelector("img");
+      if (!img) return null;
+      const rawSrc = img.getAttribute("src") || "";
+      const url = new URL(rawSrc, window.location.href);
+      if (url.protocol !== "http:" && url.protocol !== "https:") return null;
+      return { src: url.href, alt: img.getAttribute("alt") || "" };
+    } catch {
+      return null;
+    }
+  }
+
   // 头像：有 avatar 用 avatar；Email 用 email-hash；登录用户（User）用 name/displayName 走 weavatar
   function avatarUrl(m: CNextComment): string {
     const so = m.spec.owner as unknown as {
@@ -511,12 +527,17 @@
       </div>
       <div class="cw-emotes-grid">
         {#each emotes[emoteTab]?.container ?? [] as em (em.text)}
+          {@const icon = parseEmoteIcon(em.icon)}
           <button
             type="button"
             title={em.text}
             onclick={() => insertEmote(em.text)}
           >
-            {@html em.icon}
+            {#if icon}
+              <img src={icon.src} alt={icon.alt || em.text} loading="lazy" />
+            {:else}
+              <span>{em.text}</span>
+            {/if}
           </button>
         {/each}
       </div>
