@@ -1046,10 +1046,34 @@ const basePath = import.meta.env.BASE_URL.replace(/\/+$/, "");
       border-top: 1px solid var(--line-divider);
     }
 
+    .post-related {
+      container-type: inline-size;
+      container-name: related;
+    }
+    /* 显式列数：默认单列（仅 1 篇时占满），有第 2 篇则两列；
+       第 3 篇默认隐藏，仅当内容栏宽 ≥ 3×12rem + 2×0.7rem = 37.4rem 时
+       切三列三张（1024/1100/1200 与 ≥1440 满足，1280 三栏主栏仅 482px
+       不足 → 两列两张）。不用 auto-fit/minmax，杜绝 2+1 换行孤行。 */
     .related-posts-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+      grid-template-columns: minmax(0, 1fr);
       gap: 0.7rem;
+    }
+    .related-posts-grid:has(> .related-card:nth-child(2)) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .related-card:nth-child(n + 3) {
+      display: none;
+    }
+    @media (min-width: 1024px) {
+      @container related (min-width: 37.4rem) {
+        .related-posts-grid:has(> .related-card:nth-child(3)) {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+        .related-card:nth-child(n + 3) {
+          display: flex;
+        }
+      }
     }
     .related-card {
       position: relative;
@@ -1181,13 +1205,8 @@ const basePath = import.meta.env.BASE_URL.replace(/\/+$/, "");
         flex-basis: 3.9rem;
         width: 3.9rem;
       }
-      /* 手机 / 平板窄档（≤1023.98px）最多展示前 2 篇并排等宽，避免第 3 篇孤行；
-         桌面宽屏（≥1024px）仍展示 3 篇 */
-      .related-card:nth-child(n + 3) {
-        display: none;
-      }
+      /* 手机 / 平板窄档（≤1023.98px）两列两篇纵向小卡（第 3 篇已在上方默认隐藏） */
       .related-posts-grid:has(> .related-card:nth-child(2)) {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 0.6rem;
       }
       .related-posts-grid:has(> .related-card:nth-child(2)) .related-card {
