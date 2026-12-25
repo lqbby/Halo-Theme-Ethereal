@@ -11,9 +11,9 @@
 //   （i18n 助手 / themeLazyInit 定义）加 data-swup-ignore-script 豁免
 //   Swup 重执行克隆。
 //
-// 判据（源码级）：Layout.astro 中
-//   L1 i18n 助手脚本带 data-swup-ignore-script
-//   L2 themeLazyInit 定义脚本带 data-swup-ignore-script
+// 判据（源码级）：
+//   L1 i18n 助手脚本（GlobalI18n.astro）带 data-swup-ignore-script
+//   L2 themeLazyInit 定义脚本（Layout.astro）带 data-swup-ignore-script
 //   L3 批量收集 + 微任务调度（queue + schedule + queueMicrotask + Promise 回退）
 //   L4 两遍结构：先测量收集再执行（不再在调用点直接 getComputedStyle）
 //   L5 observe 分支保留（离屏仍走 IntersectionObserver 懒加载）
@@ -23,6 +23,7 @@ import { dirname, join } from "node:path";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const LAYOUT = join(ROOT, "src/layouts/Layout.astro");
+const GLOBAL_I18N = join(ROOT, "src/components/GlobalI18n.astro");
 
 let failures = 0;
 /**
@@ -40,10 +41,13 @@ function check(name, actual, expected) {
 
 const src = readFileSync(LAYOUT, "utf8");
 const flat = src.replace(/\s+/g, " ");
+const i18nFlat = readFileSync(GLOBAL_I18N, "utf8").replace(/\s+/g, " ");
 
 check(
   "L1 i18n 助手脚本带 data-swup-ignore-script",
-  /<script is:inline data-swup-ignore-script> \/\/ 全局 i18n 助手/.test(flat),
+  /<script is:inline data-swup-ignore-script> \/\/ 全局 i18n 助手/.test(
+    i18nFlat,
+  ),
   true,
 );
 check(

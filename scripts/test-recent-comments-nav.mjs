@@ -78,7 +78,7 @@ function extractInlineScript(source, anchor) {
   return source.slice(openEnd + 1, end);
 }
 
-const RC_SRC = extractInlineScript(html, "var LIMIT=5;");
+const RC_SRC = extractInlineScript(html, "var FALLBACK_LIMIT=5;");
 const CL_SRC = readFileSync(
   join(ROOT, "templates/assets/comment-locate.js"),
   "utf8",
