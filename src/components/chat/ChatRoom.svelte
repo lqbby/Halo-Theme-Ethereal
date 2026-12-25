@@ -19,6 +19,7 @@
     type CNextEmoteGroup,
     type PresenceUser,
   } from "../../utils/comment-next";
+  import { renderChatContent } from "../../utils/chat-content";
 
   // 配置从页面容器的 data-* 读取（Thymeleaf 在 th:data-* 上解析才可靠；
   // Svelte client:load 的 props 里 ${...} 不会被 Thymeleaf 解析，会变成字面量）
@@ -339,18 +340,14 @@
     receipts = { ...receipts, [latest.metadata.name]: list };
   }
 
-  // 渲染消息内容：spec.content 是原始 markdown，需要把图片语法转成 <img>
-  function renderContent(md: string): string {
-    const esc = (md || "")
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;");
-    const withImg = esc.replace(
-      /!\[([^\]]*)\]\(([^)\s]+)\)/g,
-      (_m, alt, url) =>
-        `<img src="${url}" alt="${alt}" loading="lazy" class="cw-img" />`,
-    );
-    return withImg.replace(/\n/g, "<br />");
+  // 消息渲染用 DOM API 构建节点（文本走 textContent、图片走 img 属性），避免 {@html} 注入
+  function contentAction(node: HTMLElement, md: string) {
+    renderChatContent(node, md);
+    return {
+      update(nextMd: string) {
+        renderChatContent(node, nextMd);
+      },
+    };
   }
 
   // 头像：有 avatar 用 avatar；Email 用 email-hash；登录用户（User）用 name/displayName 走 weavatar
@@ -443,7 +440,7 @@
                 {/each}
                 <span class="cw-time">{fmt(m.spec.creationTime)}</span>
               </div>
-              <div class="cw-bubble">{@html renderContent(m.spec.content)}</div>
+              <div class="cw-bubble" use:contentAction={m.spec.content}></div>
               {#if receipts[m.metadata.name]?.length}
                 <div class="cw-readers">
                   <span
