@@ -76,9 +76,10 @@ for (const name of ["widgets", "mobileWidgets", "rightWidgets"]) {
   const i = idx(`name: ${name}`);
   const seg = src.slice(i, i + 12).join("\n");
   check(
-    `P2 ${name} 有 itemLabels（$value.value）`,
+    `P2 ${name} 有 itemLabels（$value.value / $value.title）`,
     /itemLabels:/.test(seg) &&
       /label: \$value\.value/.test(seg) &&
+      /label: \$value\.title/.test(seg) &&
       !/label: \$value\.name/.test(seg),
     true,
   );

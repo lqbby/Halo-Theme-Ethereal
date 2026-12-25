@@ -1385,6 +1385,8 @@ spec:
               itemLabels:
                 - type: text
                   label: $value.value
+                - type: text
+                  label: $value.title
               value:
                 - value: categories
                 - value: tag
@@ -1723,6 +1725,8 @@ spec:
               itemLabels:
                 - type: text
                   label: $value.value
+                - type: text
+                  label: $value.title
               value: []
               children:
                 - $formkit: select
@@ -2053,6 +2057,8 @@ spec:
               itemLabels:
                 - type: text
                   label: $value.value
+                - type: text
+                  label: $value.title
               value:
                 - value: hitokoto
                 - value: site-stats
