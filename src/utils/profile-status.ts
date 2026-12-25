@@ -21,7 +21,7 @@ import { onPageView } from "./once";
  * ① settings.yaml (select 选项 + 文案字段 + value)
  * ② Profile.astro (th:case 分支)
  * ③ 本文件的 STATUS_OPTIONS
- * ④ src/types/config.ts (SidebarProfileStatusText)
+ * ④ src/types/config.ts (SidebarProfileStatusSettings)
  */
 
 import { getThemeConfig, setThemeConfig } from "./theme-config";
@@ -35,7 +35,7 @@ import { splitGraphemes } from "./text-graphemes";
 export interface StatusOption {
   key: string;
   label: string;
-  /** 默认状态文案（后台 statusText 留空时使用） */
+  /** 默认状态文案（后台状态文案留空时使用） */
   defaultText: string;
   /** Iconify Tailwind 图标类（MingCute fill 风格） */
   iconClass: string;
@@ -134,12 +134,11 @@ function getOption(key: string): StatusOption | undefined {
   return STATUS_OPTIONS.find((o) => o.key === key);
 }
 
-/** 清空 statusSettings 中所有状态的文案（含历史嵌套 statusText），用于切换后清理残留 */
+/** 清空 statusSettings 中所有状态的文案，用于切换后清理残留 */
 function clearStatusTexts(settings: Record<string, unknown>) {
   STATUS_OPTIONS.forEach((o) => {
     settings[o.key] = "";
   });
-  delete settings.statusText;
 }
 
 function getThemeName(): string {
@@ -177,24 +176,19 @@ function getStatusText(key: string): string {
 }
 
 /** 读取某状态在配置中已保存的自定义文案（可能为空字符串）。
- *  后台设置与前台切换均保存为平级字段（statusSettings.online 等）；
- *  为兼容历史数据，回退读取嵌套的 statusText.online。 */
+ *  后台设置与前台切换均保存为平级字段（statusSettings.online 等）。 */
 function getCustomText(key: string): string {
   const config = getThemeConfig() as {
     sidebar?: {
       profile?: {
-        statusSettings?: Record<string, unknown> & {
-          statusText?: Record<string, string>;
-        };
+        statusSettings?: Record<string, unknown>;
       };
     };
   } | null;
   const settings = config?.sidebar?.profile?.statusSettings;
   if (!settings) return "";
   const flat = settings[key];
-  if (typeof flat === "string") return flat;
-  const nested = settings.statusText?.[key];
-  return typeof nested === "string" ? nested : "";
+  return typeof flat === "string" ? flat : "";
 }
 
 /** 同步悬浮气泡文案（移除原生 title 避免双提示）；徽章与胶囊都同步 */
@@ -617,7 +611,7 @@ function selectOption(key: string) {
 // ── 交互 ──────────────────────────────────────────────
 
 /**
- * 自动清理"非当前状态"的文案残留（含历史嵌套 statusText 结构）并写回。
+ * 自动清理"非当前状态"的文案残留并写回。
  * 配合 applyStatus 的清空逻辑，保证文案只属于当前状态：
  * 后台切换状态保存后，旧状态文案即使残留在配置里，打开模态框时也会被清空，
  * 前台不再显示旧文案（无需刷新、无需手动删除）。
@@ -634,10 +628,6 @@ async function cleanupStaleStatusText(currentKey: string) {
         settings[o.key] = "";
         dirty = true;
       }
-    }
-    if (settings.statusText !== undefined) {
-      delete settings.statusText;
-      dirty = true;
     }
     return dirty;
   });
@@ -671,7 +661,7 @@ async function applyStatus() {
   const key = selectedKey;
   if (!getOption(key)) return;
   // 自定义文案：只保留当前状态的文案，其余状态清空（与后台设置一致），
-  // 同时清理历史嵌套 statusText 结构；避免切换状态后旧状态文案残留。
+  // 避免切换状态后旧状态文案残留。
   const textInput =
     getModal().querySelector<HTMLInputElement>("#status-text-input");
   const text = textInput

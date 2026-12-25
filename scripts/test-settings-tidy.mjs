@@ -7,7 +7,7 @@
 //      → 顶部精选卡片（enable→source→postMobile→random→randomMobile）
 //      → 系列卡片条（enable→count→mobile）；**所有 name 路径不变**（不动用户已存配置）
 //   ② 与卡片布局无关的「瞬间条」两个字段移出，独立成 `layout.homeMoments` 分组
-//      （读取点保留旧路径 `postList.showHomeMoments/homeMomentsCount` 兜底）
+//      （读取点已移除旧路径 `postList.showHomeMoments/homeMomentsCount` 回退）
 // 判据：
 //   S1 postList 子项顺序符合「布局/外观 → 精选 → 系列」三段
 //   S2 postList 里不再有 showHomeMoments / homeMomentsCount
@@ -87,9 +87,9 @@ const expectedOrder = [
   "coverContainMode",
   "grid",
   "featuredEnable",
+  "featuredRandomDisplay",
   "featuredPostDisplay",
   "featuredSource",
-  "featuredRandomDisplay",
   "seriesDisplay",
   "seriesCount",
 ];
@@ -118,13 +118,10 @@ check(
 {
   const src = readFileSync(HM, "utf8");
   check(
-    "S4 HomeMoments 读新路径 + 旧路径兜底",
-    /layout\?\.homeMoments\?\.show \?: theme\.config\?\.layout\?\.postList\?\.showHomeMoments/.test(
-      src,
-    ) &&
-      /layout\?\.homeMoments\?\.count \?: theme\.config\?\.layout\?\.postList\?\.homeMomentsCount/.test(
-        src,
-      ),
+    "S4 HomeMoments 只读新路径（不再兜底旧路径）",
+    /layout\?\.homeMoments\?\.show != false/.test(src) &&
+      /layout\?\.homeMoments\?\.count != null/.test(src) &&
+      !/postList\?\.showHomeMoments|postList\?\.homeMomentsCount/.test(src),
     true,
   );
 }

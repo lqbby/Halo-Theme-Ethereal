@@ -396,7 +396,7 @@ export interface Layout {
   pageLayout: PageLayout;
   /** 文章卡片布局 */
   postList?: PostList;
-  /** 瞬间条（v1.7.39 起独立分组；旧 postList.showHomeMoments/homeMomentsCount 兼容回退） */
+  /** 瞬间条（v1.7.39 起独立分组） */
   homeMoments?: HomeMoments;
   /** 浮动导航按钮 */
   floatingButtons?: FloatingButtons;
@@ -493,10 +493,6 @@ export interface PostList {
   coverContainMode?: boolean;
   /** 简介显示行数，设为 0 不截断 */
   descriptionLines?: number;
-  /** @deprecated v1.7.39 起迁到 layout.homeMoments.show（此路径仅作兼容回退） */
-  showHomeMoments?: boolean;
-  /** @deprecated v1.7.39 起迁到 layout.homeMoments.count（此路径仅作兼容回退） */
-  homeMomentsCount?: number;
   /** 首页顶部显示精选两卡行（整行开关；每张卡的范围见下面两个 Display 字段） */
   featuredEnable?: boolean;
   /** 精选右卡来源：recent 最近（默认）/ popular 热门。取值域与 settings.yaml 的 select 一致 */
@@ -507,16 +503,6 @@ export interface PostList {
   featuredRandomDisplay?: DisplayRange;
   /** 「系列」卡片条显示范围（v1.7.40 起；缺省 all。另需配套插件 >=1.1.0） */
   seriesDisplay?: DisplayRange;
-  /** @deprecated v1.7.40 起由 featuredRandomDisplay 取代（仅作兼容回退） */
-  featuredRandom?: boolean;
-  /** @deprecated v1.7.40 起并入 featuredRandomDisplay（仅作兼容回退） */
-  featuredRandomMobile?: boolean;
-  /** @deprecated v1.7.40 起并入 featuredPostDisplay（仅作兼容回退） */
-  featuredPostMobile?: boolean;
-  /** @deprecated v1.7.40 起由 seriesDisplay 取代（仅作兼容回退） */
-  seriesEnable?: boolean;
-  /** @deprecated v1.7.40 起并入 seriesDisplay（仅作兼容回退） */
-  seriesMobile?: boolean;
   /** 系列数量：卡片条顶部渲染几个系列切换按钮。settings.yaml 里限制 1~24，缺省 4 */
   seriesCount?: number;
   /** 网格设置 */
@@ -744,19 +730,6 @@ export interface SidebarProfileStatusSettings {
   dnd?: string;
   sleep?: string;
   away?: string;
-  /** @deprecated 历史嵌套结构，仅作兼容回退读取 */
-  statusText?: SidebarProfileStatusText;
-}
-
-export interface SidebarProfileStatusText {
-  online?: string;
-  energetic?: string;
-  emo?: string;
-  study?: string;
-  busy?: string;
-  dnd?: string;
-  sleep?: string;
-  away?: string;
 }
 
 export interface Widget {
@@ -769,9 +742,6 @@ export interface Widget {
   id?: string;
   play_mode?: string;
   volume?: number;
-  api?: string;
-  // music_api / hitokoto_api：原两者共用 api 字段，切换部件时值会互相覆盖；
-  // 拆分后旧配置仍由模板以 music_api ?: api 回退读取
   music_api?: string;
   hitokoto_api?: string;
   site_start_date?: string;

@@ -98,11 +98,11 @@ for (const [name, key] of [
 {
   const fc = readFileSync(FC, "utf8");
   check(
-    "M3a 两个显示范围变量（含旧开关兜底）",
-    /fcRandomMode=\$\{theme\.config\?\.layout\?\.postList\?\.featuredRandomDisplay \?: \(theme\.config\?\.layout\?\.postList\?\.featuredRandom == false \? 'off'/.test(
+    "M3a 两个显示范围变量（缺省 all）",
+    /fcRandomMode=\$\{theme\.config\?\.layout\?\.postList\?\.featuredRandomDisplay \?: 'all'\}/.test(
       fc,
     ) &&
-      /fcPostMode=\$\{theme\.config\?\.layout\?\.postList\?\.featuredPostDisplay \?: \(theme\.config\?\.layout\?\.postList\?\.featuredPostMobile == false \? 'desktop'/.test(
+      /fcPostMode=\$\{theme\.config\?\.layout\?\.postList\?\.featuredPostDisplay \?: 'all'\}/.test(
         fc,
       ),
     true,
@@ -143,7 +143,7 @@ for (const [name, key] of [
     "M3d 右卡与随机卡各自按 mode 出/隐",
     fc.includes(
       "th:if=\"${fcItems != null and #lists.size(fcItems) > 0 and fcPostMode != 'off'}\"",
-    ) && fc.includes("th:if=\"${fcRandom and fcRandomMode != 'off'}\""),
+    ) && fc.includes("th:if=\"${fcRandomMode != 'off'}\""),
     true,
   );
 }
@@ -151,10 +151,9 @@ for (const [name, key] of [
 {
   const ss = readFileSync(SS, "utf8");
   check(
-    "M4 SeriesStrip：守卫改读 seriesDisplay（旧 keys 兜底）+ 两种隐藏类 + 两断点 CSS",
-    /postList\?\.seriesDisplay[\s\S]{0,200}?seriesEnable == false \? 'off'[\s\S]{0,200}?seriesMobile == false \? 'desktop'/.test(
-      ss,
-    ) &&
+    "M4 SeriesStrip：守卫读 seriesDisplay + 两种隐藏类 + 两断点 CSS",
+    ss.includes("theme.config?.layout?.postList?.seriesDisplay ?: 'all'") &&
+      !/seriesEnable|seriesMobile/.test(ss) &&
       ss.includes("(seriesMode == 'desktop' ? ' ss-hide-mobile' : '')") &&
       ss.includes("(seriesMode == 'mobile' ? ' ss-hide-desktop' : '')") &&
       /\.series-strip\.ss-hide-mobile \{\s*display: none;/.test(

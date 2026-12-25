@@ -82,7 +82,7 @@ const layoutId = `${widgetId}-layout`;
 <div
   class="contents"
   th:if="${not #strings.isEmpty(widget.id)}"
-  th:with="musicTitle=${#strings.isEmpty(widget.title) ? #messages.msg('widget.music.title') : widget.title}, musicApi=${widget.music_api ?: widget.api}"
+  th:with="musicTitle=${#strings.isEmpty(widget.title) ? #messages.msg('widget.music.title') : widget.title}, musicApi=${widget.music_api}"
 >
   <WidgetLayout
     name="音乐"

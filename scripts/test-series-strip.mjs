@@ -619,23 +619,26 @@ check(
 );
 
 // settings 里声明了的字段，TypeScript 侧的 PostList 也必须声明 —— 否则模板里
-// `theme.config?.layout?.postList?.seriesEnable` 在 astro check 下是隐式 any / 报错。
+// `theme.config?.layout?.postList?.seriesDisplay` 在 astro check 下是隐式 any / 报错。
 // （src/ 不进发布包，但它是「三处一致」的第三处，漏了会慢慢漂移。）
 const cfgTypes = read(path.join(repoRoot, "src", "types", "config.ts"));
 check(
-  "B10 PostList 类型补齐 settings.yaml 已声明的字段（series / featured / homeMoments）",
+  "B10 PostList 类型与 settings.yaml 现行字段一致（series / featured；旧回退字段已清理）",
   [
-    "showHomeMoments",
-    "homeMomentsCount",
     "featuredEnable",
     "featuredSource",
-    "featuredRandom",
-    "seriesEnable",
+    "featuredPostDisplay",
+    "featuredRandomDisplay",
+    "seriesDisplay",
     "seriesCount",
-  ].every((k) => new RegExp(`\\b${k}\\?:`).test(cfgTypes)),
-  ["showHomeMoments", "seriesEnable", "seriesCount"]
-    .filter((k) => !new RegExp(`\\b${k}\\?:`).test(cfgTypes))
-    .join(","),
+  ].every((k) => new RegExp(`\\b${k}\\?:`).test(cfgTypes)) &&
+    [
+      "showHomeMoments",
+      "homeMomentsCount",
+      "featuredRandom",
+      "seriesEnable",
+    ].every((k) => !new RegExp(`\\b${k}\\?:`).test(cfgTypes)),
+  true,
 );
 
 // ================== [C] 行为脚本 ==================
