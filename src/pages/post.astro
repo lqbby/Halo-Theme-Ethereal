@@ -1181,6 +1181,31 @@ const basePath = import.meta.env.BASE_URL.replace(/\/+$/, "");
         flex-basis: 3.9rem;
         width: 3.9rem;
       }
+      /* 手机端最多展示前 2 篇并排等宽，避免第 3 篇孤行；桌面端仍展示 3 篇 */
+      .related-card:nth-child(n + 3) {
+        display: none;
+      }
+      .related-posts-grid:has(> .related-card:nth-child(2)) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.6rem;
+      }
+      .related-posts-grid:has(> .related-card:nth-child(2)) .related-card {
+        flex-direction: column;
+        gap: 0.45rem;
+        min-height: 0;
+        padding: 0.4rem;
+      }
+      .related-posts-grid:has(> .related-card:nth-child(2))
+        .related-card-cover {
+        flex: none;
+        width: 100%;
+        min-height: 0;
+        aspect-ratio: 16 / 9;
+      }
+      .related-posts-grid:has(> .related-card:nth-child(2)) .related-card-body {
+        gap: 0.3rem;
+        padding: 0 0.1rem 0.15rem;
+      }
     }
 
     /* 上下篇：左右两张方向卡（移动端上下堆叠） */
