@@ -20,6 +20,7 @@
     type PresenceUser,
   } from "../../utils/comment-next";
   import { renderChatContent } from "../../utils/chat-content";
+  import { fetchWithTimeout } from "../../utils/fetch-timeout";
 
   // 配置从页面容器的 data-* 读取（Thymeleaf 在 th:data-* 上解析才可靠；
   // Svelte client:load 的 props 里 ${...} 不会被 Thymeleaf 解析，会变成字面量）
@@ -168,10 +169,13 @@
     // 检测登录态：console/users/- 未登录返回 anonymousUser，登录返回真实用户
     (async () => {
       try {
-        const res = await fetch("/apis/api.console.halo.run/v1alpha1/users/-", {
-          credentials: "include",
-          headers: { Accept: "application/json" },
-        });
+        const res = await fetchWithTimeout(
+          "/apis/api.console.halo.run/v1alpha1/users/-",
+          {
+            credentials: "include",
+            headers: { Accept: "application/json" },
+          },
+        );
         if (res.ok) {
           const data = (await res.json()) as {
             user?: {
