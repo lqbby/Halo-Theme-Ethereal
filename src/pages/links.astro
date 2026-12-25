@@ -362,13 +362,13 @@ import { assetVersion } from "../utils/asset-version";
             class="links-avatar"
           >
             <img
-              th:if="${not #strings.isEmpty(link.spec.logo)}"
-              th:src="${link.spec.logo != null and (link.spec.logo.startsWith('http') or link.spec.logo.startsWith('//') or link.spec.logo.startsWith('/')) ? link.spec.logo : null}"
+              th:if="${not #strings.isEmpty(link.spec.logo) and (link.spec.logo.startsWith('http') or link.spec.logo.startsWith('//') or link.spec.logo.startsWith('/'))}"
+              th:src="${link.spec.logo}"
               th:alt="${link.spec.displayName}"
               loading="lazy"
             />
             <span
-              th:unless="${not #strings.isEmpty(link.spec.logo)}"
+              th:unless="${not #strings.isEmpty(link.spec.logo) and (link.spec.logo.startsWith('http') or link.spec.logo.startsWith('//') or link.spec.logo.startsWith('/'))}"
               class="icon-[material-symbols--link-rounded] text-base"
             ></span>
           </span>
@@ -476,14 +476,14 @@ import { assetVersion } from "../utils/asset-version";
           >
             <img
               alt=""
-              th:if="${not #strings.isEmpty(link.spec.logo)}"
-              th:src="${link.spec.logo != null and (link.spec.logo.startsWith('http') or link.spec.logo.startsWith('//') or link.spec.logo.startsWith('/')) ? link.spec.logo : null}"
+              th:if="${link.spec.logo != null and (link.spec.logo.startsWith('http') or link.spec.logo.startsWith('//') or link.spec.logo.startsWith('/'))}"
+              th:src="${link.spec.logo}"
               th:alt="${link.spec.displayName}"
               loading="lazy"
               class="h-12 w-12 shrink-0 rounded-xl bg-(--btn-regular-bg) object-cover transition group-hover:scale-105"
             />
             <div
-              th:unless="${not #strings.isEmpty(link.spec.logo)}"
+              th:unless="${link.spec.logo != null and (link.spec.logo.startsWith('http') or link.spec.logo.startsWith('//') or link.spec.logo.startsWith('/'))}"
               class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-(--btn-regular-bg) text-(--primary)"
             >
               <span class="icon-[material-symbols--link-rounded] text-2xl"></span>
