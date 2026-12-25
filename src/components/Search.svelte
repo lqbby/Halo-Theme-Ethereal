@@ -412,7 +412,7 @@
   <kbd
     aria-hidden="true"
     title={t("search.shortcutHint", "按 Ctrl/⌘ + K 唤起搜索")}
-    class="pointer-events-none mr-3 hidden shrink-0 rounded-md bg-black/[0.06] px-1.5 py-0.5 text-[0.65rem] font-medium leading-none text-black/40 dark:bg-white/10 dark:text-white/40 xl:block">⌘K</kbd
+    class="pointer-events-none mr-3 hidden shrink-0 rounded-md bg-black/[0.06] px-1.5 py-0.5 text-[11px] font-medium leading-none text-black/40 dark:bg-white/10 dark:text-white/40 xl:block">⌘K</kbd
   >
 </div>
 

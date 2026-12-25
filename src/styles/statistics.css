@@ -111,7 +111,7 @@
   gap: 0.45rem;
   margin: 0;
   color: var(--primary);
-  font-size: 0.63rem;
+  font-size: max(0.63rem, 11px);
   font-weight: 800;
   letter-spacing: 0.12em;
 }
@@ -131,7 +131,7 @@
   border-radius: 0.45rem;
   background: color-mix(in oklab, var(--primary) 10%, transparent);
   color: var(--primary);
-  font-size: 0.65rem;
+  font-size: max(0.65rem, 11px);
   font-weight: 800;
   white-space: nowrap;
 }
@@ -250,7 +250,7 @@
   gap: 0.6rem 1rem;
   margin-top: 0.9rem;
   color: var(--text-tertiary, var(--text-secondary));
-  font-size: 0.68rem;
+  font-size: max(0.68rem, 11px);
 }
 #statistics-dashboard .stats-hero__notes > span {
   display: inline-flex;
@@ -331,7 +331,7 @@
 }
 #statistics-dashboard .stats-hero__stamp span {
   color: var(--text-tertiary, var(--text-secondary));
-  font-size: 0.68rem;
+  font-size: max(0.68rem, 11px);
   font-weight: 800;
   letter-spacing: 0.12em;
 }
@@ -342,7 +342,7 @@
 }
 #statistics-dashboard .stats-hero__stamp small {
   color: var(--text-tertiary, var(--text-secondary));
-  font-size: 0.68rem;
+  font-size: max(0.68rem, 11px);
 }
 /* hero 底部 rail：左字 + 中线 + 右字 */
 #statistics-dashboard .stats-hero__rail {
@@ -352,7 +352,7 @@
   gap: 0.85rem;
   margin-top: 1.2rem;
   color: var(--text-tertiary, var(--text-secondary));
-  font-size: 0.63rem;
+  font-size: max(0.63rem, 11px);
   font-weight: 700;
   letter-spacing: 0.1em;
 }
@@ -396,7 +396,7 @@
 }
 #statistics-dashboard .stats-summary-card__label {
   color: var(--stats-accent);
-  font-size: 0.62rem;
+  font-size: max(0.62rem, 11px);
   font-weight: 800;
   letter-spacing: 0.12em;
 }
@@ -426,7 +426,7 @@
   display: block;
   margin-top: 0.22rem;
   color: var(--text-tertiary, var(--text-secondary));
-  font-size: 0.62rem;
+  font-size: max(0.62rem, 11px);
 }
 
 /* ========== 两栏布局 ========== */
@@ -499,7 +499,7 @@
   border-radius: 0.45rem;
   background: transparent;
   color: var(--text-secondary);
-  font-size: 0.68rem;
+  font-size: max(0.68rem, 11px);
   font-weight: 700;
   cursor: pointer;
   transition:
@@ -574,7 +574,7 @@
   width: calc(2.2rem + 4.375%);
   padding-right: 0.5rem;
   color: var(--text-tertiary, var(--text-secondary));
-  font-size: 0.56rem;
+  font-size: max(0.56rem, 11px);
   font-variant-numeric: tabular-nums;
   text-align: right;
   pointer-events: none;
@@ -686,12 +686,12 @@
   box-shadow: 0 0.8rem 1.6rem
     color-mix(in oklab, var(--deep-text) 12%, transparent);
   color: var(--text-secondary);
-  font-size: 0.66rem;
+  font-size: max(0.66rem, 11px);
   pointer-events: none;
 }
 #statistics-dashboard .stats-chart__tooltip strong {
   color: var(--text-primary);
-  font-size: 0.68rem;
+  font-size: max(0.68rem, 11px);
 }
 #statistics-dashboard .stats-chart__tooltip span {
   display: flex;
@@ -707,7 +707,7 @@
   justify-content: space-between;
   padding: 0 1.667% 0 4.375%;
   color: var(--text-tertiary, var(--text-secondary));
-  font-size: 0.58rem;
+  font-size: max(0.58rem, 11px);
 }
 /* 图内空状态：虚线框覆盖图表区 */
 #statistics-dashboard .stats-chart-empty {
@@ -788,7 +788,7 @@
 #statistics-dashboard .stats-period__intro span {
   margin-top: 0.14rem;
   color: var(--text-tertiary, var(--text-secondary));
-  font-size: 0.57rem;
+  font-size: max(0.57rem, 11px);
 }
 #statistics-dashboard .stats-period__metrics {
   display: grid;
@@ -872,14 +872,14 @@
 }
 #statistics-dashboard .stats-period__metric-copy > span {
   color: var(--text-primary);
-  font-size: 0.64rem;
+  font-size: max(0.64rem, 11px);
   font-weight: 700;
   white-space: nowrap;
 }
 #statistics-dashboard .stats-period__metric-copy small {
   overflow: hidden;
   color: var(--text-tertiary, var(--text-secondary));
-  font-size: 0.51rem;
+  font-size: max(0.51rem, 11px);
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -905,7 +905,7 @@
 #statistics-dashboard .stats-traffic__section-heading span {
   margin-top: 0.14rem;
   color: var(--text-tertiary, var(--text-secondary));
-  font-size: 0.57rem;
+  font-size: max(0.57rem, 11px);
   white-space: nowrap;
 }
 #statistics-dashboard .stats-ranking {
@@ -965,7 +965,7 @@
   border-radius: 0.4rem;
   background: color-mix(in oklab, var(--primary) 9%, transparent);
   color: var(--text-secondary);
-  font-size: 0.54rem;
+  font-size: max(0.54rem, 11px);
   font-weight: 800;
   font-variant-numeric: tabular-nums;
 }
@@ -980,7 +980,7 @@
 #statistics-dashboard .stats-ranking__copy strong {
   overflow: hidden;
   color: var(--text-primary);
-  font-size: 0.66rem;
+  font-size: max(0.66rem, 11px);
   font-weight: 750;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -988,7 +988,7 @@
 #statistics-dashboard .stats-ranking__copy small {
   overflow: hidden;
   color: var(--text-tertiary, var(--text-secondary));
-  font-size: 0.51rem;
+  font-size: max(0.51rem, 11px);
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -1016,7 +1016,7 @@
 #statistics-dashboard .stats-ranking__empty {
   padding: 0.5rem 0.32rem;
   color: var(--text-tertiary, var(--text-secondary));
-  font-size: 0.66rem;
+  font-size: max(0.66rem, 11px);
 }
 
 /* ========== ② 推送节奏 ========== */
@@ -1201,7 +1201,7 @@
   margin-top: 0.22rem;
   overflow: hidden;
   color: var(--text-secondary);
-  font-size: 0.68rem;
+  font-size: max(0.68rem, 11px);
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -1259,7 +1259,7 @@
   align-items: center;
   gap: 0.4rem;
   color: var(--text-tertiary);
-  font-size: 0.58rem;
+  font-size: max(0.58rem, 11px);
 }
 #statistics-dashboard .stats-deployment__snake-options {
   display: inline-flex;
@@ -1276,7 +1276,7 @@
   border-radius: 0.24rem;
   background: transparent;
   color: var(--primary);
-  font-size: 0.58rem;
+  font-size: max(0.58rem, 11px);
   font-weight: 700;
   line-height: 1;
   cursor: pointer;
@@ -1305,7 +1305,7 @@
   border: 0;
   background: transparent;
   color: var(--text-tertiary);
-  font-size: 0.66rem;
+  font-size: max(0.66rem, 11px);
   font-weight: 700;
   cursor: pointer;
   transition: color 0.16s ease;
@@ -1355,7 +1355,7 @@
   height: 0.9rem;
   margin-top: 0.3rem;
   color: var(--text-tertiary, var(--text-secondary));
-  font-size: 0.56rem;
+  font-size: max(0.56rem, 11px);
 }
 #statistics-dashboard .stats-push-months span {
   position: absolute;
@@ -1377,14 +1377,14 @@
   align-items: center;
   gap: 0.42rem;
   color: var(--text-tertiary, var(--text-secondary));
-  font-size: 0.56rem;
+  font-size: max(0.56rem, 11px);
 }
 #statistics-dashboard .stats-deployment__source [class*="icon-"] {
   font-size: 1.05rem;
 }
 #statistics-dashboard .stats-deployment__heatmap-foot > strong {
   color: var(--primary);
-  font-size: 0.62rem;
+  font-size: max(0.62rem, 11px);
   font-weight: 850;
   white-space: nowrap;
 }
@@ -1499,7 +1499,7 @@
   align-items: center;
   gap: 0.28rem;
   color: var(--text-tertiary, var(--text-secondary));
-  font-size: 0.62rem;
+  font-size: max(0.62rem, 11px);
 }
 #statistics-dashboard .stats-heat-legend .stats-heat-cell {
   width: 0.62rem;
@@ -1535,7 +1535,7 @@
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
   color: var(--text-secondary);
-  font-size: 0.62rem;
+  font-size: max(0.62rem, 11px);
   text-align: center;
 }
 #statistics-dashboard .stats-activity__days {
@@ -1544,7 +1544,7 @@
   grid-template-rows: repeat(7, minmax(0, 1fr));
   align-items: center;
   color: var(--text-secondary);
-  font-size: 0.62rem;
+  font-size: max(0.62rem, 11px);
 }
 #statistics-dashboard .stats-activity__grid {
   grid-column: 2;
@@ -1581,7 +1581,7 @@
   min-height: 0.9rem;
   margin: 0.35rem 0 0;
   color: var(--text-secondary);
-  font-size: 0.64rem;
+  font-size: max(0.64rem, 11px);
   line-height: 1.4;
 }
 /* 右侧 art 块：可莉立绘（附件 /upload/stats/klee-activity.webp）居中贴底
@@ -1688,7 +1688,7 @@
   padding: 0.58rem 0 0.78rem;
   border-top: 1px solid var(--line-divider);
   color: var(--text-tertiary, var(--text-secondary));
-  font-size: 0.62rem;
+  font-size: max(0.62rem, 11px);
 }
 
 /* ========== 侧栏卡通用 ========== */
@@ -1712,13 +1712,13 @@
   gap: 0.75rem;
 }
 #statistics-dashboard .stats-snapshot__header .stats-kicker {
-  font-size: 0.58rem;
+  font-size: max(0.58rem, 11px);
   letter-spacing: 0.1em;
 }
 #statistics-dashboard .stats-snapshot__header p:last-child {
   margin: 0.3rem 0 0;
   color: var(--text-tertiary, var(--text-secondary));
-  font-size: 0.62rem;
+  font-size: max(0.62rem, 11px);
 }
 #statistics-dashboard .stats-snapshot__header-icon {
   flex: 0 0 auto;
@@ -1733,7 +1733,7 @@
 }
 #statistics-dashboard .stats-breakdown__title span {
   color: var(--text-primary);
-  font-size: 0.68rem;
+  font-size: max(0.68rem, 11px);
   font-weight: 780;
 }
 #statistics-dashboard .stats-breakdown__body {
@@ -1815,7 +1815,7 @@
 }
 #statistics-dashboard .stats-donut-label span {
   color: var(--text-tertiary, var(--text-secondary));
-  font-size: 0.52rem;
+  font-size: max(0.52rem, 11px);
 }
 /* legend 列表（设备/浏览器/来源共用） */
 #statistics-dashboard .stats-legend {
@@ -1833,7 +1833,7 @@
   padding: 0.2rem 0.28rem;
   border-radius: 0.48rem;
   color: var(--text-secondary);
-  font-size: 0.64rem;
+  font-size: max(0.64rem, 11px);
   transition:
     background 0.3s ease,
     box-shadow 0.3s ease,
@@ -1864,7 +1864,7 @@
 }
 #statistics-dashboard .stats-legend__item strong {
   color: var(--text-primary);
-  font-size: 0.66rem;
+  font-size: max(0.66rem, 11px);
   font-weight: 800;
   font-variant-numeric: tabular-nums;
 }
@@ -1889,7 +1889,7 @@
 #statistics-dashboard .stats-legend__empty {
   padding: 0.2rem 0.28rem;
   color: var(--text-tertiary, var(--text-secondary));
-  font-size: 0.64rem;
+  font-size: max(0.64rem, 11px);
 }
 
 /* ⑤ 地域卡（列表+占比条 / TOP5 ranking） */
@@ -1903,7 +1903,7 @@
   gap: 0.6rem;
 }
 #statistics-dashboard .stats-region-card__header .stats-kicker {
-  font-size: 0.5rem;
+  font-size: max(0.5rem, 11px);
 }
 #statistics-dashboard .stats-region-card__header h2 {
   font-size: 0.86rem;
@@ -1911,7 +1911,7 @@
 #statistics-dashboard .stats-region-card__header p:last-child {
   margin: 0.3rem 0 0;
   color: var(--text-secondary);
-  font-size: 0.58rem;
+  font-size: max(0.58rem, 11px);
 }
 #statistics-dashboard .stats-region-card__header p:last-child span {
   color: var(--text-tertiary, var(--text-secondary));
@@ -2034,7 +2034,7 @@
 #statistics-dashboard .stats-region-card__ranking > p {
   margin: 0 0 0.38rem;
   color: var(--text-tertiary, var(--text-secondary));
-  font-size: 0.5rem;
+  font-size: max(0.5rem, 11px);
   font-weight: 800;
   letter-spacing: 0.08em;
 }
@@ -2053,7 +2053,7 @@
   padding: 0.18rem 0.24rem;
   border-radius: 0.46rem;
   color: var(--text-secondary);
-  font-size: 0.6rem;
+  font-size: max(0.6rem, 11px);
   cursor: pointer;
   transition:
     transform 0.52s cubic-bezier(0.42, 0, 0.58, 1),
@@ -2080,7 +2080,7 @@
   border-radius: 0.22rem;
   background: color-mix(in oklab, var(--primary) 11%, transparent);
   color: var(--primary);
-  font-size: 0.45rem;
+  font-size: max(0.45rem, 11px);
   font-style: normal;
   font-weight: 800;
 }
@@ -2091,7 +2091,7 @@
 }
 #statistics-dashboard .stats-region-card__item strong {
   color: var(--text-secondary);
-  font-size: 0.56rem;
+  font-size: max(0.56rem, 11px);
   font-weight: 700;
   font-variant-numeric: tabular-nums;
 }
@@ -2123,7 +2123,7 @@
   padding-top: 0.52rem;
   border-top: 1px solid var(--line-divider);
   color: var(--text-tertiary, var(--text-secondary));
-  font-size: 0.55rem;
+  font-size: max(0.55rem, 11px);
 }
 #statistics-dashboard .stats-region-card__footer a {
   display: inline-flex;
@@ -2131,7 +2131,7 @@
   gap: 0.16rem;
   flex: 0 0 auto;
   color: var(--primary);
-  font-size: 0.55rem;
+  font-size: max(0.55rem, 11px);
   font-weight: 800;
   text-decoration: none;
 }
@@ -2140,7 +2140,7 @@
   text-underline-offset: 0.16rem;
 }
 #statistics-dashboard .stats-region-card__footer a [class*="icon-"] {
-  font-size: 0.7rem;
+  font-size: max(0.7rem, 11px);
 }
 
 /* ⑥ 流量来源 */
@@ -2161,13 +2161,13 @@
 #statistics-dashboard .stats-sources__header h2 span {
   margin-left: 0.32rem;
   color: var(--primary);
-  font-size: 0.5rem;
+  font-size: max(0.5rem, 11px);
   font-weight: 800;
   letter-spacing: 0.08em;
 }
 #statistics-dashboard .stats-sources__range {
   color: var(--text-tertiary, var(--text-secondary));
-  font-size: 0.56rem;
+  font-size: max(0.56rem, 11px);
   white-space: nowrap;
 }
 #statistics-dashboard .stats-sources__body {
@@ -2182,7 +2182,7 @@
 }
 #statistics-dashboard .stats-sources .stats-legend__item {
   grid-template-columns: 0.48rem minmax(0, 1fr) auto;
-  font-size: 0.61rem;
+  font-size: max(0.61rem, 11px);
 }
 #statistics-dashboard .stats-sources .stats-legend__item i {
   width: 0.46rem;
@@ -2197,7 +2197,7 @@
   width: 100%;
   margin-top: 0.52rem;
   color: var(--primary);
-  font-size: 0.59rem;
+  font-size: max(0.59rem, 11px);
   font-weight: 800;
   text-decoration: none;
 }
@@ -2220,7 +2220,7 @@
   padding: 1.05rem 1rem 0.65rem;
 }
 #statistics-dashboard .stats-comments__header .stats-panel__description {
-  font-size: 0.68rem;
+  font-size: max(0.68rem, 11px);
   margin-top: 0.35rem;
 }
 #statistics-dashboard .stats-comments__header-meta {
@@ -2297,14 +2297,14 @@
 #statistics-dashboard .stats-comment__time {
   flex: 0 0 auto;
   color: var(--text-tertiary, var(--text-secondary));
-  font-size: 0.6rem;
+  font-size: max(0.6rem, 11px);
   font-style: normal;
   font-variant-numeric: tabular-nums;
 }
 #statistics-dashboard .stats-comment__post {
   overflow: hidden;
   color: var(--text-tertiary, var(--text-secondary));
-  font-size: 0.6rem;
+  font-size: max(0.6rem, 11px);
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -2313,7 +2313,7 @@
   margin: 0.22rem 0 0;
   overflow: hidden;
   color: var(--text-secondary);
-  font-size: 0.7rem;
+  font-size: max(0.7rem, 11px);
   line-height: 1.45;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 1;
@@ -2332,7 +2332,7 @@
   margin: 0 1rem;
   padding: 0.65rem 0 0.85rem;
   color: var(--text-tertiary, var(--text-secondary));
-  font-size: 0.66rem;
+  font-size: max(0.66rem, 11px);
   line-height: 1.6;
 }
 #statistics-dashboard .stats-comments__status:empty {
@@ -2350,7 +2350,7 @@
 }
 #statistics-dashboard .stats-footer__eyebrow {
   color: var(--primary);
-  font-size: 0.62rem;
+  font-size: max(0.62rem, 11px);
   font-weight: 800;
   letter-spacing: 0.12em;
 }
@@ -2552,7 +2552,7 @@
   }
   #statistics-dashboard .stats-traffic__section-heading span,
   #statistics-dashboard .stats-period__intro span {
-    font-size: 0.62rem;
+    font-size: max(0.62rem, 11px);
   }
   #statistics-dashboard .stats-period__metric {
     grid-template-columns: 1.35rem minmax(0, 1fr) auto;
@@ -2605,7 +2605,7 @@
   #statistics-dashboard .stats-deployment__art p {
     top: 0.5rem;
     left: 0;
-    font-size: 0.7rem;
+    font-size: max(0.7rem, 11px);
   }
   #statistics-dashboard .stats-deployment__art span {
     right: 1.25rem;

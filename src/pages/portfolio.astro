@@ -82,7 +82,9 @@ const noFilter = "${projectFinder.listBy('', '', '', '', 1, 999)}";
                 aria-pressed="false"
               >
                 <span th:text="${entry.value}">Platform</span>
-                <span class="ml-1 text-30" th:text="${pfCount.total}">0</span>
+                <span class="ml-1 text-30" th:text="${pfCount.total}">
+                  0
+                </span>
               </button>
             </div>
           </div>
@@ -115,7 +117,9 @@ const noFilter = "${projectFinder.listBy('', '', '', '', 1, 999)}";
                 aria-pressed="false"
               >
                 <span th:text="${entry.value}">Type</span>
-                <span class="ml-1 text-30" th:text="${pfCount.total}">0</span>
+                <span class="ml-1 text-30" th:text="${pfCount.total}">
+                  0
+                </span>
               </button>
             </div>
           </div>
@@ -125,9 +129,9 @@ const noFilter = "${projectFinder.listBy('', '', '', '', 1, 999)}";
       <!-- 标签筛选中（详情页的技术栈 / 标签 chip 用同一个 `tag` 参数进来）：
            初始隐藏，由脚本按 URL 参数 / 点 ✕ 切显隐；✕ 只去掉标签条件、保留平台与类型 -->
       <div id="pf-active-tag" class="pf-active" hidden>
-        <span class="pf-active__label" th:text="#{page.portfolio.tagFilter}"
-          >标签筛选</span
-        >
+        <span class="pf-active__label" th:text="#{page.portfolio.tagFilter}">
+          标签筛选
+        </span>
         <button
           type="button"
           class="pf-active__chip"
@@ -135,8 +139,7 @@ const noFilter = "${projectFinder.listBy('', '', '', '', 1, 999)}";
         >
           <span class="icon-[material-symbols--sell-rounded]"></span>
           <span data-pf-tag-text="1">Tech</span>
-          <span class="icon-[material-symbols--close-rounded] pf-active__x"
-          ></span>
+          <span class="icon-[material-symbols--close-rounded] pf-active__x"></span>
         </button>
       </div>
 
@@ -152,14 +155,12 @@ const noFilter = "${projectFinder.listBy('', '', '', '', 1, 999)}";
           >
             <h2 class="pf-sec">
               <span class="pf-sec__bar"></span>
-              <span class="pf-sec__title"
-                ><span
-                  class="icon-[material-symbols--star-rounded] pf-sec__icon"
-                ></span>
-                <span th:text="#{page.portfolio.featuredProjects}"
-                  >推荐项目</span
-                ></span
-              >
+              <span class="pf-sec__title">
+                <span class="icon-[material-symbols--star-rounded] pf-sec__icon"></span>
+                <span th:text="#{page.portfolio.featuredProjects}">
+                  推荐项目
+                </span>
+              </span>
               <span class="pf-sec__line"></span>
             </h2>
             <div class="pf-grid">
@@ -177,14 +178,16 @@ const noFilter = "${projectFinder.listBy('', '', '', '', 1, 999)}";
         >
           <h2 id="pf-all-head" class="pf-sec">
             <span class="pf-sec__bar"></span>
-            <span class="pf-sec__title" th:text="#{page.portfolio.allProjects}"
-              >全部项目</span
-            >
+            <span class="pf-sec__title" th:text="#{page.portfolio.allProjects}">
+              全部项目
+            </span>
             <span
               id="pf-all-count"
               class="pf-sec__count"
-              th:text="${projects.total}">0</span
+              th:text="${projects.total}"
             >
+              0
+            </span>
             <span class="pf-sec__line"></span>
           </h2>
           <div class="pf-grid">
@@ -200,9 +203,7 @@ const noFilter = "${projectFinder.listBy('', '', '', '', 1, 999)}";
           class="pf-empty"
           th:attr="hidden=${projects != null and not #lists.isEmpty(projects.items) ? 'hidden' : null}"
         >
-          <span
-            class="icon-[material-symbols--folder-open-rounded] pf-empty__icon"
-          ></span>
+          <span class="icon-[material-symbols--folder-open-rounded] pf-empty__icon"></span>
           <p class="pf-empty__text" th:text="#{page.portfolio.empty}">
             暂无项目
           </p>
@@ -211,8 +212,10 @@ const noFilter = "${projectFinder.listBy('', '', '', '', 1, 999)}";
             th:href="@{/portfolio}"
             class="pf-empty__link"
             hidden
-            th:text="#{page.portfolio.viewAll}">查看全部</a
+            th:text="#{page.portfolio.viewAll}"
           >
+            查看全部
+          </a>
         </div>
       </div>
     </section>
@@ -221,7 +224,8 @@ const noFilter = "${projectFinder.listBy('', '', '', '', 1, 999)}";
   <!-- 选中态 / 显隐全靠客户端（见 portfolio-filter.js） -->
   <script
     src={`${import.meta.env.BASE_URL.replace(/\/+$/, "")}/assets/portfolio-filter.js?v=${assetVersion("assets/portfolio-filter.js")}`}
-    defer></script>
+    defer
+  ></script>
 
   <!-- 作品集池滑块：本页是**客户端筛选**（portfolio-filter.js 只切 is-active/seg-active，
        不导航），故不用全局 filter-seg.js，改用本内联脚本按 .seg-active 定位浮块；
@@ -421,7 +425,7 @@ const noFilter = "${projectFinder.listBy('', '', '', '', 1, 999)}";
     color: var(--primary);
   }
   .pf-sec__count {
-    font-size: 0.6875rem;
+    font-size: max(0.6875rem, 11px);
     font-weight: 700;
     line-height: 1.6;
     color: var(--btn-content);
@@ -522,7 +526,7 @@ const noFilter = "${projectFinder.listBy('', '', '', '', 1, 999)}";
     gap: 0.1875rem;
     border-radius: 0.375rem;
     padding: 0.0625rem 0.375rem;
-    font-size: 0.6875rem;
+    font-size: max(0.6875rem, 11px);
     font-weight: 700;
     line-height: 1.5;
   }
@@ -571,7 +575,7 @@ const noFilter = "${projectFinder.listBy('', '', '', '', 1, 999)}";
     gap: 0.25rem;
   }
   .pf-tech {
-    font-size: 0.6875rem;
+    font-size: max(0.6875rem, 11px);
     font-weight: 500;
     line-height: 1.6;
     border-radius: 0.375rem;
@@ -590,7 +594,7 @@ const noFilter = "${projectFinder.listBy('', '', '', '', 1, 999)}";
     justify-content: space-between;
     gap: 0.5rem;
     border-top: 1px solid color-mix(in oklab, var(--deep-text) 8%, transparent);
-    font-size: 0.6875rem;
+    font-size: max(0.6875rem, 11px);
     color: color-mix(in oklab, var(--deep-text) 55%, transparent);
   }
   .pf-card__links {

@@ -30,12 +30,14 @@
     th:each="pfTag : ${project.tags}"
     data-pf-tag="1"
     class="hidden"
-    th:text="${pfTag}"></span>
+    th:text="${pfTag}"
+  ></span>
   <span
     th:each="pfTag : ${project.techStacks}"
     data-pf-tag="1"
     class="hidden"
-    th:text="${pfTag}"></span>
+    th:text="${pfTag}"
+  ></span>
   <a
     th:if="${not #strings.isEmpty(project.cover)}"
     th:href="@{/portfolio/{slug}(slug=${project.slug})}"
@@ -54,35 +56,41 @@
     th:if="${#strings.isEmpty(project.cover)}"
     class="pf-card__cover pf-card__cover--empty"
     aria-hidden="true"
-    th:text="${#strings.isEmpty(project.title) ? 'P' : #strings.substring(project.title, 0, 1)}">P</span
+    th:text="${#strings.isEmpty(project.title) ? 'P' : #strings.substring(project.title, 0, 1)}"
   >
+    P
+  </span>
 
   <div class="pf-card__body">
     <!-- 标签行：推荐 / 类型 / 平台 -->
     <div class="pf-card__eyebrow">
       <span th:if="${project.featured == true}" class="pf-tag pf-tag--featured">
-        <span class="icon-[material-symbols--star-rounded] text-[0.6875rem]"
-        ></span>
+        <span class="icon-[material-symbols--star-rounded] text-[11px]"></span>
         <span th:text="#{page.portfolio.featured}">推荐</span>
       </span>
       <span
         th:if="${not #strings.isEmpty(project.type)}"
         class="pf-tag pf-tag--primary"
-        th:text="${typeLabels[project.type] ?: project.type}">Type</span
+        th:text="${typeLabels[project.type] ?: project.type}"
       >
+        Type
+      </span>
       <span
         th:if="${not #strings.isEmpty(project.platform)}"
         class="pf-tag pf-tag--muted"
         th:text="${platformLabels[project.platform] ?: project.platform}"
-        >Platform</span
       >
+        Platform
+      </span>
     </div>
 
     <h3 class="pf-card__title">
       <a
         th:href="@{/portfolio/{slug}(slug=${project.slug})}"
-        th:text="${project.title}">Project Title</a
+        th:text="${project.title}"
       >
+        Project Title
+      </a>
     </h3>
 
     <p
@@ -102,13 +110,17 @@
         th:each="tech, techStat : ${project.techStacks}"
         th:if="${techStat.index < 3}"
         class="pf-tech"
-        th:text="${tech}">Tech</span
+        th:text="${tech}"
       >
+        Tech
+      </span>
       <span
         th:if="${#lists.size(project.techStacks) > 3}"
         class="pf-tech pf-tech--more"
-        th:text="${'+' + (#lists.size(project.techStacks) - 3)}">+N</span
+        th:text="${'+' + (#lists.size(project.techStacks) - 3)}"
       >
+        +N
+      </span>
     </div>
 
     <!-- 底部元信息：更新时间 + 外链 -->
@@ -117,8 +129,9 @@
         th:if="${not #strings.isEmpty(project.updateTime)}"
         class="pf-card__time"
         th:text="${#strings.substring(project.updateTime, 0, 10)}"
-        >2026-01-01</span
       >
+        2026-01-01
+      </span>
       <span class="pf-card__links">
         <a
           th:if="${not #strings.isEmpty(project.repoUrl)}"

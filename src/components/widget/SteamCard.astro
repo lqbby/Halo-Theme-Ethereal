@@ -88,14 +88,17 @@ const style = Astro.props.style || undefined;
           <span
             class="steam-w-avatar__dot"
             th:classappend="${p?.playing == true ? ' is-playing' : (p?.summary?.personaState == 1 ? ' is-online' : '')}"
-            th:title="${p?.statusText}"></span>
+            th:title="${p?.statusText}"
+          ></span>
         </span>
 
         <span class="flex min-w-0 flex-1 flex-col gap-0.5">
           <span
             class="truncate text-sm font-medium text-neutral-700 dark:text-neutral-300"
-            th:text="${p?.summary?.personaName}">Steam User</span
+            th:text="${p?.summary?.personaName}"
           >
+            Steam User
+          </span>
           <!-- 状态行：离线时把「上次在线」放进 title 提示，保持单行不换行 -->
           <span
             class="truncate text-xs"
@@ -106,16 +109,20 @@ const style = Astro.props.style || undefined;
               ? #dates.format(new java.util.Date(p.summary.lastLogoff * 1000), 'MM-dd HH:mm')
               : null}"
             th:title="${lastOnline != null ? #messages.msg('widget.steam.lastSeen') + ' ' + lastOnline : null}"
-            th:text="${p?.statusText}">离线</span
+            th:text="${p?.statusText}"
           >
+            离线
+          </span>
         </span>
 
         <!-- 等级胶囊：沿用 /steam 页的 .steam-pill 视觉（语义色同源） -->
         <span
           class="shrink-0 rounded-md bg-(--btn-regular-bg) px-2 py-0.5 text-xs font-bold text-(--btn-content)"
           th:if="${p?.steamLevel}"
-          th:text="${'Lv.' + p.steamLevel}">Lv.0</span
+          th:text="${'Lv.' + p.steamLevel}"
         >
+          Lv.0
+        </span>
       </a>
 
       <!-- ② 统计三格：游戏数 / 总时长 / 近两周时长。
@@ -124,43 +131,49 @@ const style = Astro.props.style || undefined;
         class="mt-0.5 grid grid-cols-3 gap-1.5"
         th:if="${widget.steam_show_stats != false and stats != null}"
       >
-        <div
-          class="flex min-w-0 flex-col items-center gap-0.5 rounded-lg bg-(--btn-regular-bg) px-1 py-1.5"
-        >
+        <div class="flex min-w-0 flex-col items-center gap-0.5 rounded-lg bg-(--btn-regular-bg) px-1 py-1.5">
           <span
             class="w-full truncate text-center text-sm font-bold text-neutral-900 dark:text-neutral-100"
-            th:text="${stats.totalGames}">0</span
+            th:text="${stats.totalGames}"
           >
+            0
+          </span>
           <span
-            class="w-full truncate text-center text-[0.625rem] text-neutral-500 dark:text-neutral-400"
-            th:text="#{widget.steam.statGames}">游戏</span
+            class="w-full truncate text-center text-[11px] text-neutral-500 dark:text-neutral-400"
+            th:text="#{widget.steam.statGames}"
           >
+            游戏
+          </span>
         </div>
-        <div
-          class="flex min-w-0 flex-col items-center gap-0.5 rounded-lg bg-(--btn-regular-bg) px-1 py-1.5"
-        >
+        <div class="flex min-w-0 flex-col items-center gap-0.5 rounded-lg bg-(--btn-regular-bg) px-1 py-1.5">
           <span
             class="w-full truncate text-center text-sm font-bold text-neutral-900 dark:text-neutral-100"
             th:text="${stats.totalPlaytimeFormatted}"
-            th:title="${stats.totalPlaytimeFormatted}">—</span
+            th:title="${stats.totalPlaytimeFormatted}"
           >
+            —
+          </span>
           <span
-            class="w-full truncate text-center text-[0.625rem] text-neutral-500 dark:text-neutral-400"
-            th:text="#{widget.steam.statTotal}">总时长</span
+            class="w-full truncate text-center text-[11px] text-neutral-500 dark:text-neutral-400"
+            th:text="#{widget.steam.statTotal}"
           >
+            总时长
+          </span>
         </div>
-        <div
-          class="flex min-w-0 flex-col items-center gap-0.5 rounded-lg bg-(--btn-regular-bg) px-1 py-1.5"
-        >
+        <div class="flex min-w-0 flex-col items-center gap-0.5 rounded-lg bg-(--btn-regular-bg) px-1 py-1.5">
           <span
             class="w-full truncate text-center text-sm font-bold text-neutral-900 dark:text-neutral-100"
             th:text="${stats.recentPlaytimeFormatted}"
-            th:title="${stats.recentPlaytimeFormatted}">—</span
+            th:title="${stats.recentPlaytimeFormatted}"
           >
+            —
+          </span>
           <span
-            class="w-full truncate text-center text-[0.625rem] text-neutral-500 dark:text-neutral-400"
-            th:text="#{widget.steam.statRecent}">近两周</span
+            class="w-full truncate text-center text-[11px] text-neutral-500 dark:text-neutral-400"
+            th:text="#{widget.steam.statRecent}"
           >
+            近两周
+          </span>
         </div>
       </div>
 
@@ -191,21 +204,23 @@ const style = Astro.props.style || undefined;
             />
             <span
               class="steam-w-cover__ph icon-[material-symbols--sports-esports]"
-              aria-hidden="true"></span>
+              aria-hidden="true"
+            ></span>
           </span>
 
           <span class="flex min-w-0 flex-1 flex-col gap-0.5">
             <span
               class="line-clamp-2 text-[0.8125rem] font-medium leading-snug text-neutral-700 dark:text-neutral-300"
-              th:text="${game.name}">Game</span
+              th:text="${game.name}"
             >
-            <span
-              class="truncate text-[0.6875rem] text-neutral-500 dark:text-neutral-400"
-            >
+              Game
+            </span>
+            <span class="truncate text-[11px] text-neutral-500 dark:text-neutral-400">
               <span th:text="${game.playtimeFormatted}">0h</span>
               <span
                 th:if="${game.lastPlayedFormatted != null and !#strings.isEmpty(game.lastPlayedFormatted)}"
-                th:text="${' · ' + game.lastPlayedFormatted}"></span>
+                th:text="${' · ' + game.lastPlayedFormatted}"
+              ></span>
             </span>
           </span>
         </a>
@@ -218,7 +233,8 @@ const style = Astro.props.style || undefined;
       >
         <span
           class="icon-[material-symbols--joystick] text-base"
-          aria-hidden="true"></span>
+          aria-hidden="true"
+        ></span>
         <span th:text="#{widget.steam.empty}">最近两周没有游玩记录</span>
       </p>
 
@@ -228,10 +244,11 @@ const style = Astro.props.style || undefined;
       >
         <span
           class="icon-[material-symbols--error-outline] text-base"
-          aria-hidden="true"></span>
-        <span th:text="#{widget.steam.fail}"
-          >Steam 数据获取失败，请检查插件配置</span
-        >
+          aria-hidden="true"
+        ></span>
+        <span th:text="#{widget.steam.fail}">
+          Steam 数据获取失败，请检查插件配置
+        </span>
       </p>
 
       <!-- ⑤ 底部入口：指向主题自带的 /steam 全量页（站内跳转，非外链）。
@@ -244,7 +261,8 @@ const style = Astro.props.style || undefined;
         <span th:text="#{widget.steam.viewPage}">查看全部</span>
         <span
           class="icon-[material-symbols--arrow-forward-rounded] text-sm transition-transform group-hover:translate-x-0.5"
-          aria-hidden="true"></span>
+          aria-hidden="true"
+        ></span>
       </a>
     </div>
   </WidgetLayout>

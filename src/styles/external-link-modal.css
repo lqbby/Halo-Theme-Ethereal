@@ -112,7 +112,7 @@
   cursor: pointer;
   border-radius: 0.5rem;
   padding: 0.25rem 0.5rem;
-  font-size: 0.65rem;
+  font-size: max(0.65rem, 11px);
   color: var(--btn-content);
   background: color-mix(in oklab, var(--primary) 10%, transparent);
   /* 只列会变的属性：hover 的 color/background-color 与 :active 的 transform */
@@ -200,7 +200,7 @@
 }
 
 #ext-link-card .ext-countdown {
-  font-size: 0.7rem;
+  font-size: max(0.7rem, 11px);
   margin-top: 0.75rem;
   opacity: 0.5;
 }

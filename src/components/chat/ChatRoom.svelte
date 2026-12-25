@@ -776,7 +776,7 @@
     text-overflow: ellipsis;
   }
   .cw-online-admin {
-    font-size: 0.58rem;
+    font-size: max(0.58rem, 11px);
     line-height: 1;
     padding: 0.1rem 0.28rem;
     border-radius: 0.28rem;
@@ -823,7 +823,7 @@
   }
   .cw-who em {
     font-style: normal;
-    font-size: 0.65rem;
+    font-size: max(0.65rem, 11px);
     padding: 0.05rem 0.35rem;
     border-radius: 0.3rem;
     background: color-mix(in srgb, var(--primary) 14%, transparent);
@@ -905,7 +905,7 @@
     color: var(--deep-text);
   }
   .cw-badge {
-    font-size: 0.62rem;
+    font-size: max(0.62rem, 11px);
     line-height: 1;
     padding: 0.12rem 0.3rem;
     border-radius: 0.3rem;
@@ -944,7 +944,7 @@
     display: inline-flex;
     align-items: center;
     gap: 0.2rem;
-    font-size: 0.68rem;
+    font-size: max(0.68rem, 11px);
     color: var(--deep-text);
     opacity: 0.6;
     margin-top: 0.1rem;
@@ -1201,7 +1201,7 @@
     cursor: pointer;
   }
   .cw-composer-hint {
-    font-size: 0.7rem;
+    font-size: max(0.7rem, 11px);
     color: var(--deep-text);
     opacity: 0.5;
     margin-left: 0.4rem;
@@ -1216,7 +1216,7 @@
     flex: 0 0 auto;
   }
   .cw-composer-count {
-    font-size: 0.7rem;
+    font-size: max(0.7rem, 11px);
     color: var(--deep-text);
     opacity: 0.5;
     font-variant-numeric: tabular-nums;

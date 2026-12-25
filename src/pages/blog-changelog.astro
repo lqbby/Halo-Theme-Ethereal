@@ -73,7 +73,7 @@ import { assetVersion } from "../utils/asset-version";
         display: flex;
         align-items: center;
         gap: 0.35rem;
-        font-size: 0.68rem;
+        font-size: max(0.68rem, 11px);
         white-space: nowrap;
       }
       /* 「当前版本」主视觉格：主色描边 + 浅主色底，与成长轨迹的 is-current 呼应 */
@@ -344,7 +344,7 @@ import { assetVersion } from "../utils/asset-version";
         border: 1px solid color-mix(in oklab, var(--primary) 32%, transparent);
         border-radius: 9999px;
         padding: 0.06rem 0.5rem 0.06rem 0.42rem;
-        font-size: 0.66rem;
+        font-size: max(0.66rem, 11px);
         font-weight: 700;
         letter-spacing: 0.02em;
         color: var(--primary);
@@ -398,7 +398,7 @@ import { assetVersion } from "../utils/asset-version";
         gap: 0.4rem 1rem;
       }
       .cl-cadence-title {
-        font-size: 0.68rem;
+        font-size: max(0.68rem, 11px);
         font-weight: 700;
         letter-spacing: 0.06em;
         color: var(--primary);
@@ -432,7 +432,7 @@ import { assetVersion } from "../utils/asset-version";
       }
       .cl-bar-n {
         font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-        font-size: 0.68rem;
+        font-size: max(0.68rem, 11px);
         font-weight: 700;
         color: var(--deep-text);
       }
@@ -451,14 +451,14 @@ import { assetVersion } from "../utils/asset-version";
       .cl-bar-m {
         margin-top: 0.3rem;
         font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-        font-size: 0.66rem;
+        font-size: max(0.66rem, 11px);
         white-space: nowrap;
         color: var(--deep-text);
         opacity: 0.75;
       }
       .cl-cadence-note {
         margin-top: 0.45rem;
-        font-size: 0.66rem;
+        font-size: max(0.66rem, 11px);
         opacity: 0.65;
       }
 
@@ -500,7 +500,7 @@ import { assetVersion } from "../utils/asset-version";
         flex-wrap: wrap;
         align-items: center;
         gap: 0.2rem 0.7rem;
-        font-size: 0.7rem;
+        font-size: max(0.7rem, 11px);
         color: var(--deep-text);
       }
       .cl-legend > span {
@@ -616,7 +616,7 @@ import { assetVersion } from "../utils/asset-version";
         border-radius: 9999px;
         padding: 0.18rem 0.55rem;
         font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-        font-size: 0.7rem;
+        font-size: max(0.7rem, 11px);
         font-weight: 700;
         color: var(--btn-content);
         background: var(--btn-regular-bg);
@@ -644,7 +644,7 @@ import { assetVersion } from "../utils/asset-version";
         border-radius: 9999px;
         padding: 0.18rem 0.55rem;
         font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-        font-size: 0.7rem;
+        font-size: max(0.7rem, 11px);
         font-weight: 700;
         color: var(--deep-text);
         opacity: 0.75;
@@ -683,7 +683,7 @@ import { assetVersion } from "../utils/asset-version";
       }
       .cl-era-stats {
         font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-        font-size: 0.68rem;
+        font-size: max(0.68rem, 11px);
         white-space: nowrap;
         opacity: 0.7;
       }
@@ -703,7 +703,7 @@ import { assetVersion } from "../utils/asset-version";
         align-items: center;
         border-radius: 9999px;
         padding: 0.08rem 0.55rem;
-        font-size: 0.66rem;
+        font-size: max(0.66rem, 11px);
         font-weight: 800;
         letter-spacing: 0.03em;
         color: var(--on-primary);
@@ -721,7 +721,7 @@ import { assetVersion } from "../utils/asset-version";
         align-items: center;
         gap: 0.2rem;
         margin-top: 0.55rem;
-        font-size: 0.7rem;
+        font-size: max(0.7rem, 11px);
         font-weight: 700;
         color: var(--primary);
       }
@@ -793,7 +793,7 @@ import { assetVersion } from "../utils/asset-version";
       /* 批次日期（相对时间由 JS 追加到 .cl-rel） */
       .cl-time {
         font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-        font-size: 0.7rem;
+        font-size: max(0.7rem, 11px);
         white-space: nowrap;
         opacity: 0.65;
       }
@@ -947,7 +947,8 @@ import { assetVersion } from "../utils/asset-version";
       <span
         th:each="b : ${dayList}"
         th:data-v="${b?.version}"
-        th:data-d="${b?.date}"></span>
+        th:data-d="${b?.date}"
+      ></span>
     </div>
     <!-- ===== ① 页头（返回链接并入顶行，统计格「当前版本」主视觉） ===== -->
     <section class="card-base onload-animation mb-4 px-6 py-7 md:px-9">
@@ -958,7 +959,8 @@ import { assetVersion } from "../utils/asset-version";
         >
           <span
             class="icon-[material-symbols--arrow-back-rounded] text-base"
-            aria-hidden="true"></span>
+            aria-hidden="true"
+          ></span>
           <span>返回「关于我」</span>
         </a>
         <div class="flex items-center gap-3">
@@ -969,9 +971,12 @@ import { assetVersion } from "../utils/asset-version";
           >
             <span
               class="icon-[material-symbols--arrow-downward-rounded] text-base"
-              aria-hidden="true"></span>
+              aria-hidden="true"
+            ></span>
             <span>最新版本</span>
-            <span class="font-mono" th:text="${curVer}">v0.0.0</span>
+            <span class="font-mono" th:text="${curVer}">
+              v0.0.0
+            </span>
           </a>
           <a
             class="inline-flex items-center gap-1 text-xs font-bold text-50 transition-colors hover:text-(--primary)"
@@ -980,15 +985,16 @@ import { assetVersion } from "../utils/asset-version";
           >
             <span
               class="icon-[material-symbols--rss-feed-rounded] text-base"
-              aria-hidden="true"></span>
+              aria-hidden="true"
+            ></span>
             <span>订阅更新</span>
           </a>
-          <span class="text-[0.7rem] text-30">按日倒序 · 建站以来</span>
+          <span class="text-[11px] text-30">按日倒序 · 建站以来</span>
         </div>
       </div>
 
       <p
-        class="text-[0.7rem] font-bold tracking-[0.14em] text-(--primary) uppercase"
+        class="text-[11px] font-bold tracking-[0.14em] text-(--primary) uppercase"
         th:text="${cfg?.kicker != null and !#strings.isEmpty(cfg?.kicker) ? cfg?.kicker : 'BLOG CHANGELOG'}"
       >
         BLOG CHANGELOG
@@ -1020,43 +1026,53 @@ import { assetVersion } from "../utils/asset-version";
           <small class="cl-stat-label">
             <span
               class="icon-[material-symbols--sell-outline] text-sm"
-              aria-hidden="true"></span>
+              aria-hidden="true"
+            ></span>
             <span>当前版本</span>
           </small>
           <strong
             class="block font-mono text-xl font-bold text-(--primary) md:text-2xl"
-            th:text="${curVer != '' ? curVer : '—'}">—</strong
+            th:text="${curVer != '' ? curVer : '—'}"
           >
+            —
+          </strong>
         </div>
         <div class="cl-stat">
           <small class="cl-stat-label text-50">
             <span
               class="icon-[material-symbols--history-rounded] text-sm"
-              aria-hidden="true"></span>
+              aria-hidden="true"
+            ></span>
             <span>条版本记录</span>
           </small>
           <strong
             class="block font-mono text-lg font-bold text-90"
-            th:text="${dayCount}">0</strong
+            th:text="${dayCount}"
           >
+            0
+          </strong>
         </div>
         <div class="cl-stat">
           <small class="cl-stat-label text-50">
             <span
               class="icon-[material-symbols--flag-outline] text-sm"
-              aria-hidden="true"></span>
+              aria-hidden="true"
+            ></span>
             <span>个里程碑</span>
           </small>
           <strong
             class="block font-mono text-lg font-bold text-90"
-            th:text="${msCount}">0</strong
+            th:text="${msCount}"
           >
+            0
+          </strong>
         </div>
         <div class="cl-stat">
           <small class="cl-stat-label text-50">
             <span
               class="icon-[material-symbols--rocket-launch-outline] text-sm"
-              aria-hidden="true"></span>
+              aria-hidden="true"
+            ></span>
             <span>始于</span>
           </small>
           <strong
@@ -1073,9 +1089,15 @@ import { assetVersion } from "../utils/asset-version";
         <div class="cl-cadence-head">
           <span class="cl-cadence-title">更新节奏</span>
           <span class="cl-cadence-metrics">
-            <span>最近更新 <strong data-cl-metric="last">—</strong></span>
-            <span>今年批次 <strong data-cl-metric="year">—</strong></span>
-            <span>平均间隔 <strong data-cl-metric="avg">—</strong></span>
+            <span>
+              最近更新 <strong data-cl-metric="last">—</strong>
+            </span>
+            <span>
+              今年批次 <strong data-cl-metric="year">—</strong>
+            </span>
+            <span>
+              平均间隔 <strong data-cl-metric="avg">—</strong>
+            </span>
           </span>
         </div>
         <div class="cl-bars" data-cl-bars></div>
@@ -1092,9 +1114,7 @@ import { assetVersion } from "../utils/asset-version";
     >
       <div class="mb-5 flex flex-wrap items-end justify-between gap-3">
         <div>
-          <p
-            class="text-[0.7rem] font-bold tracking-[0.14em] text-(--primary) uppercase"
-          >
+          <p class="text-[11px] font-bold tracking-[0.14em] text-(--primary) uppercase">
             GROWTH
           </p>
           <h2
@@ -1122,22 +1142,29 @@ import { assetVersion } from "../utils/asset-version";
           <div class="flex items-center gap-1.5">
             <strong
               class="cl-ms-ver font-mono text-sm font-bold text-(--primary)"
-              th:text="${m?.version}">V0.0.0</strong
+              th:text="${m?.version}"
             >
+              V0.0.0
+            </strong>
             <span
               th:if="${mStat.last}"
-              class="rounded bg-green-500/10 px-1.5 py-px text-[0.62rem] font-bold text-green-600 dark:text-green-400"
-              >当前</span
+              class="rounded bg-green-500/10 px-1.5 py-px text-[11px] font-bold text-green-600 dark:text-green-400"
             >
+              当前
+            </span>
           </div>
           <span
-            class="mt-0.5 block font-mono text-[0.7rem] text-50"
-            th:text="${m?.date}">2026.01.01</span
+            class="mt-0.5 block font-mono text-[11px] text-50"
+            th:text="${m?.date}"
           >
+            2026.01.01
+          </span>
           <span
             class="mt-1.5 block text-xs leading-snug text-75"
-            th:text="${m?.label}">说明</span
+            th:text="${m?.label}"
           >
+            说明
+          </span>
           <!-- 互链：命中「批次 version 相等，或批次 entries 含『里程碑版本 ·』行」时
                渲染指向该批次所在分页的永久链接；无对应批次的里程碑（初版 / v2.0.1）不渲染。
                页码 = index / pageSize + 1（整数除，与 totalPages 同口径）。 -->
@@ -1163,7 +1190,8 @@ import { assetVersion } from "../utils/asset-version";
               <span>查看该批次</span>
               <span
                 class="icon-[material-symbols--arrow-outward-rounded] text-xs"
-                aria-hidden="true"></span>
+                aria-hidden="true"
+              ></span>
             </a>
           </span>
         </li>
@@ -1179,14 +1207,10 @@ import { assetVersion } from "../utils/asset-version";
     </section>
 
     <!-- ===== ③ 版本更新记录（服务端分页 + 年月分组 + 折叠卡片） ===== -->
-    <section
-      class="card-base cl-releases-card onload-animation mb-4 px-6 py-6 md:px-9"
-    >
+    <section class="card-base cl-releases-card onload-animation mb-4 px-6 py-6 md:px-9">
       <div class="mb-6 flex flex-wrap items-end justify-between gap-3">
         <div>
-          <p
-            class="text-[0.7rem] font-bold tracking-[0.14em] text-(--primary) uppercase"
-          >
+          <p class="text-[11px] font-bold tracking-[0.14em] text-(--primary) uppercase">
             RELEASES
           </p>
           <h2
@@ -1198,7 +1222,8 @@ import { assetVersion } from "../utils/asset-version";
           </h2>
         </div>
         <span class="text-xs text-50">
-          最新在上 · 按日倒序 · 每页 <span th:text="${pageSize}">20</span> 条 · 点「详细记录」展开
+          最新在上 · 按日倒序 · 每页 <span th:text="${pageSize}">20</span> 条 ·
+          点「详细记录」展开
         </span>
       </div>
 
@@ -1211,7 +1236,8 @@ import { assetVersion } from "../utils/asset-version";
         <label class="cl-search">
           <span
             class="icon-[material-symbols--search-rounded] text-base"
-            aria-hidden="true"></span>
+            aria-hidden="true"
+          ></span>
           <input
             type="search"
             data-cl-search
@@ -1220,10 +1246,18 @@ import { assetVersion } from "../utils/asset-version";
           />
         </label>
         <div class="cl-legend" aria-label="变更类型图例">
-          <span><i class="cl-type-dot cl-tag--feature"></i>新功能</span>
-          <span><i class="cl-type-dot cl-tag--improve"></i>优化</span>
-          <span><i class="cl-type-dot cl-tag--fix"></i>修复</span>
-          <span><i class="cl-type-dot cl-tag--breaking"></i>破坏性</span>
+          <span>
+            <i class="cl-type-dot cl-tag--feature"></i>新功能
+          </span>
+          <span>
+            <i class="cl-type-dot cl-tag--improve"></i>优化
+          </span>
+          <span>
+            <i class="cl-type-dot cl-tag--fix"></i>修复
+          </span>
+          <span>
+            <i class="cl-type-dot cl-tag--breaking"></i>破坏性
+          </span>
         </div>
         <div class="cl-toolbtns">
           <button type="button" class="cl-toolbtn" data-cl-expand-all>
@@ -1260,8 +1294,10 @@ import { assetVersion } from "../utils/asset-version";
           >
             <a
               th:href="|${singlePage.status.permalink}?page=${(d3Stat.index / pageSize) + 1}#cl-${d3?.version}|"
-              th:text="${#strings.substring(d3.date, 0, 4)}">2026</a
+              th:text="${#strings.substring(d3.date, 0, 4)}"
             >
+              2026
+            </a>
           </span>
         </span>
         <span class="cl-rail-chips">
@@ -1270,8 +1306,10 @@ import { assetVersion } from "../utils/asset-version";
             th:each="rc : ${pagedList}"
             th:href="|#cl-${rc?.version}|"
             th:data-cl-chip="${rc?.version}"
-            th:text="${rc?.version}">v0.0.0</a
+            th:text="${rc?.version}"
           >
+            v0.0.0
+          </a>
         </span>
       </nav>
 
@@ -1287,8 +1325,9 @@ import { assetVersion } from "../utils/asset-version";
           <!-- 时代横幅：版本线（v主.次）变化时插一行；分页首条恒出 ⇒ 跨页时代在下一页续接。
                时代的日期范围 / 批次数由 JS 按全量数据岛回填到 .cl-era-stats。 -->
           <div class="cl-era" th:if="${dStat.index == 0 or curEra != prevEra}">
-            <span class="cl-era-name" th:text="|${curEra} 时代|">v1.7 时代</span
-            >
+            <span class="cl-era-name" th:text="|${curEra} 时代|">
+              v1.7 时代
+            </span>
             <span class="cl-era-stats" th:data-era-stats="${curEra}"></span>
             <i aria-hidden="true"></i>
           </div>
@@ -1312,9 +1351,9 @@ import { assetVersion } from "../utils/asset-version";
                   ? #strings.substring(d?.date ?: '', 0, 7) != #strings.substring(pagedList[dStat.index - 1].date ?: '', 0, 7)
                   : true))}"
           >
-            <span th:text="${#strings.substring(d?.date ?: '', 0, 7)}"
-              >2026.09</span
-            >
+            <span th:text="${#strings.substring(d?.date ?: '', 0, 7)}">
+              2026.09
+            </span>
             <i aria-hidden="true"></i>
           </div>
           <!-- 日期列（桌面端左列：大号「日」+ 小号「年月」；格式不符回退整串） -->
@@ -1327,7 +1366,7 @@ import { assetVersion } from "../utils/asset-version";
               14
             </p>
             <p
-              class="mt-1.5 font-mono text-[0.68rem] text-50"
+              class="mt-1.5 font-mono text-[11px] text-50"
               th:if="${(d?.date ?: '') matches '\d{4}\D\d{2}\D\d{2}'}"
               th:text="${#strings.substring(d?.date ?: '', 0, 7)}"
             >
@@ -1380,8 +1419,9 @@ import { assetVersion } from "../utils/asset-version";
                 class="cl-ms-flag"
                 th:each="m2 : ${ms}"
                 th:if="${m2?.version != null and (m2?.version == d?.version or (d?.entries != null and #strings.contains(d.entries, (m2?.version ?: '') + ' ·')))}"
-                >里程碑</span
               >
+                里程碑
+              </span>
               <!-- 绝对日期仅移动端显示：桌面端左列已有大号日 + 年月，同卡不
                    再重复一遍。time 本体与 data-cl-date 钩子保留不动——
                    「N 天前」由 JS 读 data-cl-date 后追加进 time 内部。 -->
@@ -1390,13 +1430,17 @@ import { assetVersion } from "../utils/asset-version";
                 th:if="${(d?.date ?: '') matches '\d{4}\D\d{2}\D\d{2}'}"
                 th:attr="datetime=${#strings.replace(d.date, '.', '-')}"
                 th:data-cl-date="${d?.date}"
-                ><span class="md:hidden" th:text="${d?.date}">2026.09.13</span
-                ></time
               >
+                <span class="md:hidden" th:text="${d?.date}">
+                  2026.09.13
+                </span>
+              </time>
               <span
-                class="rounded bg-green-500/10 px-1.5 py-px text-[0.62rem] font-bold text-green-600 md:hidden dark:text-green-400"
-                th:if="${dStat.index == 0 and curPage == 1}">最新</span
+                class="rounded bg-green-500/10 px-1.5 py-px text-[11px] font-bold text-green-600 md:hidden dark:text-green-400"
+                th:if="${dStat.index == 0 and curPage == 1}"
               >
+                最新
+              </span>
               <!-- 永久链接：href 本身就是完整深链（?page=N#cl-版本），JS 拦截点击改走剪贴板 -->
               <a
                 class="cl-copy"
@@ -1407,7 +1451,8 @@ import { assetVersion } from "../utils/asset-version";
               >
                 <span
                   class="icon-[material-symbols--link-rounded] text-base"
-                  aria-hidden="true"></span>
+                  aria-hidden="true"
+                ></span>
               </a>
             </div>
 
@@ -1429,7 +1474,8 @@ import { assetVersion } from "../utils/asset-version";
                 <span class="cl-summary-chip">
                   <span
                     class="cl-caret icon-[material-symbols--chevron-right-rounded] text-sm"
-                    aria-hidden="true"></span>
+                    aria-hidden="true"
+                  ></span>
                   <span>详细记录</span>
                 </span>
               </summary>
@@ -1448,8 +1494,7 @@ import { assetVersion } from "../utils/asset-version";
                 th:if="${d?.entries != null and !#strings.isEmpty(d?.entries)}"
                 th:data-lines="${d?.entries}"
                 data-lines-render="entries"
-              >
-              </ol>
+              ></ol>
 
               <div
                 class="mt-3 flex flex-wrap gap-1.5"
@@ -1457,8 +1502,7 @@ import { assetVersion } from "../utils/asset-version";
                 th:data-lines="${d?.tags}"
                 data-lines-render="tags"
                 data-tag-types
-              >
-              </div>
+              ></div>
             </details>
           </div>
         </div>
@@ -1467,32 +1511,36 @@ import { assetVersion } from "../utils/asset-version";
       <!-- 分页信息条：页码上下文 + 首页/末页 + 跳页（rel=prev/next 挂在自有锚点上；
            head 槽位取不到正文 th:with 的 curPage/totalPages，故不另放 <link>） -->
       <div class="cl-pageinfo" th:if="${dayCount > 0}">
-        <span
-          th:text="|第 ${curPage} / ${totalPages} 页 · 本页第 ${startIndex + 1}–${endIndex} 批 · 共 ${dayCount} 批|"
-          >第 1 / 1 页</span
-        >
+        <span th:text="|第 ${curPage} / ${totalPages} 页 · 本页第 ${startIndex + 1}–${endIndex} 批 · 共 ${dayCount} 批|">
+          第 1 / 1 页
+        </span>
         <span class="cl-pageinfo-links">
           <a
             th:if="${curPage gt 1}"
-            th:href="|${singlePage.status.permalink}?page=1|">首页</a
+            th:href="|${singlePage.status.permalink}?page=1|"
           >
+            首页
+          </a>
           <a
             th:if="${curPage gt 1}"
             rel="prev"
             th:href="|${singlePage.status.permalink}?page=${curPage - 1}|"
-            >上一页</a
           >
+            上一页
+          </a>
           <a
             th:if="${curPage lt totalPages}"
             rel="next"
             th:href="|${singlePage.status.permalink}?page=${curPage + 1}|"
-            >下一页</a
           >
+            下一页
+          </a>
           <a
             th:if="${curPage lt totalPages}"
             th:href="|${singlePage.status.permalink}?page=${totalPages}|"
-            >末页</a
           >
+            末页
+          </a>
           <form
             class="cl-jump"
             method="get"
@@ -1516,14 +1564,13 @@ import { assetVersion } from "../utils/asset-version";
       </div>
 
       <!-- 分页：走查询参数式（?page=N），与技能页同一套组件 -->
-      <QueryPagination
-        class="onload-animation mt-7 mb-0 flex flex-row justify-center gap-3"
-      />
+      <QueryPagination class="onload-animation mt-7 mb-0 flex flex-row justify-center gap-3" />
     </section>
   </div>
 
   <script
     is:inline
     src={`${import.meta.env.BASE_URL.replace(/\/+$/, "")}/assets/extend-pages.js?v=${assetVersion("assets/extend-pages.js")}`}
-    defer></script>
+    defer
+  ></script>
 </MainGridLayout>

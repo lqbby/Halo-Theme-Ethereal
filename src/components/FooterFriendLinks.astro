@@ -70,8 +70,9 @@ const FRIENDS_ENDPOINT =
         ></path>
       </svg>
     </span>
-    <span class="hbf-title" th:text="#{footer.friendLinks.title}">友情链接</span
-    >
+    <span class="hbf-title" th:text="#{footer.friendLinks.title}">
+      友情链接
+    </span>
     <!-- 申请按钮：固定跳转官方 Links 插件的 /links 路由，文案复用友链页的 i18n 词条。
          show_apply_btn 缺省视为开启（与主题其它可选开关的 != false 口径一致）；
          总开关 enable_friend_links 则用 == true 严格比较——它必须显式开启，
@@ -98,12 +99,15 @@ const FRIENDS_ENDPOINT =
     <!-- 数量徽标：视觉上仍是原来的纯数字，数字对屏幕阅读器隐藏，
          改由 sr-only 文本念出完整口径（总数，而非本页显示条数）。 -->
     <span class="hbf-count">
-      <span aria-hidden="true" th:text="${hbfTotal}">0</span>
+      <span aria-hidden="true" th:text="${hbfTotal}">
+        0
+      </span>
       <span
         class="sr-only"
         th:text="#{footer.friendLinks.countLabel(${hbfTotal})}"
-        >共 0 个友情链接</span
       >
+        共 0 个友情链接
+      </span>
     </span>
   </div>
   <!-- 列表容器：**刻意留空**，条目由 footer-friends.js 调配套插件的随机端点填入
@@ -147,9 +151,9 @@ const FRIENDS_ENDPOINT =
   <noscript>
     <p class="mt-2 text-xs text-50">
       <!-- 复用「更多」的无障碍词条（= 查看全部友链），不新增 i18n key -->
-      <a th:href="@{/links}" th:text="#{footer.friendLinks.moreAria}"
-        >查看全部友链</a
-      >
+      <a th:href="@{/links}" th:text="#{footer.friendLinks.moreAria}">
+        查看全部友链
+      </a>
     </p>
   </noscript>
 </nav>
@@ -220,7 +224,7 @@ const FRIENDS_ENDPOINT =
     border-radius: 9999px;
     background: color-mix(in oklab, var(--primary) 14%, transparent);
     color: var(--primary);
-    font-size: 0.6875rem;
+    font-size: max(0.6875rem, 11px);
     font-weight: 700;
     line-height: 1;
     text-decoration: none;
@@ -241,7 +245,7 @@ const FRIENDS_ENDPOINT =
   .hbf-count {
     padding: 0.05rem 0.4rem;
     border-radius: 9999px;
-    font-size: 0.6875rem;
+    font-size: max(0.6875rem, 11px);
     font-weight: 700;
     background: var(--btn-regular-bg);
     color: var(--btn-content);
@@ -417,14 +421,14 @@ const FRIENDS_ENDPOINT =
   .hbf-compact .hbf-apply {
     height: 1.25rem;
     padding: 0 0.4375rem;
-    font-size: 0.625rem;
+    font-size: max(0.625rem, 11px);
   }
   .hbf-compact .hbf-apply svg {
     width: 0.625rem;
     height: 0.625rem;
   }
   .hbf-compact .hbf-count {
-    font-size: 0.625rem;
+    font-size: max(0.625rem, 11px);
     padding: 0.02rem 0.35rem;
   }
   .hbf-compact .hbf-list {

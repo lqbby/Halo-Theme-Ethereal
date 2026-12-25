@@ -313,7 +313,7 @@
   }
 
   .pswp-photo-action {
-    @apply min-h-10 rounded-xl text-[0.7rem];
+    @apply min-h-10 rounded-xl text-[11px];
   }
 
   .pswp-photo-action__icon {

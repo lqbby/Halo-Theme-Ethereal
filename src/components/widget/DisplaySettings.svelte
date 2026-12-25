@@ -840,7 +840,7 @@
   #display-setting .card-decoration-description {
     color: var(--btn-content);
     opacity: 0.7;
-    font-size: 0.64rem;
+    font-size: max(0.64rem, 11px);
     line-height: 1.35;
   }
   /* 预览壳：胶囊里的圆点即菜单项；收缩态只剩 1 项，展开态 5 项 */
