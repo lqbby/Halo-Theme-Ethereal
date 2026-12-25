@@ -178,7 +178,7 @@ import { assetVersion } from "../utils/asset-version";
         .links-avatar-more {
           width: 2rem;
           height: 2rem;
-          font-size: 0.7rem;
+          font-size: max(0.7rem, 11px);
         }
         .links-avatar + .links-avatar,
         .links-avatar + .links-avatar-more,
@@ -227,7 +227,7 @@ import { assetVersion } from "../utils/asset-version";
         top: 50%;
         translate: 0 -50%;
         font-size: 1rem;
-        color: color-mix(in oklab, var(--deep-text) 45%, transparent);
+        color: color-mix(in oklab, var(--deep-text) 55%, transparent);
         pointer-events: none;
       }
       .links-search-input {
@@ -246,7 +246,7 @@ import { assetVersion } from "../utils/asset-version";
           box-shadow 0.2s;
       }
       .links-search-input::placeholder {
-        opacity: 0.4;
+        opacity: 0.65;
       }
       .links-search-input:hover {
         border-color: color-mix(in oklab, var(--primary) 35%, transparent);

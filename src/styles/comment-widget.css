@@ -39,7 +39,9 @@
 }
 
 :root.dark {
-  --halo-cw-primary-1-color: var(--primary);
+  /* 评论提交/主按钮是白字压在主色实心底：暗色主色 L .75 上白字仅 2.2:1，
+     组件里改用压深版主色让白字 ≥5:1。 */
+  --halo-cw-primary-1-color: oklch(0.52 0.14 var(--hue));
   --halo-cw-primary-2-color: #8f74f4;
   --halo-cw-primary-3-color: #7d64ec;
   --halo-cw-text-1-color: rgb(255 255 255 / 0.9);

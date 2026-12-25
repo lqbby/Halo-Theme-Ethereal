@@ -81,9 +81,7 @@ const basePath = import.meta.env.BASE_URL.replace(/\/+$/, "");
     </script>
   </Fragment>
 
-  <article
-    class="relative mb-4 flex w-full overflow-hidden rounded-(--radius-large)"
-  >
+  <article class="relative mb-4 flex w-full overflow-hidden rounded-(--radius-large)">
     <div
       id="post-container"
       class="card-base relative z-10 w-full px-6 pb-4 pt-6 md:px-9"
@@ -92,7 +90,8 @@ const basePath = import.meta.env.BASE_URL.replace(/\/+$/, "");
       <span
         id="post-excerpt-data"
         class="hidden"
-        th:attr="data-text=${post.status.excerpt}"></span>
+        th:attr="data-text=${post.status.excerpt}"
+      ></span>
 
       <!-- 面包屑导航（批次1 ①）：首页 › 祖先分类… › 当前分类 › 文章标题（当前页纯文本）。
            数据：categoryFinder.getBreadcrumbs(name)（Halo 2.17.0+ 官方 Finder API，本站 2.27.2 可用），
@@ -116,24 +115,34 @@ const basePath = import.meta.env.BASE_URL.replace(/\/+$/, "");
               <a
                 class="eth-breadcrumb-link"
                 th:href="@{/}"
-                th:text="#{nav.home}">首页</a
+                th:text="#{nav.home}"
               >
+                首页
+              </a>
             </li>
             <li class="eth-breadcrumb-item" th:each="crumb : ${crumbs}">
-              <span class="eth-breadcrumb-sep" aria-hidden="true">›</span>
+              <span class="eth-breadcrumb-sep" aria-hidden="true">
+                ›
+              </span>
               <a
                 class="eth-breadcrumb-link"
                 th:href="@{${crumb.status.permalink}}"
-                th:text="${crumb.spec.displayName}">分类</a
+                th:text="${crumb.spec.displayName}"
               >
+                分类
+              </a>
             </li>
             <li class="eth-breadcrumb-item eth-breadcrumb-current">
-              <span class="eth-breadcrumb-sep" aria-hidden="true">›</span>
+              <span class="eth-breadcrumb-sep" aria-hidden="true">
+                ›
+              </span>
               <span
                 class="eth-breadcrumb-current-text"
                 aria-current="page"
-                th:text="${post.spec.title}">文章标题</span
+                th:text="${post.spec.title}"
               >
+                文章标题
+              </span>
             </li>
           </ol>
         </nav>
@@ -166,7 +175,7 @@ const basePath = import.meta.env.BASE_URL.replace(/\/+$/, "");
           user-select: none;
         }
         .eth-breadcrumb-link {
-          color: color-mix(in oklab, var(--deep-text) 62%, transparent);
+          color: color-mix(in oklab, var(--deep-text) 68%, transparent);
           text-decoration: none;
           white-space: nowrap;
           transition: color 0.2s ease;
@@ -188,38 +197,36 @@ const basePath = import.meta.env.BASE_URL.replace(/\/+$/, "");
       </style>
 
       <div
-        class="onload-animation mb-3 flex flex-row gap-5 text-black/50 transition dark:text-white/50"
+        class="onload-animation mb-3 flex flex-row gap-5 text-50 transition"
         th:if="${post.stats != null}"
       >
         <div class="flex flex-row items-center">
-          <div
-            class="mr-2 flex h-6 w-6 items-center justify-center rounded-md bg-black/5 text-black/50 transition dark:bg-white/10 dark:text-white/50"
-          >
-            <span class="icon-[material-symbols--visibility-outline-rounded]"
-            ></span>
+          <div class="mr-2 flex h-6 w-6 items-center justify-center rounded-md bg-black/5 text-50 transition dark:bg-white/10">
+            <span class="icon-[material-symbols--visibility-outline-rounded]"></span>
           </div>
-          <span class="text-sm" th:text="${post.stats.visit}">0</span>
+          <span class="text-sm" th:text="${post.stats.visit}">
+            0
+          </span>
         </div>
         <div class="flex flex-row items-center">
-          <div
-            class="mr-2 flex h-6 w-6 items-center justify-center rounded-md bg-black/5 text-black/50 transition dark:bg-white/10 dark:text-white/50"
-          >
+          <div class="mr-2 flex h-6 w-6 items-center justify-center rounded-md bg-black/5 text-50 transition dark:bg-white/10">
             <span class="icon-[mdi--comment-text-outline]"></span>
           </div>
-          <span class="text-sm" th:text="${post.stats.comment}">0</span>
+          <span class="text-sm" th:text="${post.stats.comment}">
+            0
+          </span>
         </div>
         <!-- 点赞：跟随后台文章操作栏"启用点赞"开关 -->
         <div
           class="flex flex-row items-center"
           th:if="${theme.config?.post?.actionBar?.like == true}"
         >
-          <div
-            class="mr-2 flex h-6 w-6 items-center justify-center rounded-md bg-black/5 text-black/50 transition dark:bg-white/10 dark:text-white/50"
-          >
-            <span class="icon-[material-symbols--favorite-outline-rounded]"
-            ></span>
+          <div class="mr-2 flex h-6 w-6 items-center justify-center rounded-md bg-black/5 text-50 transition dark:bg-white/10">
+            <span class="icon-[material-symbols--favorite-outline-rounded]"></span>
           </div>
-          <span class="text-sm" th:text="${post.stats.upvote}">0</span>
+          <span class="text-sm" th:text="${post.stats.upvote}">
+            0
+          </span>
         </div>
       </div>
 
@@ -256,15 +263,21 @@ const basePath = import.meta.env.BASE_URL.replace(/\/+$/, "");
           <div class="series-post-nav-header">
             <span
               class="series-post-nav-icon icon-[mdi--book-open-page-variant-outline]"
-              aria-hidden="true"></span>
-            <span class="series-post-nav-label" th:text="|系列 · ${seriesName}|"
-              >系列</span
+              aria-hidden="true"
+            ></span>
+            <span
+              class="series-post-nav-label"
+              th:text="|系列 · ${seriesName}|"
             >
+              系列
+            </span>
             <span
               class="series-post-nav-count text-50"
               th:if="${series != null}"
-              th:text="|共 ${#lists.size(series.posts)} 篇|">共 N 篇</span
+              th:text="|共 ${#lists.size(series.posts)} 篇|"
             >
+              共 N 篇
+            </span>
             <label
               for="series-post-nav-toggle"
               class="series-post-nav-toggle-btn"
@@ -274,7 +287,8 @@ const basePath = import.meta.env.BASE_URL.replace(/\/+$/, "");
               <span class="series-post-nav-toggle-collapse">收起</span>
               <span
                 class="series-post-nav-toggle-icon icon-[mdi--chevron-down]"
-                aria-hidden="true"></span>
+                aria-hidden="true"
+              ></span>
             </label>
           </div>
           <ol th:if="${series != null}" class="series-post-nav-list">
@@ -287,15 +301,19 @@ const basePath = import.meta.env.BASE_URL.replace(/\/+$/, "");
                 <span
                   class="series-post-nav-order text-50"
                   th:if="${p.order != null}"
-                  th:text="|${p.order}.|">1.</span
+                  th:text="|${p.order}.|"
                 >
-                <span class="series-post-nav-title" th:text="${p.title}"
-                  >文章标题</span
-                >
+                  1.
+                </span>
+                <span class="series-post-nav-title" th:text="${p.title}">
+                  文章标题
+                </span>
                 <span
                   class="series-post-nav-current"
-                  th:if="${p.name == post.metadata.name}">本文</span
+                  th:if="${p.name == post.metadata.name}"
                 >
+                  本文
+                </span>
               </a>
             </li>
           </ol>
@@ -373,7 +391,7 @@ const basePath = import.meta.env.BASE_URL.replace(/\/+$/, "");
         .series-post-nav-current {
           margin-left: auto;
           flex-shrink: 0;
-          font-size: 0.7rem;
+          font-size: max(0.7rem, 11px);
           font-weight: 700;
           line-height: 1;
           padding: 0.18rem 0.5rem;
@@ -553,17 +571,22 @@ const basePath = import.meta.env.BASE_URL.replace(/\/+$/, "");
             th:if="${theme.config?.post?.summary != null and theme.config?.post?.summary?.summary_title != null and !#strings.isEmpty(theme.config?.post?.summary?.summary_title)}"
           >
             <span class="icon-[mdi--text-box-outline] summary-icon"></span>
-            <span th:text="${theme.config?.post?.summary?.summary_title}"
-              >文章摘要</span
-            >
+            <span th:text="${theme.config?.post?.summary?.summary_title}">
+              文章摘要
+            </span>
           </div>
           <div class="summary-content">
-            <span id="summary-text" th:data-text="${post.status.excerpt}"
-            ></span><span
+            <span
+              id="summary-text"
+              th:data-text="${post.status.excerpt}"
+            ></span>
+            <span
               id="summary-caret"
               th:if="${theme.config?.post?.summary == null or theme.config?.post?.summary?.summaryEffect == null or theme.config?.post?.summary?.summaryEffect != 'drop'}"
-              class="summary-caret">|</span
+              class="summary-caret"
             >
+              |
+            </span>
           </div>
         </div>
       </div>
@@ -575,8 +598,7 @@ const basePath = import.meta.env.BASE_URL.replace(/\/+$/, "");
         class="custom-md markdown-content onload-animation prose prose-base mb-6 max-w-none! dark:prose-invert!"
         th:classappend="| ${theme.config?.post?.contentDisplay?.content_size} ${theme.config?.post?.contentDisplay?.content_theme}|"
         th:utext="${post.content.content}"
-      >
-      </div>
+      ></div>
 
       <!-- provider = CDN：用 <template> 包裹避免浏览器预加载扫描器触发双重加载 -->
       <template
@@ -588,8 +610,7 @@ const basePath = import.meta.env.BASE_URL.replace(/\/+$/, "");
           class="custom-md markdown-content onload-animation prose prose-base mb-6 max-w-none! dark:prose-invert!"
           th:classappend="| ${theme.config?.post?.contentDisplay?.content_size} ${theme.config?.post?.contentDisplay?.content_theme}|"
           th:utext="${post.content.content}"
-        >
-        </div>
+        ></div>
       </template>
       <div
         th:if="${theme.config?.performance?.imageProcessing?.provider != null and theme.config?.performance?.imageProcessing?.provider != 'halo' and theme.config?.performance?.imageProcessing?.provider != 'none'}"
@@ -607,8 +628,7 @@ const basePath = import.meta.env.BASE_URL.replace(/\/+$/, "");
             class="custom-md markdown-content onload-animation prose prose-base mb-6 max-w-none! dark:prose-invert!"
             th:classappend="| ${theme.config?.post?.contentDisplay?.content_size} ${theme.config?.post?.contentDisplay?.content_theme}|"
             th:utext="${post.content.content}"
-          >
-          </div>
+          ></div>
         </noscript>
       </div>
 
@@ -617,9 +637,7 @@ const basePath = import.meta.env.BASE_URL.replace(/\/+$/, "");
         th:if="${theme.config?.post?.actionBar?.enable != false}"
         class="onload-animation mb-6"
       >
-        <div
-          class="action-share-card relative overflow-hidden rounded-xl bg-(--license-block-bg) px-6 py-5 transition"
-        >
+        <div class="action-share-card relative overflow-hidden rounded-xl bg-(--license-block-bg) px-6 py-5 transition">
           <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-5">
             <!-- 左侧：心形点赞按钮 + 文案 -->
             <div class="flex flex-1 items-center gap-3 min-w-0 md:gap-4">
@@ -638,7 +656,7 @@ const basePath = import.meta.env.BASE_URL.replace(/\/+$/, "");
                 ></span>
                 <span
                   id="post-like-count"
-                  class="absolute -top-1 -right-1 hidden min-w-[1.1rem] items-center justify-center rounded-full bg-red-500 px-1 text-[0.65rem] font-bold leading-4 text-white group-[.liked]:flex"
+                  class="absolute -top-1 -right-1 hidden min-w-[1.1rem] items-center justify-center rounded-full bg-red-500 px-1 text-[11px] font-bold leading-4 text-white group-[.liked]:flex"
                   th:text="${(post.stats?.upvote ?: 0) > 0 ? post.stats?.upvote : ''}"
                 ></span>
               </button>
@@ -668,9 +686,7 @@ const basePath = import.meta.env.BASE_URL.replace(/\/+$/, "");
                 aria-label="分享文章"
                 th:aria-label="#{post.shareTitle}"
               >
-                <span
-                  class="icon-[tabler--share] mr-1.5 text-base transition-transform group-hover:scale-110"
-                ></span>
+                <span class="icon-[tabler--share] mr-1.5 text-base transition-transform group-hover:scale-110"></span>
                 <span th:text="#{post.share}">分享</span>
               </button>
               <button
@@ -681,9 +697,7 @@ const basePath = import.meta.env.BASE_URL.replace(/\/+$/, "");
                 aria-label="打赏"
                 th:aria-label="#{post.rewardTitle}"
               >
-                <span
-                  class="icon-[material-symbols--volunteer-activism-rounded] mr-1.5 text-base transition-transform group-hover:scale-110"
-                ></span>
+                <span class="icon-[material-symbols--volunteer-activism-rounded] mr-1.5 text-base transition-transform group-hover:scale-110"></span>
                 <span th:text="#{post.reward}">打赏</span>
               </button>
             </div>
@@ -705,16 +719,13 @@ const basePath = import.meta.env.BASE_URL.replace(/\/+$/, "");
           th:href="@{${post.status.permalink}}"
           th:text="${post.status.permalink}"
           href="#"
-          class="link break-all text-(--primary)">https://example.com/post</a
+          class="link break-all text-(--primary)"
         >
+          https://example.com/post
+        </a>
         <div class="mt-2 flex flex-wrap gap-6">
-          <div
-            th:if="${post.owner != null and not #strings.isEmpty(post.owner.displayName)}"
-          >
-            <div
-              class="text-sm text-black/50 transition dark:text-white/50"
-              th:text="#{common.author}"
-            >
+          <div th:if="${post.owner != null and not #strings.isEmpty(post.owner.displayName)}">
+            <div class="text-sm text-50 transition" th:text="#{common.author}">
               作者
             </div>
             <a
@@ -725,7 +736,7 @@ const basePath = import.meta.env.BASE_URL.replace(/\/+$/, "");
           </div>
           <div>
             <div
-              class="text-sm text-black/50 transition dark:text-white/50"
+              class="text-sm text-50 transition"
               th:text="#{common.publishedAt}"
             >
               发布于
@@ -733,14 +744,10 @@ const basePath = import.meta.env.BASE_URL.replace(/\/+$/, "");
             <div
               class="line-clamp-2 text-black/75 transition dark:text-white/75"
               th:text="${#dates.format(post.spec.publishTime,'yyyy-MM-dd')}"
-            >
-            </div>
+            ></div>
           </div>
           <div>
-            <div
-              class="text-sm text-black/50 transition dark:text-white/50"
-              th:text="#{common.license}"
-            >
+            <div class="text-sm text-50 transition" th:text="#{common.license}">
               License
             </div>
             <a
@@ -748,13 +755,13 @@ const basePath = import.meta.env.BASE_URL.replace(/\/+$/, "");
               target="_blank"
               rel="noopener noreferrer"
               class="link line-clamp-2 text-(--primary)"
-              th:text="${theme.config?.post?.license?.name}">CC BY-NC-SA 4.0</a
+              th:text="${theme.config?.post?.license?.name}"
             >
+              CC BY-NC-SA 4.0
+            </a>
           </div>
         </div>
-        <span
-          class="icon-[fa6-brands--creative-commons] pointer-events-none absolute right-6 top-1/2 -translate-y-1/2 text-[15rem] text-black/5 transition dark:text-white/5"
-        ></span>
+        <span class="icon-[fa6-brands--creative-commons] pointer-events-none absolute right-6 top-1/2 -translate-y-1/2 text-[15rem] text-black/5 transition dark:text-white/5"></span>
       </div>
     </div>
   </article>
@@ -815,12 +822,11 @@ const basePath = import.meta.env.BASE_URL.replace(/\/+$/, "");
       class="card-base onload-animation relative z-10 mb-4 w-full px-6 pb-5 pt-6 md:px-9"
       th:aria-label="#{post.relatedTitle}"
     >
-      <h2
-        class="mb-4 flex items-center gap-2 text-lg font-bold text-black/90 transition dark:text-white/90"
-      >
+      <h2 class="mb-4 flex items-center gap-2 text-lg font-bold text-black/90 transition dark:text-white/90">
         <span
           class="icon-[mdi--book-open-page-variant-outline] text-(--primary)"
-          aria-hidden="true"></span>
+          aria-hidden="true"
+        ></span>
         <span th:text="#{post.relatedTitle}">相关推荐</span>
       </h2>
       <div class="related-posts-grid">
@@ -847,20 +853,19 @@ const basePath = import.meta.env.BASE_URL.replace(/\/+$/, "");
               class="related-card-placeholder"
               aria-hidden="true"
             >
-              <span
-                class="icon-[material-symbols--article-outline-rounded] text-3xl text-(--primary)"
-              ></span>
+              <span class="icon-[material-symbols--article-outline-rounded] text-3xl text-(--primary)"></span>
             </span>
           </span>
           <span class="related-card-body">
-            <span class="related-card-title" th:text="${rp.title}"
-              >文章标题</span
-            >
+            <span class="related-card-title" th:text="${rp.title}">
+              文章标题
+            </span>
             <span
               class="related-card-date"
               th:text="${rp.publishTime == null ? '' : (#strings.length(rp.publishTime.toString()) > 10 ? #strings.substring(rp.publishTime.toString(), 0, 10) : rp.publishTime.toString())}"
-              >2026-01-01</span
             >
+              2026-01-01
+            </span>
           </span>
         </a>
         <!-- 同标签（ListedPostVo：spec.title / spec.cover / spec.publishTime / status.permalink） -->
@@ -884,20 +889,19 @@ const basePath = import.meta.env.BASE_URL.replace(/\/+$/, "");
               class="related-card-placeholder"
               aria-hidden="true"
             >
-              <span
-                class="icon-[material-symbols--article-outline-rounded] text-3xl text-(--primary)"
-              ></span>
+              <span class="icon-[material-symbols--article-outline-rounded] text-3xl text-(--primary)"></span>
             </span>
           </span>
           <span class="related-card-body">
-            <span class="related-card-title" th:text="${rp.spec.title}"
-              >文章标题</span
-            >
+            <span class="related-card-title" th:text="${rp.spec.title}">
+              文章标题
+            </span>
             <span
               class="related-card-date"
               th:text="${#dates.format(rp.spec.publishTime, 'yyyy-MM-dd')}"
-              >2026-01-01</span
             >
+              2026-01-01
+            </span>
           </span>
         </a>
         <!-- 同分类（ListedPostVo，字段同上） -->
@@ -921,20 +925,19 @@ const basePath = import.meta.env.BASE_URL.replace(/\/+$/, "");
               class="related-card-placeholder"
               aria-hidden="true"
             >
-              <span
-                class="icon-[material-symbols--article-outline-rounded] text-3xl text-(--primary)"
-              ></span>
+              <span class="icon-[material-symbols--article-outline-rounded] text-3xl text-(--primary)"></span>
             </span>
           </span>
           <span class="related-card-body">
-            <span class="related-card-title" th:text="${rp.spec.title}"
-              >文章标题</span
-            >
+            <span class="related-card-title" th:text="${rp.spec.title}">
+              文章标题
+            </span>
             <span
               class="related-card-date"
               th:text="${#dates.format(rp.spec.publishTime, 'yyyy-MM-dd')}"
-              >2026-01-01</span
             >
+              2026-01-01
+            </span>
           </span>
         </a>
       </div>
@@ -1012,7 +1015,7 @@ const basePath = import.meta.env.BASE_URL.replace(/\/+$/, "");
         .related-card-date {
           font-size: 0.78rem;
           font-variant-numeric: tabular-nums;
-          color: color-mix(in oklab, var(--deep-text) 55%, transparent);
+          color: color-mix(in oklab, var(--deep-text) 72%, transparent);
         }
         /* 移动端改纯文字紧凑列表（2026-11-15 批次 #2，哥哥拍板不显示图片）：
            隐藏封面区，卡片变单行——标题单行省略、日期靠右，3 篇总高从三张
@@ -1059,15 +1062,12 @@ const basePath = import.meta.env.BASE_URL.replace(/\/+$/, "");
       th:href="@{${postCursor.previous.status.permalink}}"
       th:title="${postCursor.previous.spec.title}"
     >
-      <div
-        class="btn-card flex h-15 w-full max-w-full justify-start! gap-4 rounded-2xl px-4"
-      >
-        <span
-          class="icon-[material-symbols--chevron-left-rounded] text-2xl! font-black text-(--primary)"
-        ></span>
+      <div class="btn-card flex h-15 w-full max-w-full justify-start! gap-4 rounded-2xl px-4">
+        <span class="icon-[material-symbols--chevron-left-rounded] text-2xl! font-black text-(--primary)"></span>
         <span
           class="max-w-[calc(100%-3rem)] overflow-hidden overflow-ellipsis whitespace-nowrap text-black/75 transition dark:text-white/75"
-          th:text="${postCursor.previous.spec.title}"></span>
+          th:text="${postCursor.previous.spec.title}"
+        ></span>
       </div>
     </a>
     <div
@@ -1082,15 +1082,12 @@ const basePath = import.meta.env.BASE_URL.replace(/\/+$/, "");
       th:href="@{${postCursor.next.status.permalink}}"
       th:title="${postCursor.next.spec.title}"
     >
-      <div
-        class="btn-card flex h-15 w-full max-w-full justify-end! gap-4 rounded-2xl px-4"
-      >
+      <div class="btn-card flex h-15 w-full max-w-full justify-end! gap-4 rounded-2xl px-4">
         <span
           class="max-w-[calc(100%-3rem)] overflow-hidden overflow-ellipsis whitespace-nowrap text-black/75 transition dark:text-white/75"
-          th:text="${postCursor.next.spec.title}"></span>
-        <span
-          class="icon-[material-symbols--chevron-right-rounded] text-2xl! font-black text-(--primary)"
+          th:text="${postCursor.next.spec.title}"
         ></span>
+        <span class="icon-[material-symbols--chevron-right-rounded] text-2xl! font-black text-(--primary)"></span>
       </div>
     </a>
     <div
@@ -1118,7 +1115,9 @@ const basePath = import.meta.env.BASE_URL.replace(/\/+$/, "");
          IntersectionObserver 在评论区接近视口时搬到占位节点再激活。 -->
     <template id="comment-lazy-template">
       <Fragment
-        set:html={'<halo:comment group="content.halo.run" kind="Post" th:attr="name=${post.metadata.name}" />'}
+        set:html={
+          '<halo:comment group="content.halo.run" kind="Post" th:attr="name=${post.metadata.name}" />'
+        }
       />
     </template>
     <div id="comment-lazy-placeholder"></div>
@@ -1130,7 +1129,8 @@ const basePath = import.meta.env.BASE_URL.replace(/\/+$/, "");
   <script
     th:if="${haloCommentEnabled}"
     src={`${basePath}/assets/comment-locate.js?v=${assetVersion("assets/comment-locate.js")}`}
-    defer></script>
+    defer
+  ></script>
 
   <!-- 操作栏脚本（I27）：拆分自原 post.bundle.js（155K，含 140K qrcode 库）。
        三文件按子开关独立门控；qrcode.bundle.js 仅在首次生成分享海报时由
@@ -1139,21 +1139,25 @@ const basePath = import.meta.env.BASE_URL.replace(/\/+$/, "");
   <script
     th:if="${theme.config?.post?.actionBar?.enable != false and theme.config?.post?.actionBar?.like != false}"
     src={`${basePath}/assets/post-like.js?v=${assetVersion("assets/post-like.js")}`}
-    defer></script>
+    defer
+  ></script>
   <script
     th:if="${theme.config?.post?.actionBar?.enable != false and theme.config?.post?.actionBar?.share != false}"
     src={`${basePath}/assets/post-share.js?v=${assetVersion("assets/post-share.js")}`}
-    defer></script>
+    defer
+  ></script>
   <script
     th:if="${theme.config?.post?.actionBar?.enable != false and theme.config?.post?.actionBar?.reward != false}"
     src={`${basePath}/assets/post-reward.js?v=${assetVersion("assets/post-reward.js")}`}
-    defer></script>
+    defer
+  ></script>
   <!-- 断点续读（批次1 ③）：经典脚本 src/scripts/assets/resume-reading.ts 编译产物。
        仅文章页引用；脚本内部以 #post-container 存在性守卫，localStorage 按
        pathname 记滚动进度，回访时在正文顶部显示续读小条。无后台开关，恒加载。 -->
   <script
     src={`${basePath}/assets/resume-reading.js?v=${assetVersion("assets/resume-reading.js")}`}
-    defer></script>
+    defer
+  ></script>
   <script
     is:inline
     th:if="${theme.config?.post?.summary == null or theme.config?.post?.summary?.summaryEffect == null or theme.config?.post?.summary?.summaryEffect == 'typewriter'}"

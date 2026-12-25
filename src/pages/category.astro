@@ -32,24 +32,30 @@ import Canonical from "../components/misc/Canonical.astro";
     >
       <ol class="eth-breadcrumb-list">
         <li class="eth-breadcrumb-item">
-          <a class="eth-breadcrumb-link" th:href="@{/}" th:text="#{nav.home}"
-            >首页</a
-          >
+          <a class="eth-breadcrumb-link" th:href="@{/}" th:text="#{nav.home}">
+            首页
+          </a>
         </li>
         <li class="eth-breadcrumb-item" th:each="crumb, crumbStat : ${crumbs}">
-          <span class="eth-breadcrumb-sep" aria-hidden="true">›</span>
+          <span class="eth-breadcrumb-sep" aria-hidden="true">
+            ›
+          </span>
           <a
             th:unless="${crumbStat.last}"
             class="eth-breadcrumb-link"
             th:href="@{${crumb.status.permalink}}"
-            th:text="${crumb.spec.displayName}">分类</a
+            th:text="${crumb.spec.displayName}"
           >
+            分类
+          </a>
           <span
             th:if="${crumbStat.last}"
             class="eth-breadcrumb-current-text"
             aria-current="page"
-            th:text="${crumb.spec.displayName}">当前分类</span
+            th:text="${crumb.spec.displayName}"
           >
+            当前分类
+          </span>
         </li>
       </ol>
     </nav>
@@ -83,7 +89,7 @@ import Canonical from "../components/misc/Canonical.astro";
       user-select: none;
     }
     .eth-breadcrumb-link {
-      color: color-mix(in oklab, var(--deep-text) 62%, transparent);
+      color: color-mix(in oklab, var(--deep-text) 68%, transparent);
       text-decoration: none;
       white-space: nowrap;
       transition: color 0.2s ease;

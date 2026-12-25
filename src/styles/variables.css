@@ -29,11 +29,15 @@
   --bannerOffset: 15vh;
   --post-card-cover-width: 28%;
 
-  --primary: oklch(0.7 0.14 var(--hue));
-  /* 分类栏液态滑块上的前景（文字/计数）色：滑块底色 var(--primary) 亮度恒为
-     0.7/0.75（中亮色），白字对比仅 ~2.3:1 不达 WCAG AA，须用深色前景。
-     亮暗两套 --primary 亮度接近，深色前景在两者上均达标，故同值。 */
-  --on-primary: oklch(0.25 0.07 var(--hue));
+  /* 亮色主色同时作文字色与主色底：L .7 在白底仅 2.5:1、白字压其上同样不足
+     AA；压到 L .52 后白底 5.5:1、页面底 4.8:1、8% 淡底 4.9:1。
+     暗色模式主色作文字时对深底已够亮（~7:1），保持不变。 */
+  --primary: oklch(0.52 0.14 var(--hue));
+  /* 主色实心背景上的前景：亮色主色已压深到 L .52，须用近白（5.5:1）；
+     暗色主色为 L .75，前景保持深墨（7.2:1）。 */
+  --on-primary: oklch(0.98 0.005 var(--hue));
+  /* 固定深墨（不随模式反转）：只给非主色底的装饰用（hero 标题描边、便签贴纸等） */
+  --accent-ink: oklch(0.25 0.07 var(--hue));
   /* 焦点环专用色（1.4.54）：直接用 --primary 在白/浅色卡底上只有约 2.7:1、
      对页面底(--page-bg oklch(.95)) 只有 2.3:1，够不上 WCAG 2.4.11
      （Focus Appearance）要求的 3:1。压深一档解决，色相不变、肉眼几乎无感。
@@ -50,7 +54,9 @@
      整体由 @media (min-width: 768px) 包起 → 手机端媒体查询不命中，零下载零解码。
      此处刻意不定义 --box-pattern —— 自定义属性里的 url() 会被浏览器无条件预加载，
      导致亮暗两张图同时下载。请勿改回自定义属性写法。 */
-  --btn-content: oklch(0.55 0.12 var(--hue));
+  /* 卡片标签等浅底主色文字：L .55 在 8% 主色底上约 4.37:1，压到 L .5 后
+     对 8% 主色底 / btn-regular-bg / 白底均 ≥5:1（AA）。 */
+  --btn-content: oklch(0.5 0.12 var(--hue));
   --btn-regular-bg: oklch(0.95 0.025 var(--hue));
   --btn-regular-bg-hover: oklch(0.9 0.05 var(--hue));
   --btn-regular-bg-active: oklch(0.85 0.08 var(--hue));

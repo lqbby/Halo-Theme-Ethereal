@@ -13,21 +13,31 @@
    .home-wallpaper-card__content > * (0,1,0)，fade-in-up 正常跑。 */
 @layer components {
   /* 压暗遮罩：盖在壁纸图上、卡片与角色之下，保证白字可读。
-   亮色不压暗（2026-11-17 哥哥说有一层黑色把 Banner 暗了）：亮色透明，
-   暗色保留压暗（上半部 0.10、下半部 0.42）。 */
+     以标题卡为中心做椭圆暗角（中心 0.68 / 78% 0.62 平台覆盖整张卡，边缘渐隐），
+     不铺满整屏压黑；对纯白壁纸也可把白字衬到 ≥4.5:1、浅紫标题 ≥3:1。玻璃拟态卡片保留。 */
   .hero-wallpaper-dim {
     position: absolute;
     inset: 0;
     z-index: 0;
-    background: transparent;
+    background: radial-gradient(
+      ellipse 72% 64% at 50% 50%,
+      rgba(9, 11, 22, 0.68) 0%,
+      rgba(9, 11, 22, 0.62) 78%,
+      rgba(9, 11, 22, 0.32) 92%,
+      rgba(9, 11, 22, 0) 100%
+    );
     pointer-events: none;
   }
   :root.dark .hero-wallpaper-dim {
-    background: linear-gradient(
-      to bottom,
-      rgba(10, 12, 24, 0.1),
-      rgba(10, 12, 24, 0.42)
-    );
+    background:
+      linear-gradient(to bottom, rgba(10, 12, 24, 0.1), rgba(10, 12, 24, 0.42)),
+      radial-gradient(
+        ellipse 72% 64% at 50% 50%,
+        rgba(8, 10, 20, 0.6) 0%,
+        rgba(8, 10, 20, 0.54) 78%,
+        rgba(8, 10, 20, 0.26) 92%,
+        rgba(8, 10, 20, 0) 100%
+      );
   }
 
   /* 三态隐藏门控（ocr 真 bug A3+A11，2026-11-17）：旧 #banner-links 的口径。
@@ -304,29 +314,29 @@
     line-height: 1.12;
     /* 2026-11-18 哥哥说标题调浅一档（仍色相 250）：主色 oklch(0.7) →
      浅紫 oklch(0.8 0.08 var(--hue))；深色描边/阴影保留，亮横幅上靠描边保可读。 */
-    color: oklch(0.8 0.08 var(--hue));
+    color: oklch(0.85 0.07 var(--hue));
     font-family: inherit;
     font-size: clamp(1.9rem, 3.6vw, 2.6rem);
     font-weight: 750;
     letter-spacing: -0.035em;
     text-shadow:
       -0.025em -0.025em 0
-        color-mix(in oklab, var(--on-primary) 95%, transparent),
-      0.025em -0.025em 0 color-mix(in oklab, var(--on-primary) 95%, transparent),
-      -0.025em 0.025em 0 color-mix(in oklab, var(--on-primary) 95%, transparent),
-      0.025em 0.025em 0 color-mix(in oklab, var(--on-primary) 95%, transparent),
-      0 2px 0 color-mix(in oklab, var(--on-primary) 85%, transparent),
+        color-mix(in oklab, var(--accent-ink) 95%, transparent),
+      0.025em -0.025em 0 color-mix(in oklab, var(--accent-ink) 95%, transparent),
+      -0.025em 0.025em 0 color-mix(in oklab, var(--accent-ink) 95%, transparent),
+      0.025em 0.025em 0 color-mix(in oklab, var(--accent-ink) 95%, transparent),
+      0 2px 0 color-mix(in oklab, var(--accent-ink) 85%, transparent),
       0 4px 12px rgba(33, 12, 12, 0.55),
       0 0 16px oklch(0.7 0.14 var(--hue) / 0.3);
   }
   :root.dark .home-wallpaper-card h1#banner-title {
     text-shadow:
       -0.025em -0.025em 0
-        color-mix(in oklab, var(--on-primary) 78%, transparent),
-      0.025em -0.025em 0 color-mix(in oklab, var(--on-primary) 78%, transparent),
-      -0.025em 0.025em 0 color-mix(in oklab, var(--on-primary) 78%, transparent),
-      0.025em 0.025em 0 color-mix(in oklab, var(--on-primary) 78%, transparent),
-      0 2px 0 color-mix(in oklab, var(--on-primary) 68%, transparent),
+        color-mix(in oklab, var(--accent-ink) 78%, transparent),
+      0.025em -0.025em 0 color-mix(in oklab, var(--accent-ink) 78%, transparent),
+      -0.025em 0.025em 0 color-mix(in oklab, var(--accent-ink) 78%, transparent),
+      0.025em 0.025em 0 color-mix(in oklab, var(--accent-ink) 78%, transparent),
+      0 2px 0 color-mix(in oklab, var(--accent-ink) 68%, transparent),
       0 4px 10px rgba(33, 12, 12, 0.44),
       0 0 16px oklch(0.7 0.14 var(--hue) / 0.3);
   }
@@ -360,6 +370,16 @@
     text-decoration: none;
     text-shadow: 0 1px 7px rgba(18, 17, 22, 0.55);
     transition: color 180ms ease;
+  }
+  /* 44px 最小热区：::after 已用于波浪下划线，命中框挂 ::before */
+  .home-wallpaper-card__nav a::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: max(100%, 44px);
+    height: max(100%, 44px);
+    transform: translate(-50%, -50%);
   }
   :root.dark .home-wallpaper-card__nav a {
     text-shadow: 0 1px 7px rgba(18, 17, 22, 0.32);
@@ -447,6 +467,16 @@
   .home-wallpaper-card__social-link:hover .home-wallpaper-card__social-icon {
     transform: translateY(16px);
   }
+  /* 社交贴纸热区补足 44px（::before 已用于贴纸底，挂 ::after） */
+  .home-wallpaper-card__social-link::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: max(100%, 44px);
+    height: max(100%, 44px);
+    transform: translate(-50%, -50%);
+  }
   .home-wallpaper-card__social-icon svg {
     display: block;
     width: 1em;
@@ -454,7 +484,7 @@
     fill: currentColor;
   }
   .home-wallpaper-card__social-icon .qq-text {
-    font-size: 0.62rem;
+    font-size: max(0.62rem, 11px);
     font-weight: 800;
     letter-spacing: -0.02em;
     line-height: 1;
@@ -599,6 +629,16 @@
     letter-spacing: 0.06em;
     pointer-events: auto;
   }
+  /* 角色开关高 41px，伪元素补到 44px 热区（视觉尺寸不变） */
+  .chars-toggle::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 0;
+    right: 0;
+    height: max(100%, 44px);
+    transform: translateY(-50%);
+  }
   /* 🔴 全屏 / 全屏透明模式下 navbar 固定在顶部（z-50、高约 4.5rem），而角色
      开关 top:16px、z-index:20 正好落在 navbar 带里 ⇒ 被导航条盖住、点不到
      （2026-11-19 ocr 指出）。下移到 navbar 之下；横幅模式 banner 本就在下方，
@@ -641,8 +681,8 @@
     width: 84px;
     min-height: 63px;
     padding: 14px 9px 9px;
-    color: var(--on-primary);
-    font-size: 0.7rem;
+    color: var(--accent-ink);
+    font-size: max(0.7rem, 11px);
     font-weight: 700;
     line-height: 1.35;
     background: oklch(0.9 0.06 var(--hue));
@@ -761,7 +801,7 @@
     }
     .home-wallpaper-card__identity {
       margin-top: 0.62rem;
-      font-size: 0.7rem;
+      font-size: max(0.7rem, 11px);
     }
     .home-wallpaper-card h1#banner-title {
       font-size: clamp(1.95rem, 10vw, 2.6rem);
@@ -775,7 +815,7 @@
       margin-top: 0.88rem;
     }
     .home-wallpaper-card__nav a {
-      font-size: 0.7rem;
+      font-size: max(0.7rem, 11px);
     }
     .home-wallpaper-card__socials {
       margin-top: 0.9rem;
@@ -799,7 +839,7 @@
       width: min(116px, 31vw);
       min-height: 54px;
       padding: 12px 8px 8px;
-      font-size: 0.65rem;
+      font-size: max(0.65rem, 11px);
       transform: translateX(-50%) rotate(4deg);
       animation-name: note-in-mobile;
     }
