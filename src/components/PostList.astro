@@ -23,20 +23,17 @@ const { pagination = "posts", featured = false } = Astro.props;
 <!-- 首页「系列」卡片条（1.5.32 新增，1.5.33 提到两卡行之上）：显示系列的全部文章，
      一排四个、可点箭头右移，并带系列切换按钮。自带完整门控（插件版本 / 后台开关 /
      首页第一页 / 空态），与下方精选卡互不影响：精选卡关掉时本组件仍按自己的
-     seriesEnable 决定显隐。 -->{
-  featured && <SeriesStrip />
-}
+     seriesEnable 决定显隐。 -->
+{featured && <SeriesStrip />}
 
-{
-  featured && (
-    <div
-      class="contents"
-      th:if="${(theme.config?.layout?.postList?.featuredEnable == null or theme.config?.layout?.postList?.featuredEnable) and posts.page == 1}"
-    >
-      <FeaturedCards />
-    </div>
-  )
-}
+{featured && (
+  <div
+    class="contents"
+    th:if="${(theme.config?.layout?.postList?.featuredEnable == null or theme.config?.layout?.postList?.featuredEnable) and posts.page == 1}"
+  >
+    <FeaturedCards />
+  </div>
+)}
 
 <div
   id="post-list-container"
@@ -70,18 +67,37 @@ const { pagination = "posts", featured = false } = Astro.props;
 <!-- 瀑布流（Masonry）布局脚本：仅 grid + masonry 时启用，见 post-list-layout.js -->
 <script
   src={`${import.meta.env.BASE_URL.replace(/\/+$/, "")}/assets/post-list-layout.js?v=${assetVersion("assets/post-list-layout.js")}`}
-  defer></script>
+  defer
+></script>
 <!-- 卡片点赞：经典脚本，点击卡片点赞胶囊调 Halo upvote API；与详情页 post-like.js
      共用 localStorage key 状态互通；Swup 换页由 SwupScriptsPlugin 按序重执行 -->
 <script
   src={`${import.meta.env.BASE_URL.replace(/\/+$/, "")}/assets/post-card-like.js?v=${assetVersion("assets/post-card-like.js")}`}
-  defer></script>
+  defer
+></script>
 
 <style is:global>
   /* ===== 卡片底部标签：firefly 同款药丸 chip（# 前缀 + 主色 8% 底）===== */
   #post-list-container .post-card-tag {
+    position: relative;
     background: color-mix(in srgb, var(--btn-content) 8%, transparent);
     color: var(--btn-content);
+  }
+  /* 可点热区统一 ≥44px：视觉不变，用透明伪元素把命中框撑到 44×44 */
+  #post-list-container .post-card-tag::after,
+  #post-list-container .post-card-stat-link::after,
+  #post-list-container .post-card-stat-like::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: max(100%, 44px);
+    height: max(100%, 44px);
+    transform: translate(-50%, -50%);
+  }
+  #post-list-container .post-card-stat-link,
+  #post-list-container .post-card-stat-like {
+    position: relative;
   }
   /* 仅可点击的 <a> 标签响应 hover；+N 合并项是 <span>，保持静态（同 firefly tag-item-static） */
   #post-list-container a.post-card-tag:hover {
@@ -199,6 +215,9 @@ const { pagination = "posts", featured = false } = Astro.props;
   #post-list-container .post-card-bottom-tags {
     flex-wrap: nowrap !important;
     gap: 0.25rem;
+    /* 让标签的 44px 热区伪元素在纵向伸出，不被裁成 chip 自身高度；
+       横向仍由各标签 min-width:0 + 内部省略号兜底 */
+    overflow: visible !important;
   }
   /* 第 3 个标签只在宽松档出现（由文件后部的 @container 放回来） */
   #post-list-container .post-card-tag--extra {
@@ -211,7 +230,7 @@ const { pagination = "posts", featured = false } = Astro.props;
   /* chip 紧档收一档：px-2.5 → px-1.5、text-xs(12px) → 11px */
   #post-list-container .post-card-tag {
     padding-inline: 0.375rem !important;
-    font-size: 0.6875rem !important;
+    font-size: max(0.6875rem, 11px) !important;
   }
   /* 🔴 极端长标签的兜底（不让它被标签组右缘硬切）：允许 chip 收缩 + 文本省略成 `…`。
      ⚠️ `+N` 合并项**不参与收缩**（Tailwind 的 shrink-0 保留），否则数字会被挤没。
@@ -282,7 +301,7 @@ const { pagination = "posts", featured = false } = Astro.props;
     gap: 0.25rem;
     padding: 0.0625rem 0.5rem;
     border-radius: 9999px;
-    font-size: 0.6875rem;
+    font-size: max(0.6875rem, 11px);
     font-weight: 600;
     line-height: 1.5;
     white-space: nowrap;
@@ -482,7 +501,8 @@ const { pagination = "posts", featured = false } = Astro.props;
      内容区内部 stats 靠 mt-auto 贴底，摘要与统计之间自然留白 */
   #post-list-container.post-grid-mode .post-card-content {
     width: 100% !important;
-    padding: 0.75rem 1rem 1rem !important;
+    /* 内距交给 PostCard 的设计值（移动 p-6 / 桌面 md:pl-9 md:pt-7 md:pb-6），
+       不再用 ID+!important 覆盖 */
     flex-grow: 1 !important;
   }
 
@@ -670,16 +690,8 @@ const { pagination = "posts", featured = false } = Astro.props;
   }
 
   @media (max-width: 767.98px) {
-    /* 窄屏列表（<768px 被渲染成网格式）：文本内距 1.5rem → 1.25rem。
-       ⚠️ 别按「px」记：移动端根字号是 14px（桌面 16px）⇒ 1.25rem 实测 **17.5px**（基础 p-6 = 21px），
-          与桌面那条 1.5rem（= 24px）同源不同 px，属主题移动端整体缩放的正常结果。
-       ⚠️ 必须同时写 `.cover-left` 变体：文件前部那条 `.cover-left .post-card-content`
-          的 padding-left（2.25rem）与它同特异性，靠**源序靠后**才压得住。
-       无封面卡右侧留位 4.5rem → 4rem（覆盖按钮 3.25rem = 46px + 10px 间隙）。 */
-    #post-list-container.post-list-mode .post-card-content,
-    #post-list-container.post-list-mode.cover-left .post-card-content {
-      padding: 1.25rem !important;
-    }
+    /* 无封面卡右侧留位 4.5rem → 4rem（覆盖按钮 3.25rem = 46px + 10px 间隙）。
+       其余方向内距走 PostCard 的设计值 p-6（移动根字号 14px ⇒ 21px）。 */
     #post-list-container.post-list-mode .no-cover .post-card-content {
       padding-right: 4rem !important;
     }
@@ -724,23 +736,23 @@ const { pagination = "posts", featured = false } = Astro.props;
 
   /* —— ≥768px：列表模式统一「紧凑档」文案（与侧封面行同档） —— */
   @media (min-width: 768px) {
-    /* 文本内距：左 36 / 上 28 / 下 24 → 统一 24px。
-       ⚠️ 刻意**不写** padding-right：它由上下两条接管 ——
-          .has-cover 1.5rem（图文间隙）/ .no-cover 4rem（按钮留位）。 */
-    #post-list-container.post-list-mode .post-card-content {
-      padding-left: 1.5rem !important;
-      padding-top: 1.5rem !important;
-      padding-bottom: 1.5rem !important;
-    }
-    /* 标题 18px/28 + 锁 1 行（卡高 199 恒定的前提）。
+    /* 文本内距不再覆盖：直接落 PostCard 的设计值 md:pl-9(36) / md:pt-7(28) / md:pb-6(24)；
+       padding-right 由下面两条接管 —— .has-cover 1.5rem（图文间隙）/ .no-cover 4rem（按钮留位）。 */
+    /* 标题 18px/28 + 锁 1 行（单行标题保证内容高度稳定）。
        ⚠️ 用 nowrap + ellipsis 而不是 -webkit-line-clamp：clamp 需要 -webkit-box，
           而绝对定位的箭头在 box + overflow 下会被裁掉。 */
     #post-list-container.post-list-mode .post-card-title {
       line-height: 1.75rem !important;
       margin-bottom: 0.5rem !important;
       white-space: nowrap !important;
-      overflow: hidden !important;
-      text-overflow: ellipsis !important;
+      /* 裁剪交给内部标题 span：a 自身保持可见，44px 热区伪元素不被裁掉 */
+      overflow: visible !important;
+    }
+    #post-list-container.post-list-mode .post-card-title > span:first-child {
+      display: block;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
     }
     #post-list-container.post-list-mode .post-card-title::before {
       display: none !important;
@@ -758,7 +770,9 @@ const { pagination = "posts", featured = false } = Astro.props;
           ⇒ 「恒单行」必须**下沉到 .post-meta 本身**。 */
     #post-list-container.post-list-mode .post-card-eyebrow {
       flex-wrap: nowrap !important;
-      overflow: hidden !important;
+      /* 只做横向裁剪，纵向放行 44px 热区伪元素 */
+      overflow-x: clip !important;
+      overflow-y: visible !important;
     }
     #post-list-container.post-list-mode .post-card-eyebrow .post-meta {
       /* ⚠️ flex 用 `0 1 auto` 而不是 `1 1 auto`：只许**收缩**、不许**撑开** ——
@@ -767,7 +781,8 @@ const { pagination = "posts", featured = false } = Astro.props;
       flex: 0 1 auto !important;
       min-width: 0 !important;
       flex-wrap: nowrap !important;
-      overflow: hidden !important;
+      overflow-x: clip !important;
+      overflow-y: visible !important;
     }
     /* meta 内部各项（日期 / 修改日 / 分类 / 标签）一律单行，超出由上面的 overflow 裁切 */
     #post-list-container.post-list-mode .post-card-eyebrow .post-meta > * {
@@ -802,8 +817,12 @@ const { pagination = "posts", featured = false } = Astro.props;
             1280 → 封面 288px（框比 1.45 ⇒ 原图可见 83%）+ 内容区 266px
             1347 起 → 封面吃满 320px（框比 1.61 ⇒ 可见 92%）
         ⚠️ 别把 52% 调小到让封面宽 < 240：框比会掉到 1.2 以下，可见度跌破 70%。 */
+    /* 卡高由内容自撑（min-height 199 保留原视觉下限）：199 写死时内容 209px
+       会溢出 10px 被卡片 overflow:hidden 裁掉。代价是封面框比随内容略降
+       （320/213 ≈ 1.50，原图可见度 ~92% → ~86%），属消除溢出的必要取舍。 */
     #post-list-container.post-list-mode .post-card {
-      height: 199px !important;
+      height: auto !important;
+      min-height: 199px !important;
     }
     #post-list-container.post-list-mode .post-card-cover {
       top: 0 !important;

@@ -57,6 +57,14 @@ const {
     html.has-mobile-sidebar #right-sidebar {
       display: none !important;
     }
+
+    /* 移动端所有卡片统一左右内缩，与 hero 卡同宽（hero 宽 = min(100vw − 2rem, 360px)）：
+       390 视口左右各 15px、320 视口各 14px；#main-grid 原为 px-0 导致卡片贴边。
+       也顺带把 featured is-mid 叠层的 +5px 位移收进视口，消除横向滚动。 */
+    #main-grid,
+    #home-moments-wrap {
+      padding-inline: max(1rem, calc((100vw - 360px) / 2)) !important;
+    }
   }
 
   /* 目录槽位：左右两栏各一个恒存在的 Swup 容器（见 SideBar.astro / RightSideBar.astro），
