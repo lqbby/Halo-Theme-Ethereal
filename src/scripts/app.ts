@@ -993,7 +993,7 @@ class TableOfContents extends HTMLElement {
       link.dataset.tocEntry = "true";
       link.href = `#${heading.id}`;
       link.className =
-        "px-2 flex gap-2 relative transition-all duration-(--toc-transition-duration) w-full min-h-10 rounded-xl hover:bg-(--toc-btn-hover) hover:pl-3 active:bg-(--toc-btn-active) py-2";
+        "px-2 flex gap-2 relative transition-all duration-(--toc-transition-duration) w-full min-h-[44px] rounded-xl hover:bg-(--toc-btn-hover) hover:pl-3 active:bg-(--toc-btn-active) py-2";
       // 三栏布局：调整条目边距以适配更窄的 TOC 宽度
       if (this.closest(".layout-three-column")) {
         link.style.marginLeft = "0.75rem";

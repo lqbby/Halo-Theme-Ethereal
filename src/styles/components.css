@@ -489,13 +489,13 @@
   }
 
   .text-50 {
-    @apply text-black/60 dark:text-white/60;
+    @apply text-black/65 dark:text-white/65;
   }
 
-  /* 原 black/30（≈2:1）不满足 WCAG AA 普通文本对比度要求，提升至 black/50（≈3.2:1）；
-     保持与 text-50(black/60) 的层级差异 */
+  /* 原 black/50（≈3.98:1）不满足 WCAG AA 普通文本对比度要求，提升至 black/55
+     （≈4.76:1）；保持与 text-50(black/65) 的层级差异 */
   .text-30 {
-    @apply text-black/50 dark:text-white/50;
+    @apply text-black/55 dark:text-white/55;
   }
 
   .meta-icon {
@@ -3301,7 +3301,7 @@ body.pswp-transition #photo-detail-image {
    激活时颜色继承（白 / 深色黑） */
 .seg-item .seg-cnt {
   margin-left: 0;
-  font-size: 0.7rem;
+  font-size: max(0.7rem, 11px);
   font-weight: 700;
   opacity: 0.55;
 }
@@ -3408,7 +3408,7 @@ body.pswp-transition #photo-detail-image {
   color: var(--primary);
 }
 .stat span {
-  font-size: 0.6875rem;
+  font-size: max(0.6875rem, 11px);
   font-weight: 700;
   letter-spacing: 0.03em;
   color: rgba(0, 0, 0, 0.5);
@@ -4309,4 +4309,106 @@ html[data-banner-display="fullscreen"][data-fullscreen-layout="hero"]:not(
   img {
   filter: blur(var(--hero-wallpaper-blur, var(--wallpaper-blur-max, 10px)))
     brightness(0.88);
+}
+
+@layer components {
+  /* ==========================================================================
+   44px 最小热区（视觉尺寸不变，透明伪元素扩展命中框）
+   覆盖仍 <44 的胶囊/按钮/文字链控件；需要视觉不动的保持原尺寸。
+   已有伪元素用途的元素（hero nav/social、post-card-tag/stat、status tooltip、
+   home-wallpaper sticker）不在此列，使用各自的另一伪元素或子元素。
+   ========================================================================== */
+  :where(
+    .category-pill,
+    .home-moments-badge,
+    .featured-nav,
+    .hitokoto-refresh,
+    .copy-btn,
+    .seg-item,
+    .tag-item,
+    .tag-chip,
+    .btn-card,
+    a.btn-regular,
+    .btn-regular.h-8,
+    .eth-breadcrumb-link,
+    .link-lg,
+    .post-card-title,
+    footer a.link
+  ) {
+    position: relative;
+  }
+  :where(
+    .category-pill,
+    .home-moments-badge,
+    .featured-nav,
+    .hitokoto-refresh,
+    .copy-btn,
+    .seg-item,
+    .tag-item,
+    .tag-chip,
+    .btn-card,
+    a.btn-regular,
+    .btn-regular.h-8,
+    .eth-breadcrumb-link,
+    .link-lg,
+    .post-card-title,
+    footer a.link
+  )::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: max(100%, 44px);
+    height: max(100%, 44px);
+    transform: translate(-50%, -50%);
+    pointer-events: auto;
+  }
+
+  /* 导航/文章动作栏在移动端根字号 14px 下 h-11 = 38.5px，补到真实 44px */
+  @media (max-width: 767.98px) {
+    :is(a, button).h-11 {
+      min-height: 44px;
+    }
+    :is(a, button).w-11 {
+      min-width: 44px;
+    }
+  }
+
+  /* 友链页搜索框与折叠头：补齐到 44px 高 */
+  .links-search-input {
+    min-height: 44px;
+  }
+  .collapse-header {
+    min-height: 44px;
+  }
+
+  /* 文章页相关阅读：移动端单行卡 40px → 44px */
+  .related-card {
+    min-height: 44px;
+  }
+
+  /* 分类栏/胶囊池：给伪元素 44px 热区留出纵向空间（外面用负 margin 抵消，视觉不变） */
+  #category-bar {
+    padding-block: 7px !important;
+  }
+  .category-scroll {
+    padding-block: 7px;
+    margin-block: -7px;
+  }
+  .seg {
+    padding-block: 5px;
+  }
+  .seg-thumb {
+    top: 5px;
+    bottom: 5px;
+  }
+  @media (min-width: 768px) {
+    #category-bar {
+      padding-block: 8px !important;
+    }
+    .category-scroll {
+      padding-block: 5px;
+      margin-block: -5px;
+    }
+  }
 }

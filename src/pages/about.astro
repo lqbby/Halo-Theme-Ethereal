@@ -320,7 +320,7 @@ import { assetVersion } from "../utils/asset-version";
         border-radius: 999px;
         background: var(--btn-regular-bg);
         color: var(--btn-content);
-        font-size: 0.65rem;
+        font-size: max(0.65rem, 11px);
         font-weight: 700;
         line-height: 1.25;
         text-align: center;
@@ -380,7 +380,7 @@ import { assetVersion } from "../utils/asset-version";
         gap: 0.42rem;
         margin: 0;
         color: var(--primary);
-        font-size: 0.6rem;
+        font-size: max(0.6rem, 11px);
         font-weight: 780;
         letter-spacing: 0.12em;
         line-height: 1.3;
@@ -404,7 +404,7 @@ import { assetVersion } from "../utils/asset-version";
       /* 卡头右侧的次要说明 = 参考站 .profile-panel__meta */
       .about-card-meta {
         color: var(--content-meta);
-        font-size: 0.68rem;
+        font-size: max(0.68rem, 11px);
         font-weight: 400;
         white-space: nowrap;
       }
@@ -544,7 +544,7 @@ import { assetVersion } from "../utils/asset-version";
         border-radius: 0.35rem;
         background: var(--btn-regular-bg);
         color: var(--btn-content);
-        font-size: 0.6rem;
+        font-size: max(0.6rem, 11px);
         line-height: 1.2;
       }
       /* 外链箭头 = 参考站 .project-card__arrow / .activity-arrow */
@@ -578,7 +578,7 @@ import { assetVersion } from "../utils/asset-version";
         border-radius: 0.35rem;
         background: var(--btn-regular-bg);
         color: var(--btn-content);
-        font-size: 0.6rem;
+        font-size: max(0.6rem, 11px);
         font-weight: 400;
         line-height: 1.2;
         white-space: nowrap;
@@ -734,7 +734,7 @@ import { assetVersion } from "../utils/asset-version";
       .about-friend-name {
         min-width: 0;
         overflow: hidden;
-        font-size: 0.7rem;
+        font-size: max(0.7rem, 11px);
         font-weight: 400;
         letter-spacing: -0.01em;
         line-height: 1.25;
@@ -746,7 +746,7 @@ import { assetVersion } from "../utils/asset-version";
         min-width: 0;
         overflow: hidden;
         color: var(--content-meta);
-        font-size: 0.6rem;
+        font-size: max(0.6rem, 11px);
         letter-spacing: -0.005em;
         line-height: 1.25;
         text-overflow: ellipsis;
@@ -775,14 +775,14 @@ import { assetVersion } from "../utils/asset-version";
       }
       .about-skill-group-name {
         color: var(--content-meta);
-        font-size: 0.62rem;
+        font-size: max(0.62rem, 11px);
         font-weight: 600;
         letter-spacing: 0.03em;
       }
       .about-skill-group-count {
         color: var(--content-meta);
         opacity: 0.65;
-        font-size: 0.6rem;
+        font-size: max(0.6rem, 11px);
         font-variant-numeric: tabular-nums;
       }
       .about-skill-chips {
@@ -802,7 +802,7 @@ import { assetVersion } from "../utils/asset-version";
         border-radius: 0.5rem;
         background: color-mix(in srgb, var(--primary) 5%, var(--card-bg));
         color: var(--btn-content);
-        font-size: 0.66rem;
+        font-size: max(0.66rem, 11px);
         letter-spacing: -0.01em;
         line-height: 1.2;
         text-decoration: none;
@@ -844,7 +844,7 @@ import { assetVersion } from "../utils/asset-version";
         height: 100%;
       }
       .about-skill-icon-ph {
-        font-size: 0.6rem;
+        font-size: max(0.6rem, 11px);
         font-weight: 700;
       }
       .about-skill-name {
@@ -865,7 +865,7 @@ import { assetVersion } from "../utils/asset-version";
         min-width: 0;
         overflow: hidden;
         color: var(--content-meta);
-        font-size: 0.66rem;
+        font-size: max(0.66rem, 11px);
         white-space: nowrap;
         text-overflow: ellipsis;
       }
@@ -875,7 +875,7 @@ import { assetVersion } from "../utils/asset-version";
         align-items: center;
         gap: 0.15rem;
         color: var(--content-meta);
-        font-size: 0.66rem;
+        font-size: max(0.66rem, 11px);
         text-decoration: none;
         transition: color 0.18s;
       }
@@ -907,7 +907,7 @@ import { assetVersion } from "../utils/asset-version";
         border: none;
         background: none;
         color: var(--content-meta);
-        font-size: 0.66rem;
+        font-size: max(0.66rem, 11px);
         font-family: inherit;
         cursor: pointer;
         transition: color 0.18s;
@@ -1003,7 +1003,7 @@ import { assetVersion } from "../utils/asset-version";
       }
       .about-activity-kind {
         color: var(--content-meta);
-        font-size: 0.68rem;
+        font-size: max(0.68rem, 11px);
         font-weight: 720;
       }
       .about-activity-link {
@@ -1024,7 +1024,7 @@ import { assetVersion } from "../utils/asset-version";
       .about-card-foot {
         margin: 0.7rem 0 0;
         color: var(--content-meta);
-        font-size: 0.62rem;
+        font-size: max(0.62rem, 11px);
         line-height: 1.5;
       }
       /* 1.4.94：数据源超过 10 分钟没更新时脚注转琥珀，提示「看的是旧数据」 */
@@ -1043,7 +1043,7 @@ import { assetVersion } from "../utils/asset-version";
         flex: none;
         margin-left: auto;
         color: var(--content-meta);
-        font-size: 0.66rem;
+        font-size: max(0.66rem, 11px);
         font-weight: 720;
         white-space: nowrap;
       }
@@ -1123,7 +1123,7 @@ import { assetVersion } from "../utils/asset-version";
       .about-stub-copy small {
         overflow: hidden;
         color: var(--content-meta);
-        font-size: 0.62rem;
+        font-size: max(0.62rem, 11px);
         line-height: 1.35;
         text-overflow: ellipsis;
         white-space: nowrap;
@@ -1225,7 +1225,7 @@ import { assetVersion } from "../utils/asset-version";
           color-mix(in srgb, var(--primary) 20%, var(--line-divider));
         border-radius: 0.5rem;
         color: var(--primary);
-        font-size: 0.7rem;
+        font-size: max(0.7rem, 11px);
         text-decoration: none;
         transition:
           background-color 0.18s,
@@ -1276,7 +1276,7 @@ import { assetVersion } from "../utils/asset-version";
         }
         .about-status {
           margin-top: 0.6rem;
-          font-size: 0.68rem;
+          font-size: max(0.68rem, 11px);
         }
         .about-subnav {
           min-height: 2.8rem;
@@ -1288,7 +1288,7 @@ import { assetVersion } from "../utils/asset-version";
         }
         .about-card-meta,
         .about-section-link {
-          font-size: 0.62rem;
+          font-size: max(0.62rem, 11px);
         }
         .about-proj-grid {
           grid-template-columns: minmax(0, 1fr);
@@ -1316,7 +1316,7 @@ import { assetVersion } from "../utils/asset-version";
         }
         .about-proj__desc,
         .about-tile__desc {
-          font-size: 0.7rem;
+          font-size: max(0.7rem, 11px);
         }
         .about-activity {
           grid-template-columns: 0.45rem 2rem minmax(0, 1fr) auto;
@@ -1426,9 +1426,7 @@ import { assetVersion } from "../utils/asset-version";
            4.75rem），按钮组靠 flex-wrap + 自身 width:100% 换到下一行整行并排；
            ≥640px flex-nowrap 回到原来的单行三段（头像 | 信息 | 纵向按钮列）。
            原先移动端是 flex-col 纵向堆叠，头像独占一行、右侧大片留空。 -->
-      <div
-        class="relative z-1 flex flex-row flex-wrap items-center gap-4 sm:flex-nowrap sm:gap-5"
-      >
+      <div class="relative z-1 flex flex-row flex-wrap items-center gap-4 sm:flex-nowrap sm:gap-5">
         <span class="about-avatar" th:if="${!#strings.isEmpty(ident?.avatar)}">
           <img
             class="about-avatar__image"
@@ -1477,86 +1475,79 @@ import { assetVersion } from "../utils/asset-version";
             aria-label="切换当前状态"
           >
             <span th:case="energetic" class="about-status-item">
-              <span
-                class="about-status-ico icon-[mingcute--sun-fill] text-amber-500 status-spin"
-              ></span>
+              <span class="about-status-ico icon-[mingcute--sun-fill] text-amber-500 status-spin"></span>
               <span
                 class="about-status-text"
                 th:text="${!#strings.isEmpty(sts?.energetic) ? sts?.energetic : '元气满满'}"
-                >元气满满</span
               >
+                元气满满
+              </span>
             </span>
             <span th:case="emo" class="about-status-item">
-              <span
-                class="about-status-ico icon-[mingcute--sad-fill] text-violet-400 status-float"
-              ></span>
+              <span class="about-status-ico icon-[mingcute--sad-fill] text-violet-400 status-float"></span>
               <span
                 class="about-status-text"
                 th:text="${!#strings.isEmpty(sts?.emo) ? sts?.emo : 'emo中'}"
-                >emo中</span
               >
+                emo中
+              </span>
             </span>
             <span th:case="study" class="about-status-item">
-              <span
-                class="about-status-ico icon-[mingcute--book-2-fill] text-sky-500 status-drift"
-              ></span>
+              <span class="about-status-ico icon-[mingcute--book-2-fill] text-sky-500 status-drift"></span>
               <span
                 class="about-status-text"
                 th:text="${!#strings.isEmpty(sts?.study) ? sts?.study : '学习中'}"
-                >学习中</span
               >
+                学习中
+              </span>
             </span>
             <span th:case="busy" class="about-status-item">
-              <span
-                class="about-status-ico icon-[mingcute--fire-fill] text-orange-500 status-wiggle"
-              ></span>
+              <span class="about-status-ico icon-[mingcute--fire-fill] text-orange-500 status-wiggle"></span>
               <span
                 class="about-status-text"
                 th:text="${!#strings.isEmpty(sts?.busy) ? sts?.busy : '忙碌中'}"
-                >忙碌中</span
               >
+                忙碌中
+              </span>
             </span>
             <span th:case="dnd" class="about-status-item">
-              <span
-                class="about-status-ico icon-[mingcute--moon-fill] text-indigo-400 status-float"
-              ></span>
+              <span class="about-status-ico icon-[mingcute--moon-fill] text-indigo-400 status-float"></span>
               <span
                 class="about-status-text"
                 th:text="${!#strings.isEmpty(sts?.dnd) ? sts?.dnd : '请勿打扰'}"
-                >请勿打扰</span
               >
+                请勿打扰
+              </span>
             </span>
             <span th:case="sleep" class="about-status-item">
-              <span
-                class="about-status-ico icon-[mingcute--moon-stars-fill] text-blue-500 status-pulse"
-              ></span>
+              <span class="about-status-ico icon-[mingcute--moon-stars-fill] text-blue-500 status-pulse"></span>
               <span
                 class="about-status-text"
                 th:text="${!#strings.isEmpty(sts?.sleep) ? sts?.sleep : '睡觉中'}"
-                >睡觉中</span
               >
+                睡觉中
+              </span>
             </span>
             <span th:case="away" class="about-status-item">
-              <span
-                class="about-status-ico icon-[mingcute--cloud-fill] text-neutral-400 status-drift"
-              ></span>
+              <span class="about-status-ico icon-[mingcute--cloud-fill] text-neutral-400 status-drift"></span>
               <span
                 class="about-status-text"
                 th:text="${!#strings.isEmpty(sts?.away) ? sts?.away : '暂时离开'}"
-                >暂时离开</span
               >
+                暂时离开
+              </span>
             </span>
             <!-- 在线（默认分支） -->
             <span th:case="*" class="about-status-item">
-              <span
-                class="about-status-ico icon-[mingcute--leaf-fill] text-green-500 status-pulse"
-              ></span>
+              <span class="about-status-ico icon-[mingcute--leaf-fill] text-green-500 status-pulse"></span>
               <span
                 class="about-status-text"
                 th:text="${!#strings.isEmpty(sts?.online) ? sts?.online : '在线中'}"
-                >在线中</span
               >
+                在线中
+              </span>
             </span>
+            <span class="status-hit" aria-hidden="true"></span>
           </button>
           <p
             class="about-status"
@@ -1564,7 +1555,8 @@ import { assetVersion } from "../utils/asset-version";
           >
             <span
               class="icon-[material-symbols--bolt-rounded] about-ico"
-              aria-hidden="true"></span>
+              aria-hidden="true"
+            ></span>
             <span th:text="${ident?.status}">状态</span>
           </p>
         </div>
@@ -1577,12 +1569,15 @@ import { assetVersion } from "../utils/asset-version";
             target="_blank"
             rel="noopener noreferrer"
           >
-            <span class="icon-[mdi--github] about-ico" aria-hidden="true"
+            <span
+              class="icon-[mdi--github] about-ico"
+              aria-hidden="true"
             ></span>
             <span th:text="${ident?.actionPrimaryLabel}">查看 GitHub</span>
             <span
               class="icon-[material-symbols--open-in-new-rounded] about-ico about-ico--xs"
-              aria-hidden="true"></span>
+              aria-hidden="true"
+            ></span>
           </a>
           <a
             class="about-btn about-btn--ghost"
@@ -1593,7 +1588,8 @@ import { assetVersion } from "../utils/asset-version";
           >
             <span
               class="icon-[material-symbols--star-rounded] about-ico"
-              aria-hidden="true"></span>
+              aria-hidden="true"
+            ></span>
             <span th:text="${ident?.actionSecondaryLabel}">查看心愿墙</span>
           </a>
         </div>
@@ -1612,11 +1608,11 @@ import { assetVersion } from "../utils/asset-version";
       >
         <span
           class="icon-[material-symbols--person-rounded] about-ico"
-          aria-hidden="true"></span>
-        <span
-          th:text="${#strings.defaultString(cfg?.nav?.profileLabel, '个人资料')}"
-          >个人资料</span
-        >
+          aria-hidden="true"
+        ></span>
+        <span th:text="${#strings.defaultString(cfg?.nav?.profileLabel, '个人资料')}">
+          个人资料
+        </span>
       </a>
       <a
         class="about-subnav-item"
@@ -1625,11 +1621,11 @@ import { assetVersion } from "../utils/asset-version";
       >
         <span
           class="icon-[material-symbols--history-rounded] about-ico"
-          aria-hidden="true"></span>
-        <span
-          th:text="${#strings.defaultString(cfg?.nav?.changelogLabel, '博客日志')}"
-          >博客日志</span
-        >
+          aria-hidden="true"
+        ></span>
+        <span th:text="${#strings.defaultString(cfg?.nav?.changelogLabel, '博客日志')}">
+          博客日志
+        </span>
       </a>
       <a
         class="about-subnav-item"
@@ -1638,14 +1634,17 @@ import { assetVersion } from "../utils/asset-version";
       >
         <span
           class="icon-[material-symbols--link-rounded] about-ico"
-          aria-hidden="true"></span>
-        <span th:text="${#strings.defaultString(cfg?.nav?.linksLabel, '友链')}"
-          >友链</span
-        >
+          aria-hidden="true"
+        ></span>
+        <span th:text="${#strings.defaultString(cfg?.nav?.linksLabel, '友链')}">
+          友链
+        </span>
         <em
           th:if="${cfg?.nav?.linksCount != false and linksTotal > 0}"
-          th:text="${linksTotal}">0</em
+          th:text="${linksTotal}"
         >
+          0
+        </em>
       </a>
       <a
         class="about-subnav-item"
@@ -1654,11 +1653,11 @@ import { assetVersion } from "../utils/asset-version";
       >
         <span
           class="icon-[material-symbols--rss-feed-rounded] about-ico"
-          aria-hidden="true"></span>
-        <span
-          th:text="${#strings.defaultString(cfg?.nav?.friendsLabel, '朋友圈')}"
-          >朋友圈</span
-        >
+          aria-hidden="true"
+        ></span>
+        <span th:text="${#strings.defaultString(cfg?.nav?.friendsLabel, '朋友圈')}">
+          朋友圈
+        </span>
       </a>
     </nav>
 
@@ -1674,7 +1673,8 @@ import { assetVersion } from "../utils/asset-version";
                 <p class="about-section-label">
                   <span
                     class="icon-[material-symbols--menu-book-rounded]"
-                    aria-hidden="true"></span>
+                    aria-hidden="true"
+                  ></span>
                   <span>ABOUT ME</span>
                 </p>
                 <h2 class="about-card-title mt-1 text-90">关于我</h2>
@@ -1682,8 +1682,10 @@ import { assetVersion } from "../utils/asset-version";
               <span
                 class="about-card-meta"
                 th:if="${!#strings.isEmpty(cfg?.identity?.introSubtitle)}"
-                th:text="${cfg?.identity?.introSubtitle}">公开 · 持续更新</span
+                th:text="${cfg?.identity?.introSubtitle}"
               >
+                公开 · 持续更新
+              </span>
             </div>
             <blockquote
               class="about-quote text-75"
@@ -1697,8 +1699,7 @@ import { assetVersion } from "../utils/asset-version";
               th:if="${!#strings.isEmpty(cfg?.identity?.intro)}"
               th:data-lines="${cfg?.identity?.intro}"
               data-lines-render="paragraphs"
-            >
-            </div>
+            ></div>
           </section>
 
           <!-- 本人项目 -->
@@ -1711,7 +1712,8 @@ import { assetVersion } from "../utils/asset-version";
                 <p class="about-section-label">
                   <span
                     class="icon-[material-symbols--widgets-outline-rounded]"
-                    aria-hidden="true"></span>
+                    aria-hidden="true"
+                  ></span>
                   <span>MY PROJECTS</span>
                 </p>
                 <h2 class="about-card-title mt-1 text-90">本人项目</h2>
@@ -1721,10 +1723,9 @@ import { assetVersion } from "../utils/asset-version";
                 th:if="${!#strings.isEmpty(cfg?.projects?.moreUrl)}"
                 th:href="${cfg?.projects?.moreUrl}"
               >
-                <span
-                  th:text="${#strings.defaultString(cfg?.projects?.moreLabel, '全部项目 →')}"
-                  >全部项目 →</span
-                >
+                <span th:text="${#strings.defaultString(cfg?.projects?.moreLabel, '全部项目 →')}">
+                  全部项目 →
+                </span>
               </a>
             </div>
             <div class="about-proj-grid">
@@ -1750,23 +1751,27 @@ import { assetVersion } from "../utils/asset-version";
                   <span th:class="${pIcon}" aria-hidden="true"></span>
                 </span>
                 <span class="about-proj__body">
-                  <strong class="about-proj__title" th:text="${p?.title}"
-                    >项目名</strong
-                  >
+                  <strong class="about-proj__title" th:text="${p?.title}">
+                    项目名
+                  </strong>
                   <span
                     class="about-proj__desc"
                     th:if="${!#strings.isEmpty(p?.description)}"
-                    th:text="${p?.description}">说明</span
+                    th:text="${p?.description}"
                   >
+                    说明
+                  </span>
                   <span
                     class="about-proj__tech"
                     th:if="${!#strings.isEmpty(p?.tags)}"
                     th:data-lines="${p?.tags}"
-                    data-lines-render="projTech"></span>
+                    data-lines-render="projTech"
+                  ></span>
                 </span>
                 <span
                   class="about-proj__arrow icon-[material-symbols--arrow-outward-rounded]"
-                  aria-hidden="true"></span>
+                  aria-hidden="true"
+                ></span>
               </a>
             </div>
           </section>
@@ -1827,7 +1832,8 @@ import { assetVersion } from "../utils/asset-version";
                 <p class="about-section-label">
                   <span
                     class="icon-[material-symbols--update-rounded]"
-                    aria-hidden="true"></span>
+                    aria-hidden="true"
+                  ></span>
                   <span>LATEST CHANGES</span>
                 </p>
                 <h2 class="about-card-title mt-1 text-90">更新摘要</h2>
@@ -1844,10 +1850,9 @@ import { assetVersion } from "../utils/asset-version";
                 th:if="${!#strings.isEmpty(cfg?.highlights?.moreUrl)}"
                 th:href="${cfg?.highlights?.moreUrl}"
               >
-                <span
-                  th:text="${#strings.defaultString(cfg?.highlights?.moreLabel, '按日查看 →')}"
-                  >按日查看 →</span
-                >
+                <span th:text="${#strings.defaultString(cfg?.highlights?.moreLabel, '按日查看 →')}">
+                  按日查看 →
+                </span>
               </a>
             </div>
             <!-- ① 同步模式：直接取自更新日志的最新批次，
@@ -1867,14 +1872,16 @@ import { assetVersion } from "../utils/asset-version";
                   <span th:class="${dIcon}" aria-hidden="true"></span>
                 </span>
                 <span class="about-tile__body">
-                  <strong class="about-tile__title" th:text="${d?.title}"
-                    >标题</strong
-                  >
+                  <strong class="about-tile__title" th:text="${d?.title}">
+                    标题
+                  </strong>
                   <span
                     class="about-tile__desc"
                     th:if="${!#strings.isEmpty(d?.summary)}"
-                    th:text="${d?.summary}">摘要</span
+                    th:text="${d?.summary}"
                   >
+                    摘要
+                  </span>
                   <span
                     class="about-chip-list"
                     th:if="${!#strings.isEmpty(d?.date)
@@ -1884,23 +1891,30 @@ import { assetVersion } from "../utils/asset-version";
                     <span
                       class="about-chip is-date"
                       th:if="${!#strings.isEmpty(d?.date)}"
-                      th:text="${d?.date}">2026.09.13</span
+                      th:text="${d?.date}"
                     >
+                      2026.09.13
+                    </span>
                     <span
                       class="about-chip"
                       th:if="${!#strings.isEmpty(d?.version)}"
-                      th:text="${d?.version}">v0.0.0</span
+                      th:text="${d?.version}"
                     >
+                      v0.0.0
+                    </span>
                     <span
                       class="about-chip is-live"
                       th:if="${!#strings.isEmpty(d?.badge)}"
-                      th:text="${d?.badge}">累积中</span
+                      th:text="${d?.badge}"
                     >
+                      累积中
+                    </span>
                   </span>
                 </span>
                 <span
                   class="about-tile__arrow icon-[material-symbols--arrow-outward-rounded]"
-                  aria-hidden="true"></span>
+                  aria-hidden="true"
+                ></span>
               </a>
             </div>
 
@@ -1928,14 +1942,16 @@ import { assetVersion } from "../utils/asset-version";
                   <span th:class="${hIcon}" aria-hidden="true"></span>
                 </span>
                 <span class="about-tile__body">
-                  <strong class="about-tile__title" th:text="${h?.title}"
-                    >标题</strong
-                  >
+                  <strong class="about-tile__title" th:text="${h?.title}">
+                    标题
+                  </strong>
                   <span
                     class="about-tile__desc"
                     th:if="${!#strings.isEmpty(h?.description)}"
-                    th:text="${h?.description}">说明</span
+                    th:text="${h?.description}"
                   >
+                    说明
+                  </span>
                   <span
                     class="about-chip-list"
                     th:if="${(!#strings.isEmpty(h?.version)) or (!#strings.isEmpty(h?.tags))}"
@@ -1945,13 +1961,16 @@ import { assetVersion } from "../utils/asset-version";
                     <span
                       class="about-chip"
                       th:if="${!#strings.isEmpty(h?.version)}"
-                      th:text="${h?.version}">v0.0.0</span
+                      th:text="${h?.version}"
                     >
+                      v0.0.0
+                    </span>
                   </span>
                 </span>
                 <span
                   class="about-tile__arrow icon-[material-symbols--arrow-outward-rounded]"
-                  aria-hidden="true"></span>
+                  aria-hidden="true"
+                ></span>
               </a>
             </div>
           </section>
@@ -1968,7 +1987,8 @@ import { assetVersion } from "../utils/asset-version";
               <p class="about-section-label">
                 <span
                   class="icon-[material-symbols--history-rounded]"
-                  aria-hidden="true"></span>
+                  aria-hidden="true"
+                ></span>
                 <span>RECENT ACTIVITY</span>
               </p>
               <h2 class="about-card-title mt-1 text-90">最近的提交</h2>
@@ -1991,11 +2011,14 @@ import { assetVersion } from "../utils/asset-version";
                 <a
                   class="about-activity-link"
                   th:href="@{${p?.status?.permalink}}"
-                  th:text="${p?.spec?.title}">标题</a
+                  th:text="${p?.spec?.title}"
                 >
+                  标题
+                </a>
                 <span
                   class="about-activity-arrow icon-[material-symbols--arrow-outward-rounded]"
-                  aria-hidden="true"></span>
+                  aria-hidden="true"
+                ></span>
               </li>
               <li
                 class="about-activity"
@@ -2011,11 +2034,14 @@ import { assetVersion } from "../utils/asset-version";
                 <a
                   class="about-activity-link"
                   th:href="@{/moments/{name}(name=${m?.metadata?.name})}"
-                  th:text="${momentLabel}">内容</a
+                  th:text="${momentLabel}"
                 >
+                  内容
+                </a>
                 <span
                   class="about-activity-arrow icon-[material-symbols--arrow-outward-rounded]"
-                  aria-hidden="true"></span>
+                  aria-hidden="true"
+                ></span>
               </li>
             </ul>
           </section>
@@ -2049,7 +2075,8 @@ import { assetVersion } from "../utils/asset-version";
               <span class="about-head-icon">
                 <span
                   class="icon-[material-symbols--terminal-rounded]"
-                  aria-hidden="true"></span>
+                  aria-hidden="true"
+                ></span>
               </span>
               <h2 class="about-card-title text-90">技术栈</h2>
             </div>
@@ -2064,11 +2091,13 @@ import { assetVersion } from "../utils/asset-version";
                 <div class="about-skill-group-head">
                   <span
                     class="about-skill-group-name"
-                    th:text="#{page.skills.frontend}">前端开发</span
+                    th:text="#{page.skills.frontend}"
                   >
-                  <span class="about-skill-group-count" th:text="${feCount}"
-                    >6</span
-                  >
+                    前端开发
+                  </span>
+                  <span class="about-skill-group-count" th:text="${feCount}">
+                    6
+                  </span>
                 </div>
                 <div class="about-skill-chips">
                   <a
@@ -2082,16 +2111,18 @@ import { assetVersion } from "../utils/asset-version";
                     <span
                       class="about-skill-icon"
                       th:if="${s?.icon?.value != null}"
-                      th:utext="${s?.icon?.value}"></span>
+                      th:utext="${s?.icon?.value}"
+                    ></span>
                     <span
                       class="about-skill-icon about-skill-icon-ph"
                       th:unless="${s?.icon?.value != null}"
                       th:text="${#strings.substring(s?.name ?: '?', 0, 1)}"
-                      >S</span
                     >
-                    <span class="about-skill-name" th:text="${s?.name}"
-                      >Astro</span
-                    >
+                      S
+                    </span>
+                    <span class="about-skill-name" th:text="${s?.name}">
+                      Astro
+                    </span>
                   </a>
                 </div>
               </div>
@@ -2101,11 +2132,13 @@ import { assetVersion } from "../utils/asset-version";
                 <div class="about-skill-group-head">
                   <span
                     class="about-skill-group-name"
-                    th:text="#{page.skills.backend}">后端开发</span
+                    th:text="#{page.skills.backend}"
                   >
-                  <span class="about-skill-group-count" th:text="${beCount}"
-                    >4</span
-                  >
+                    后端开发
+                  </span>
+                  <span class="about-skill-group-count" th:text="${beCount}">
+                    4
+                  </span>
                 </div>
                 <div class="about-skill-chips">
                   <a
@@ -2119,16 +2152,18 @@ import { assetVersion } from "../utils/asset-version";
                     <span
                       class="about-skill-icon"
                       th:if="${s?.icon?.value != null}"
-                      th:utext="${s?.icon?.value}"></span>
+                      th:utext="${s?.icon?.value}"
+                    ></span>
                     <span
                       class="about-skill-icon about-skill-icon-ph"
                       th:unless="${s?.icon?.value != null}"
                       th:text="${#strings.substring(s?.name ?: '?', 0, 1)}"
-                      >S</span
                     >
-                    <span class="about-skill-name" th:text="${s?.name}"
-                      >Java</span
-                    >
+                      S
+                    </span>
+                    <span class="about-skill-name" th:text="${s?.name}">
+                      Java
+                    </span>
                   </a>
                 </div>
               </div>
@@ -2138,11 +2173,13 @@ import { assetVersion } from "../utils/asset-version";
                 <div class="about-skill-group-head">
                   <span
                     class="about-skill-group-name"
-                    th:text="#{page.skills.database}">数据库</span
+                    th:text="#{page.skills.database}"
                   >
-                  <span class="about-skill-group-count" th:text="${dbCount}"
-                    >2</span
-                  >
+                    数据库
+                  </span>
+                  <span class="about-skill-group-count" th:text="${dbCount}">
+                    2
+                  </span>
                 </div>
                 <div class="about-skill-chips">
                   <a
@@ -2156,16 +2193,18 @@ import { assetVersion } from "../utils/asset-version";
                     <span
                       class="about-skill-icon"
                       th:if="${s?.icon?.value != null}"
-                      th:utext="${s?.icon?.value}"></span>
+                      th:utext="${s?.icon?.value}"
+                    ></span>
                     <span
                       class="about-skill-icon about-skill-icon-ph"
                       th:unless="${s?.icon?.value != null}"
                       th:text="${#strings.substring(s?.name ?: '?', 0, 1)}"
-                      >S</span
                     >
-                    <span class="about-skill-name" th:text="${s?.name}"
-                      >PostgreSQL</span
-                    >
+                      S
+                    </span>
+                    <span class="about-skill-name" th:text="${s?.name}">
+                      PostgreSQL
+                    </span>
                   </a>
                 </div>
               </div>
@@ -2175,11 +2214,13 @@ import { assetVersion } from "../utils/asset-version";
                 <div class="about-skill-group-head">
                   <span
                     class="about-skill-group-name"
-                    th:text="#{page.skills.tools}">开发工具</span
+                    th:text="#{page.skills.tools}"
                   >
-                  <span class="about-skill-group-count" th:text="${toolCount}"
-                    >8</span
-                  >
+                    开发工具
+                  </span>
+                  <span class="about-skill-group-count" th:text="${toolCount}">
+                    8
+                  </span>
                 </div>
                 <div class="about-skill-chips">
                   <a
@@ -2193,16 +2234,18 @@ import { assetVersion } from "../utils/asset-version";
                     <span
                       class="about-skill-icon"
                       th:if="${s?.icon?.value != null}"
-                      th:utext="${s?.icon?.value}"></span>
+                      th:utext="${s?.icon?.value}"
+                    ></span>
                     <span
                       class="about-skill-icon about-skill-icon-ph"
                       th:unless="${s?.icon?.value != null}"
                       th:text="${#strings.substring(s?.name ?: '?', 0, 1)}"
-                      >S</span
                     >
-                    <span class="about-skill-name" th:text="${s?.name}"
-                      >Docker</span
-                    >
+                      S
+                    </span>
+                    <span class="about-skill-name" th:text="${s?.name}">
+                      Docker
+                    </span>
                   </a>
                 </div>
               </div>
@@ -2212,11 +2255,13 @@ import { assetVersion } from "../utils/asset-version";
                 <div class="about-skill-group-head">
                   <span
                     class="about-skill-group-name"
-                    th:text="#{page.skills.other}">其他技能</span
+                    th:text="#{page.skills.other}"
                   >
-                  <span class="about-skill-group-count" th:text="${otherCount}"
-                    >3</span
-                  >
+                    其他技能
+                  </span>
+                  <span class="about-skill-group-count" th:text="${otherCount}">
+                    3
+                  </span>
                 </div>
                 <div class="about-skill-chips">
                   <a
@@ -2230,16 +2275,18 @@ import { assetVersion } from "../utils/asset-version";
                     <span
                       class="about-skill-icon"
                       th:if="${s?.icon?.value != null}"
-                      th:utext="${s?.icon?.value}"></span>
+                      th:utext="${s?.icon?.value}"
+                    ></span>
                     <span
                       class="about-skill-icon about-skill-icon-ph"
                       th:unless="${s?.icon?.value != null}"
                       th:text="${#strings.substring(s?.name ?: '?', 0, 1)}"
-                      >S</span
                     >
-                    <span class="about-skill-name" th:text="${s?.name}"
-                      >自托管</span
-                    >
+                      S
+                    </span>
+                    <span class="about-skill-name" th:text="${s?.name}">
+                      自托管
+                    </span>
                   </a>
                 </div>
               </div>
@@ -2259,17 +2306,23 @@ import { assetVersion } from "../utils/asset-version";
               >
                 <span
                   data-skill-toggle-text
-                  th:text="|展开全部 ${skillTotal} 项|">展开全部 23 项</span
+                  th:text="|展开全部 ${skillTotal} 项|"
                 >
+                  展开全部 23 项
+                </span>
                 <span
                   class="about-skill-toggle-icon icon-[material-symbols--expand-more-rounded]"
-                  aria-hidden="true"></span>
+                  aria-hidden="true"
+                ></span>
               </button>
               <a class="about-skill-more" th:href="@{/skills}">
-                <span>全部 <span th:text="${skillTotal}">23</span> 项</span>
+                <span>
+                  全部 <span th:text="${skillTotal}">23</span> 项
+                </span>
                 <span
                   class="about-skill-more-icon icon-[material-symbols--arrow-outward-rounded]"
-                  aria-hidden="true"></span>
+                  aria-hidden="true"
+                ></span>
               </a>
             </div>
           </section>
@@ -2294,7 +2347,8 @@ import { assetVersion } from "../utils/asset-version";
               <span class="about-head-icon">
                 <span
                   class="icon-[material-symbols--group-rounded]"
-                  aria-hidden="true"></span>
+                  aria-hidden="true"
+                ></span>
               </span>
               <h2 class="about-card-title text-90">我的朋友</h2>
             </div>
@@ -2307,8 +2361,7 @@ import { assetVersion } from "../utils/asset-version";
               class="about-friends"
               data-friends-endpoint="/apis/api.recent-comments.halo.run/v1alpha1/friends/random"
               th:data-friends-count="${cfg?.friends?.count != null ? cfg?.friends?.count : 6}"
-            >
-            </div>
+            ></div>
             <noscript>
               <p class="mt-3 text-xs text-50">
                 <a href="/links">查看全部友情链接 →</a>
@@ -2334,7 +2387,8 @@ import { assetVersion } from "../utils/asset-version";
               <span class="about-head-icon">
                 <span
                   class="icon-[material-symbols--alternate-email-rounded]"
-                  aria-hidden="true"></span>
+                  aria-hidden="true"
+                ></span>
               </span>
               <h2 class="about-card-title text-90">保持联系</h2>
             </div>
@@ -2350,11 +2404,13 @@ import { assetVersion } from "../utils/asset-version";
                 <span
                   class="about-connect-icon"
                   th:utext="${social.social_icon?.value}"
-                  aria-hidden="true"></span>
+                  aria-hidden="true"
+                ></span>
                 <span th:text="${social.name}">名称</span>
                 <span
                   class="about-connect-arrow icon-[material-symbols--arrow-outward-rounded]"
-                  aria-hidden="true"></span>
+                  aria-hidden="true"
+                ></span>
               </a>
             </div>
             <p class="about-card-foot">欢迎来串门，一起交流。</p>
@@ -2370,22 +2426,24 @@ import { assetVersion } from "../utils/asset-version";
               <span class="about-head-icon">
                 <span
                   class="icon-[material-symbols--cloud-outline]"
-                  aria-hidden="true"></span>
+                  aria-hidden="true"
+                ></span>
               </span>
               <h2 class="about-card-title text-90">服务器状态</h2>
               <span
                 class="about-stub-chip about-stub-chip--end"
                 th:if="${!#strings.isEmpty(cfg?.server?.badge)}"
-                th:text="${cfg?.server?.badge}">待接入</span
+                th:text="${cfg?.server?.badge}"
               >
+                待接入
+              </span>
             </div>
             <div
               class="about-stub-list"
               th:data-lines="${cfg?.server?.rows}"
               th:data-server-url="${cfg?.server?.dataUrl}"
               data-lines-render="stubRows"
-            >
-            </div>
+            ></div>
             <p class="about-card-foot" data-server-foot hidden></p>
           </section>
         </div>
@@ -2424,8 +2482,10 @@ import { assetVersion } from "../utils/asset-version";
           th:href="${!#strings.isEmpty(fl?.url) ? fl?.url : null}"
           th:target="${!#strings.isEmpty(fl?.url) ? '_blank' : null}"
           rel="noopener noreferrer"
-          th:text="${#strings.defaultString(fl?.label, fl?.url)}">链接</a
+          th:text="${#strings.defaultString(fl?.label, fl?.url)}"
         >
+          链接
+        </a>
       </div>
     </section>
   </div>
@@ -2435,5 +2495,6 @@ import { assetVersion } from "../utils/asset-version";
   <script
     is:inline
     src={`${import.meta.env.BASE_URL.replace(/\/+$/, "")}/assets/extend-pages.js?v=${assetVersion("assets/extend-pages.js")}`}
-    defer></script>
+    defer
+  ></script>
 </MainGridLayout>

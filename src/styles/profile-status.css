@@ -10,6 +10,25 @@
   position: relative;
 }
 
+/* 侧栏状态徽章视觉仍是 17.5~20px，但命中框扩到 44×44（图标中心位置不变：
+   原 1.25rem 盒右缘在父级右缘 +28px，中心 = +28 − w0/2；44px 盒右缘取
+   center + 22 ⇒ right = 0.625rem − 50px）。 */
+#profile-status-badge {
+  width: 44px;
+  height: 44px;
+  right: calc(0.625rem - 50px) !important;
+}
+
+/* 关于页 / 用户面板状态胶囊：伪元素被 tooltip 占用，用透明子元素扩 44px 热区 */
+.status-hit {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: max(100%, 44px);
+  height: max(100%, 44px);
+  transform: translate(-50%, -50%);
+}
+
 #profile-status-badge::after,
 .about-status-pill::after {
   content: attr(data-tooltip);
@@ -64,6 +83,14 @@
 #profile-status-badge:hover::after,
 .about-status-pill:hover::after {
   transform: translateX(-50%) translateY(0);
+}
+
+/* 徽章命中框扩到 44px 后，气泡/箭头回调 12px 保持原绝对位置（不视觉跳动） */
+#profile-status-badge::after {
+  bottom: calc(100% - 0.25rem);
+}
+#profile-status-badge::before {
+  bottom: calc(100% - 0.5rem);
 }
 
 /* 无文案（data-tooltip 为空/缺失）时不渲染气泡 */

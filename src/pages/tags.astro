@@ -13,7 +13,9 @@ import PageHeader from "../components/control/PageHeader.astro";
     <Canonical path="${site.routes.tagsUri}" />
   </Fragment>
   <!-- 页面 <title> 由 Layout.astro 统一输出，此处不再重复定义 -->
-  <h1 class="sr-only" th:text="#{page.tags.title}">标签</h1>
+  <h1 class="sr-only" th:text="#{page.tags.title}">
+    标签
+  </h1>
 
   <!-- 段一：头部卡片（全站统一仪表条） -->
   <div class="card-base page-head-card onload-animation mb-4">
@@ -35,9 +37,7 @@ import PageHeader from "../components/control/PageHeader.astro";
   </div>
 
   <!-- 段二：标签云卡片（标签按文章数 --tag-depth 渐深配色） -->
-  <div
-    class="flex w-full rounded-(--radius-large) overflow-hidden relative min-h-32"
-  >
+  <div class="flex w-full rounded-(--radius-large) overflow-hidden relative min-h-32">
     <div class="card-base z-10 px-9 py-6 relative w-full">
       <div class="flex flex-wrap gap-2.5">
         <a
@@ -46,15 +46,16 @@ import PageHeader from "../components/control/PageHeader.astro";
           th:style="|--tag-depth: ${(tag.postCount ?: 0) >= 6 ? 1 : (tag.postCount ?: 0) * 0.2}|"
           class="tag-item tag-chip group inline-flex items-center gap-1.5 rounded-lg h-8 text-sm px-3 transition-all duration-200"
         >
-          <span class="font-medium"
-            ><span class="opacity-50">#</span><span
-              th:text="${tag.spec.displayName}">Tag</span
-            ></span
-          >
+          <span class="font-medium">
+            <span class="opacity-50">#</span>
+            <span th:text="${tag.spec.displayName}">Tag</span>
+          </span>
           <span
             class="tag-count-badge text-xs font-bold px-1.5 rounded-md min-w-[1.5rem] text-center"
-            th:text="${tag.postCount ?: 0}">0</span
+            th:text="${tag.postCount ?: 0}"
           >
+            0
+          </span>
         </a>
         <p
           th:if="${#lists.isEmpty(tags)}"
@@ -74,7 +75,8 @@ import PageHeader from "../components/control/PageHeader.astro";
       th:each="tag : ${tags}"
       th:data-name="${tag.spec.displayName}"
       th:data-url="${tag.status.permalink}"
-      th:data-count="${tag.postCount ?: 0}"></span>
+      th:data-count="${tag.postCount ?: 0}"
+    ></span>
   </div>
 
   <!-- 段三：Top 10 卡片（按文章数倒序，客户端读 JSON 排序渲染） -->
@@ -140,7 +142,7 @@ import PageHeader from "../components/control/PageHeader.astro";
             return (
               '<a href="' +
               escapeHtml(t.url) +
-              '" class="flex items-center gap-3 group hover:bg-(--btn-card-bg-hover) rounded-lg px-3 py-2 -mx-3 transition-colors">' +
+              '" class="flex items-center gap-3 group min-h-[44px] hover:bg-(--btn-card-bg-hover) rounded-lg px-3 py-2 -mx-3 transition-colors">' +
               '<span class="text-sm font-bold text-(--primary) w-5 text-right shrink-0">' +
               (i + 1) +
               "</span>" +
@@ -196,6 +198,6 @@ import PageHeader from "../components/control/PageHeader.astro";
       var(--primary) calc(var(--tag-depth, 0) * 30% + 15%),
       transparent
     );
-    color: var(--on-primary);
+    color: var(--deep-text);
   }
 </style>
