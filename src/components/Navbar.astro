@@ -41,7 +41,7 @@ const className = Astro.props.class;
   {
     /* visitorStyleEnabled：显示设置入口/面板的门控条件。
        两段：① 总开关开启；② 任一分区可用（色相/布局/卡片样式/壁纸模式/
-       壁纸设置/透明）。① 与 ② 原本在入口按钮与面板各写一遍，提取到此处统一复用。
+       壁纸设置/透明/全屏布局）。① 与 ② 原本在入口按钮与面板各写一遍，提取到此处统一复用。
        注：用 JSX 注释而非 HTML 注释——strip-comments 不处理 error/404.html，
        HTML 注释会残留进该页产物。
        ⚠️ Thymeleaf 属性优先级：th:with(4) 先于子元素求值，故入口与面板都能读到 */
@@ -56,7 +56,7 @@ const className = Astro.props.class;
   >
     <div
       id="navbar-card"
-      th:with={`visitorStyleEnabled=\${theme.config?.layout?.mobileMenu?.visitorStyle?.enable != false and ((theme.config?.layout?.mobileMenu?.visitorStyle?.appearance != false) or (theme.config?.layout?.mobileMenu?.visitorStyle?.wallpaper != false) or (theme.config?.layout?.mobileMenu?.visitorStyle?.effects != false))}`}
+      th:with={`visitorStyleEnabled=\${theme.config?.layout?.mobileMenu?.visitorStyle?.enable != false and ((theme.config?.layout?.mobileMenu?.visitorStyle?.appearance != false) or (theme.config?.layout?.mobileMenu?.visitorStyle?.wallpaper != false) or (theme.config?.layout?.mobileMenu?.visitorStyle?.fullscreenLayout != false) or (theme.config?.layout?.mobileMenu?.visitorStyle?.effects != false))}`}
       class:list={[
         className,
         // 三段 grid（Logo / 菜单 / 工具），菜单列视口真居中：rainzt aemeath 同款

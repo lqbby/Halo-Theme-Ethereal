@@ -483,6 +483,7 @@ spec:
                 enable: true
                 appearance: true
                 wallpaper: true
+                fullscreenLayout: true
                 effects: true
               children:
                 - $formkit: switch
@@ -510,6 +511,15 @@ spec:
                   label: 壁纸切换
                   value: true
                   help: "访客可在「壁纸」标签页调整壁纸模式（纯色/横幅/全屏/全屏透明）与相关设置（波浪、首页壁纸标题、透明度）；后台各项设置仍作为默认值"
+                - $formkit: switch
+                  name: fullscreenLayout
+                  id: visitorStyle_fullscreenLayout
+                  key: visitorStyle_fullscreenLayout
+                  if: "$get(visitorStyle_enable).value"
+                  preserve: true
+                  label: 全屏布局切换
+                  value: true
+                  help: "访客可在「壁纸」标签页切换全屏布局（经典模式 / 沉浸 Hero）；后台「全屏布局」仍作为默认值"
                 - $formkit: switch
                   name: effects
                   id: visitorStyle_effects
@@ -4065,6 +4075,7 @@ spec:
             - $formkit: number
               name: avatar_max
               if: "$get(random_visit_enable).value"
+              preserve: true
               value: 10
               min: 1
               max: 20

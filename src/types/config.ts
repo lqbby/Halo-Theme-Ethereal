@@ -10,8 +10,43 @@ export interface ThemeConfig {
   footer: Footer;
   links: Links;
   external_link: ExternalLink;
+  /** 速度优化（图片处理等） */
+  performance?: PerformanceConfig;
+  /** 杂项设置（认证 / SEO） */
+  misc?: MiscConfig;
   /** 魔改开关（「启用魔改」总开关 + 各项魔改） */
   mods?: ModsConfig;
+}
+
+/** 速度优化设置 */
+export interface PerformanceConfig {
+  imageProcessing?: ImageProcessingConfig;
+}
+
+export interface ImageProcessingConfig {
+  provider?: string;
+  custom_format?: string;
+  card_cover_width?: number | string;
+  article_image_width?: number | string;
+  banner_width?: number | string;
+  avatar_size?: number | string;
+}
+
+/** 杂项设置 */
+export interface MiscConfig {
+  auth?: AuthConfig;
+  seo?: SeoConfig;
+}
+
+export interface AuthConfig {
+  loginPage?: "theme" | "halo";
+  asideContent?: "characters" | "image" | "html";
+  asideImage?: string;
+  asideHtml?: string;
+}
+
+export interface SeoConfig {
+  enable_metadata?: boolean;
 }
 
 /** 魔改开关组 */
@@ -22,6 +57,10 @@ export interface ModsConfig {
   cardPattern?: boolean;
   /** 纹理淡化程度 0.01~0.10 */
   cardPatternOpacity?: number;
+  /** 页面纹理 */
+  pagePattern?: boolean;
+  /** 页面纹理强度 */
+  pagePatternOpacity?: number;
   /** 宽屏布局（主容器 112rem） */
   pageWidth?: boolean;
   /**
@@ -38,10 +77,151 @@ export interface ExtendPages {
   friends?: Friends;
   timeline?: Timeline;
   skills?: Skills;
+  /** 聊天室页面（extendPages.chat，见 chat.astro） */
+  chat?: ChatConfig;
   /** 打赏页面（extendPages.reward，见 reward.astro） */
   reward?: Reward;
   /** 数据看板页面（extendPages.statistics，见 statistics.astro） */
   statistics?: Statistics;
+  /** 关于我页面（extendPages.about，见 about.astro） */
+  about?: AboutConfig;
+  /** 博客更新日志页面（extendPages.blogChangelog，见 blog-changelog.astro） */
+  blogChangelog?: BlogChangelogConfig;
+}
+
+export interface ChatConfig {
+  adminName?: string;
+}
+
+export interface AboutConfig {
+  identity?: AboutIdentity;
+  nav?: AboutNav;
+  projects?: AboutProjects;
+  githubSnake?: AboutGithubSnake;
+  highlights?: AboutHighlights;
+  activity?: AboutActivity;
+  friends?: AboutFriends;
+  server?: AboutServer;
+  footer?: AboutFooter;
+}
+
+export interface AboutIdentity {
+  avatar?: string;
+  name?: string;
+  roles?: string;
+  tagline?: string;
+  status?: string;
+  actionPrimaryLabel?: string;
+  actionPrimaryUrl?: string;
+  actionSecondaryLabel?: string;
+  actionSecondaryUrl?: string;
+  quote?: string;
+  intro?: string;
+  introSubtitle?: string;
+}
+
+export interface AboutNav {
+  profileLabel?: string;
+  changelogLabel?: string;
+  changelogUrl?: string;
+  linksLabel?: string;
+  linksUrl?: string;
+  linksCount?: boolean;
+  friendsLabel?: string;
+  friendsUrl?: string;
+}
+
+export interface AboutProjectItem {
+  title?: string;
+  icon?: string;
+  tone?: string;
+  description?: string;
+  tags?: string;
+  link?: string;
+}
+
+export interface AboutProjects {
+  enable?: boolean;
+  moreLabel?: string;
+  moreUrl?: string;
+  items?: AboutProjectItem[];
+}
+
+export interface AboutGithubSnake {
+  enable?: boolean;
+  lightUrl?: string;
+  darkUrl?: string;
+}
+
+export interface AboutHighlightItem extends AboutProjectItem {
+  version?: string;
+}
+
+export interface AboutHighlights {
+  enable?: boolean;
+  moreLabel?: string;
+  moreUrl?: string;
+  count?: number;
+  items?: AboutHighlightItem[];
+}
+
+export interface AboutActivity {
+  enable?: boolean;
+  subtitle?: string;
+  count?: number;
+}
+
+export interface AboutFriends {
+  enable?: boolean;
+  count?: number;
+  note?: string;
+  contactEnable?: boolean;
+}
+
+export interface AboutServer {
+  enable?: boolean;
+  badge?: string;
+  rows?: string;
+  dataUrl?: string;
+}
+
+export interface AboutFooterLink {
+  label?: string;
+  url?: string;
+}
+
+export interface AboutFooter {
+  eyebrow?: string;
+  motto?: string;
+  linkItems?: AboutFooterLink[];
+}
+
+export interface BlogChangelogMilestone {
+  version?: string;
+  date?: string;
+  label?: string;
+}
+
+export interface BlogChangelogDay {
+  date?: string;
+  version?: string;
+  badge?: string;
+  title?: string;
+  summary?: string;
+  detail?: string;
+  tags?: string;
+  entries?: string;
+}
+
+export interface BlogChangelogConfig {
+  kicker?: string;
+  description?: string;
+  versionRule?: string;
+  growthTitle?: string;
+  growthSubtitle?: string;
+  growthNote?: string;
+  milestones?: { items?: BlogChangelogMilestone[] };
+  days?: { pageSize?: number; items?: BlogChangelogDay[] };
 }
 
 /**
@@ -122,6 +302,8 @@ export interface BannerStyle {
   /** 展示形态：single 单图/视频（默认）| carousel 多图轮播 */
   mode?: string;
   src: string;
+  /** 暗色壁纸（电脑端单图） */
+  darkSrc?: string;
   /** 是否显示右下角播放/暂停按钮（视频模式，默认显示；移动端沿用） */
   showPauseBtn?: boolean;
   /** 轮播配置（mode == 'carousel' 时生效） */
@@ -131,6 +313,8 @@ export interface BannerStyle {
   /** 移动端独立来源（useMobileSrc 开启时生效）；行为设置沿用电脑端 */
   mobile?: BannerMobile;
   position: string;
+  /** 暗色壁纸图片位置（仅配置暗色壁纸时生效） */
+  darkPosition?: string;
   credit: Credit;
 }
 
@@ -140,14 +324,20 @@ export interface BannerMobile {
   mode?: string;
   /** 移动端单图/视频 URL（single 模式） */
   src?: string;
+  /** 移动端暗色壁纸（单图） */
+  darkSrc?: string;
   /** 移动端轮播图片 URL 数组（carousel 模式） */
   images?: string[];
+  /** 移动端暗色轮播图片 URL 数组 */
+  darkImages?: string[];
 }
 
 /** 多图轮播配置 */
 export interface BannerCarousel {
   /** 轮播图片 URL 数组（attachment multiple） */
   images?: string[];
+  /** 暗色轮播图片 URL 数组 */
+  darkImages?: string[];
   /** 切换效果：fade 淡入淡出（默认）| slide 左右滑动 */
   effect?: string;
   /** 是否显示右下角指示点 */
@@ -164,6 +354,7 @@ export interface BannerText {
   titleFontSize?: string;
   subtitles?: string;
   subtitleFontSize?: string;
+  links?: { items?: BannerTextLinkItem[] };
   subtitleEffect?: string;
   /** 字体预设：inherit / serif / sans / mono（只作用于 Banner 文字层，均为系统字体栈） */
   fontPreset?: string;
@@ -171,6 +362,12 @@ export interface BannerText {
   fontFamily?: string;
   /** 字间距（CSS 值，留空不改） */
   letterSpacing?: string;
+}
+
+export interface BannerTextLinkItem {
+  icon?: { value?: string } | string;
+  name?: string;
+  url?: string;
 }
 
 /** 首页 Hero 快捷导航（settings.yaml 的 style.heroNav 组） */
@@ -211,6 +408,8 @@ export interface Layout {
 export interface BannerLayout {
   /** 显示模式：disabled 关闭 | banner 横幅模式（默认，首页延伸 65vh）| fullscreen 全屏模式（首页 100vh）| transparent 全屏透明（无横幅、整屏壁纸背景） */
   displayMode?: "disabled" | "banner" | "fullscreen" | "transparent";
+  /** 全屏模式布局：classic 经典（文档流内）| hero 沉浸（壁纸钉视口） */
+  fullscreenLayout?: "classic" | "hero";
   /** 全屏透明模式：壁纸整体不透明度（0.3-1，默认 0.8，仅 transparent 模式生效） */
   wallpaperOpacity?: number;
   /** 全屏透明模式：壁纸背景模糊强度（px，0-24，仅 transparent 模式生效） */
@@ -256,6 +455,8 @@ export interface VisitorStyleConfig {
   appearance?: boolean;
   /** 壁纸页：壁纸模式 + 壁纸设置（波浪/首页壁纸标题）+ 透明设置 */
   wallpaper?: boolean;
+  /** 全屏布局（全屏模式下的经典 / 沉浸 Hero） */
+  fullscreenLayout?: boolean;
   /** 特效页：樱花等全站特效 */
   effects?: boolean;
 }
@@ -263,6 +464,8 @@ export interface VisitorStyleConfig {
 /** 页面布局 */
 export interface PageLayout {
   layoutMode: string;
+  /** 两栏布局下右侧栏模式 */
+  rightSidebarMode?: boolean;
   /** 分类导航栏 */
   categoryBar?: boolean;
 }
@@ -369,6 +572,7 @@ export interface AnimationSpeed {
     banner?: number;
     carouselTransition?: number;
     marqueeSpeed?: number;
+    themeSwitch?: number;
   };
 }
 
@@ -407,6 +611,8 @@ export interface StyleSwitches {
   banner_wave?: boolean | "enabled" | "disabled" | "desktop_only";
   navbar_blur?: boolean;
   card_hover_lift?: boolean;
+  sakura?: boolean;
+  enable_random_post?: boolean;
 }
 
 export interface FloatingButtons {
@@ -491,6 +697,7 @@ export interface Sidebar {
 
 export interface WidgetsConfig {
   widgets: Widget[];
+  mobileWidgets?: Widget[];
   rightWidgets?: Widget[];
 }
 
@@ -528,7 +735,16 @@ export interface SidebarProfileStatusSettings {
   enable?: boolean;
   /** 当前状态：online 在线 / busy 忙碌 / dnd 勿扰 / sleep 睡觉 / away 离开 */
   status?: string;
-  /** 各状态自定义文案，留空使用默认 */
+  /** 各状态自定义文案（平级字段，留空使用默认） */
+  online?: string;
+  energetic?: string;
+  emo?: string;
+  study?: string;
+  busy?: string;
+  dnd?: string;
+  sleep?: string;
+  away?: string;
+  /** @deprecated 历史嵌套结构，仅作兼容回退读取 */
   statusText?: SidebarProfileStatusText;
 }
 
@@ -545,6 +761,7 @@ export interface SidebarProfileStatusText {
 
 export interface Widget {
   value: string;
+  sticky?: boolean;
   html?: string;
   title?: string;
   server?: string;
@@ -573,6 +790,15 @@ export interface Widget {
   default_city?: string;
   fallback_text?: string;
   fallback_source?: string;
+  counter_source?: string;
+  counter_name?: string;
+  counter_api?: string;
+  counter_theme?: string;
+  counter_padding?: number | string;
+  limit?: number | string;
+  steam_recent_count?: number | string;
+  steam_show_stats?: boolean;
+  steam_enable_link?: boolean;
 }
 
 // ========== 社交媒体 ==========
@@ -610,6 +836,8 @@ export interface PostActionBar {
     title?: string;
     wechat_qr?: string;
     alipay_qr?: string;
+    page_enable?: boolean;
+    page_url?: string;
   };
 }
 
@@ -628,6 +856,8 @@ export interface ContentDisplay {
 export interface Toc {
   enable_toc: boolean;
   toc_depth: number;
+  /** 三栏布局下目录位置：right 右侧栏 / left 左侧栏 */
+  position?: "right" | "left";
 }
 
 export interface PostSummary {
@@ -638,6 +868,8 @@ export interface PostSummary {
 
 // ========== 页脚 ==========
 export interface Footer {
+  /** 页脚样式：classic 经典 / card 卡片（魔改） */
+  style?: "classic" | "card";
   beian: Beian;
   displayLinks: FooterDisplayLinks;
   customLinks?: FooterCustomLinks;
@@ -672,6 +904,8 @@ export interface FooterFriendLinks {
    * 所以这里放宽为 number | string，避免写出看似安全的数值比较。
    */
   max_items?: number | string;
+  /** 移动端不显示页脚友链块（默认开启） */
+  mobile_hidden?: boolean;
 }
 
 export interface FooterCustomLinks {
@@ -690,6 +924,7 @@ export interface FooterDisplayLinks {
   privacy_url: string;
   enable_rss: boolean;
   enable_sitemap: boolean;
+  enable_theme_credit?: boolean;
 }
 
 export interface FooterCustomLink {
@@ -728,6 +963,7 @@ export interface AccordionItem {
 export interface LinksFeatures {
   enable_comment: boolean;
   enable_apply_btn: boolean;
+  enable_search?: boolean;
   enable_random_visit: boolean;
   /**
    * 头像排列最大数量（1~20，默认 10）。
