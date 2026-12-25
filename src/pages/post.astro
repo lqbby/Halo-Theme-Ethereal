@@ -785,9 +785,10 @@ const basePath = import.meta.env.BASE_URL.replace(/\/+$/, "");
          （本文 + 跨源重复）在 th:each 的 th:if 里逐条用 permalink 比较完成，循环内不调
          任何 Finder。总数恒 ≤3，极端重叠时可能少补 1 篇（可接受）。
        · section 的 th:if 用外层算好的 relTotal（不依赖自身 th:with，避 th:if 先于 th:with 的坑）。 -->
-  <div
-    th:remove="tag"
-    th:with="relSeriesName=${#annotations.get(post, 'series')},
+  <div class="card-base onload-animation relative z-10 mb-4 w-full px-6 pb-6 pt-6 md:px-9">
+    <div
+      th:remove="tag"
+      th:with="relSeriesName=${#annotations.get(post, 'series')},
       relSeries=${pluginFinder != null and pluginFinder.available('ethereal-companion', '>=1.1.0') and not #strings.isEmpty(relSeriesName) ? recentCommentsSeriesFinder.get(relSeriesName) : null},
       relSeriesPosts=${relSeries != null ? relSeries.posts : null},
       relCurPermalink=${post.status.permalink},
@@ -816,287 +817,531 @@ const basePath = import.meta.env.BASE_URL.replace(/\/+$/, "");
       relShownC=${relCatCount > relRemain2 ? relRemain2 : relCatCount},
       relBoundC=${relShownC + ((relCatIdx >= 0 and relCatIdx < relShownC) ? 1 : 0)},
       relTotal=${relShownS + relShownT + relShownC}"
-  >
-    <section
-      th:if="${relTotal > 0}"
-      class="card-base onload-animation relative z-10 mb-4 w-full px-6 pb-5 pt-6 md:px-9"
-      th:aria-label="#{post.relatedTitle}"
     >
-      <h2 class="mb-4 flex items-center gap-2 text-lg font-bold text-black/90 transition dark:text-white/90">
-        <span
-          class="icon-[mdi--book-open-page-variant-outline] text-(--primary)"
-          aria-hidden="true"
-        ></span>
-        <span th:text="#{post.relatedTitle}">相关推荐</span>
-      </h2>
-      <div class="related-posts-grid">
-        <!-- 同系列（SeriesPostView：title / permalink / cover / publishTime 直挂字段；
+      <section
+        th:if="${relTotal > 0}"
+        class="post-related"
+        th:aria-label="#{post.relatedTitle}"
+      >
+        <h2 class="mb-4 flex items-center gap-2 text-lg font-bold text-black/90 transition dark:text-white/90">
+          <span
+            class="icon-[mdi--book-open-page-variant-outline] text-(--primary)"
+            aria-hidden="true"
+          ></span>
+          <span th:text="#{post.relatedTitle}">相关推荐</span>
+        </h2>
+        <div class="related-posts-grid">
+          <!-- 同系列（SeriesPostView：title / permalink / cover / publishTime 直挂字段；
              publishTime 是 ISO 字符串（series-strip.ts 用 Date.parse 消费），日期取前 10 位，
              不走 #dates.format（那要求 Date/Instant 类型，字符串会抛错） -->
-        <a
-          th:each="rp, rpStat : ${relSeriesPosts}"
-          th:if="${rpStat.index < relBoundS and rp.permalink != relCurPermalink}"
-          class="related-card"
-          th:href="@{${rp.permalink}}"
-        >
-          <span class="related-card-cover" th:with={imageSuffixThWith("400")}>
-            <img
-              th:if="${not #strings.isEmpty(rp.cover)}"
-              th:src="|${rp.cover}${suffix}|"
-              alt=""
-              loading="lazy"
-              decoding="async"
-              class="related-card-img"
-            />
-            <span
-              th:if="${#strings.isEmpty(rp.cover)}"
-              class="related-card-placeholder"
-              aria-hidden="true"
-            >
-              <span class="icon-[material-symbols--article-outline-rounded] text-3xl text-(--primary)"></span>
+          <a
+            th:each="rp, rpStat : ${relSeriesPosts}"
+            th:if="${rpStat.index < relBoundS and rp.permalink != relCurPermalink}"
+            class="related-card"
+            th:href="@{${rp.permalink}}"
+          >
+            <span class="related-card-cover" th:with={imageSuffixThWith("400")}>
+              <img
+                th:if="${not #strings.isEmpty(rp.cover)}"
+                th:src="|${rp.cover}${suffix}|"
+                alt=""
+                loading="lazy"
+                decoding="async"
+                class="related-card-img"
+              />
+              <span
+                th:if="${#strings.isEmpty(rp.cover)}"
+                class="related-card-placeholder"
+                aria-hidden="true"
+              >
+                <span class="icon-[material-symbols--article-outline-rounded] text-3xl text-(--primary)"></span>
+              </span>
             </span>
-          </span>
-          <span class="related-card-body">
-            <span class="related-card-title" th:text="${rp.title}">
-              文章标题
+            <span class="related-card-body">
+              <span class="related-card-title" th:text="${rp.title}">
+                文章标题
+              </span>
+              <span class="related-card-meta">
+                <span
+                  class="related-card-date"
+                  th:text="${rp.publishTime == null ? '' : (#strings.length(rp.publishTime.toString()) > 10 ? #strings.substring(rp.publishTime.toString(), 0, 10) : rp.publishTime.toString())}"
+                >
+                  2026-01-01
+                </span>
+                <span
+                  class="related-card-arrow icon-[material-symbols--arrow-forward-rounded]"
+                  aria-hidden="true"
+                ></span>
+              </span>
             </span>
-            <span
-              class="related-card-date"
-              th:text="${rp.publishTime == null ? '' : (#strings.length(rp.publishTime.toString()) > 10 ? #strings.substring(rp.publishTime.toString(), 0, 10) : rp.publishTime.toString())}"
-            >
-              2026-01-01
+          </a>
+          <!-- 同标签（ListedPostVo：spec.title / spec.cover / spec.publishTime / status.permalink） -->
+          <a
+            th:each="rp, rpStat : ${relTagRaw}"
+            th:if="${rpStat.index < relBoundT and rp.status.permalink != relCurPermalink and (relSeriesLinks == null or not #lists.contains(relSeriesLinks, rp.status.permalink))}"
+            class="related-card"
+            th:href="@{${rp.status.permalink}}"
+          >
+            <span class="related-card-cover" th:with={imageSuffixThWith("400")}>
+              <img
+                th:if="${not #strings.isEmpty(rp.spec.cover)}"
+                th:src="|${rp.spec.cover}${suffix}|"
+                th:alt="${rp.spec.title}"
+                loading="lazy"
+                decoding="async"
+                class="related-card-img"
+              />
+              <span
+                th:if="${#strings.isEmpty(rp.spec.cover)}"
+                class="related-card-placeholder"
+                aria-hidden="true"
+              >
+                <span class="icon-[material-symbols--article-outline-rounded] text-3xl text-(--primary)"></span>
+              </span>
             </span>
-          </span>
-        </a>
-        <!-- 同标签（ListedPostVo：spec.title / spec.cover / spec.publishTime / status.permalink） -->
-        <a
-          th:each="rp, rpStat : ${relTagRaw}"
-          th:if="${rpStat.index < relBoundT and rp.status.permalink != relCurPermalink and (relSeriesLinks == null or not #lists.contains(relSeriesLinks, rp.status.permalink))}"
-          class="related-card"
-          th:href="@{${rp.status.permalink}}"
-        >
-          <span class="related-card-cover" th:with={imageSuffixThWith("400")}>
-            <img
-              th:if="${not #strings.isEmpty(rp.spec.cover)}"
-              th:src="|${rp.spec.cover}${suffix}|"
-              th:alt="${rp.spec.title}"
-              loading="lazy"
-              decoding="async"
-              class="related-card-img"
-            />
-            <span
-              th:if="${#strings.isEmpty(rp.spec.cover)}"
-              class="related-card-placeholder"
-              aria-hidden="true"
-            >
-              <span class="icon-[material-symbols--article-outline-rounded] text-3xl text-(--primary)"></span>
+            <span class="related-card-body">
+              <span class="related-card-title" th:text="${rp.spec.title}">
+                文章标题
+              </span>
+              <span class="related-card-meta">
+                <span
+                  class="related-card-date"
+                  th:text="${#dates.format(rp.spec.publishTime, 'yyyy-MM-dd')}"
+                >
+                  2026-01-01
+                </span>
+                <span
+                  class="related-card-arrow icon-[material-symbols--arrow-forward-rounded]"
+                  aria-hidden="true"
+                ></span>
+              </span>
             </span>
-          </span>
-          <span class="related-card-body">
-            <span class="related-card-title" th:text="${rp.spec.title}">
-              文章标题
+          </a>
+          <!-- 同分类（ListedPostVo，字段同上） -->
+          <a
+            th:each="rp, rpStat : ${relCatRaw}"
+            th:if="${rpStat.index < relBoundC and rp.status.permalink != relCurPermalink and (relSeriesLinks == null or not #lists.contains(relSeriesLinks, rp.status.permalink)) and (relTagLinks == null or not #lists.contains(relTagLinks, rp.status.permalink))}"
+            class="related-card"
+            th:href="@{${rp.status.permalink}}"
+          >
+            <span class="related-card-cover" th:with={imageSuffixThWith("400")}>
+              <img
+                th:if="${not #strings.isEmpty(rp.spec.cover)}"
+                th:src="|${rp.spec.cover}${suffix}|"
+                th:alt="${rp.spec.title}"
+                loading="lazy"
+                decoding="async"
+                class="related-card-img"
+              />
+              <span
+                th:if="${#strings.isEmpty(rp.spec.cover)}"
+                class="related-card-placeholder"
+                aria-hidden="true"
+              >
+                <span class="icon-[material-symbols--article-outline-rounded] text-3xl text-(--primary)"></span>
+              </span>
             </span>
-            <span
-              class="related-card-date"
-              th:text="${#dates.format(rp.spec.publishTime, 'yyyy-MM-dd')}"
-            >
-              2026-01-01
+            <span class="related-card-body">
+              <span class="related-card-title" th:text="${rp.spec.title}">
+                文章标题
+              </span>
+              <span class="related-card-meta">
+                <span
+                  class="related-card-date"
+                  th:text="${#dates.format(rp.spec.publishTime, 'yyyy-MM-dd')}"
+                >
+                  2026-01-01
+                </span>
+                <span
+                  class="related-card-arrow icon-[material-symbols--arrow-forward-rounded]"
+                  aria-hidden="true"
+                ></span>
+              </span>
             </span>
-          </span>
-        </a>
-        <!-- 同分类（ListedPostVo，字段同上） -->
-        <a
-          th:each="rp, rpStat : ${relCatRaw}"
-          th:if="${rpStat.index < relBoundC and rp.status.permalink != relCurPermalink and (relSeriesLinks == null or not #lists.contains(relSeriesLinks, rp.status.permalink)) and (relTagLinks == null or not #lists.contains(relTagLinks, rp.status.permalink))}"
-          class="related-card"
-          th:href="@{${rp.status.permalink}}"
-        >
-          <span class="related-card-cover" th:with={imageSuffixThWith("400")}>
-            <img
-              th:if="${not #strings.isEmpty(rp.spec.cover)}"
-              th:src="|${rp.spec.cover}${suffix}|"
-              th:alt="${rp.spec.title}"
-              loading="lazy"
-              decoding="async"
-              class="related-card-img"
-            />
-            <span
-              th:if="${#strings.isEmpty(rp.spec.cover)}"
-              class="related-card-placeholder"
-              aria-hidden="true"
-            >
-              <span class="icon-[material-symbols--article-outline-rounded] text-3xl text-(--primary)"></span>
-            </span>
-          </span>
-          <span class="related-card-body">
-            <span class="related-card-title" th:text="${rp.spec.title}">
-              文章标题
-            </span>
-            <span
-              class="related-card-date"
-              th:text="${#dates.format(rp.spec.publishTime, 'yyyy-MM-dd')}"
-            >
-              2026-01-01
-            </span>
-          </span>
-        </a>
-      </div>
+          </a>
+        </div>
+      </section>
+    </div>
 
-      <style is:global>
-        /* ── 相关推荐（post 页文末，批次1 ②）── */
-        .related-posts-grid {
-          display: grid;
-          grid-template-columns: minmax(0, 1fr);
-          gap: 0.75rem;
-        }
-        @media (min-width: 768px) {
-          .related-posts-grid {
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-          }
-        }
-        .related-card {
-          display: flex;
-          flex-direction: column;
-          overflow: hidden;
-          border-radius: 0.75rem;
-          background: var(--btn-regular-bg);
-          border: 1px solid var(--line-color);
-          color: var(--btn-content);
-          text-decoration: none;
-          transition:
-            border-color 0.2s ease,
-            transform 0.2s ease;
-        }
-        .related-card:hover {
-          border-color: color-mix(in srgb, var(--primary) 40%, transparent);
-        }
-        .related-card:active {
-          transform: scale(0.99);
-        }
-        .related-card-cover {
-          position: relative;
-          display: block;
-          aspect-ratio: 16 / 9;
-          overflow: hidden;
-          background: color-mix(in srgb, var(--primary) 8%, transparent);
-        }
-        .related-card-img {
-          display: block;
-          width: 100%;
-          height: 100%;
-          object-fit: cover;
-        }
-        .related-card-placeholder {
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          width: 100%;
-          height: 100%;
-        }
-        .related-card-body {
-          display: flex;
-          flex-direction: column;
-          gap: 0.35rem;
-          padding: 0.75rem 0.9rem 0.9rem;
-        }
-        .related-card-title {
-          display: -webkit-box;
-          -webkit-box-orient: vertical;
-          -webkit-line-clamp: 2;
-          line-clamp: 2;
-          overflow: hidden;
-          font-size: 0.92rem;
-          font-weight: 600;
-          line-height: 1.45;
-        }
-        .related-card:hover .related-card-title {
-          color: var(--primary);
-        }
-        .related-card-date {
-          font-size: 0.78rem;
-          font-variant-numeric: tabular-nums;
-          color: color-mix(in oklab, var(--deep-text) 72%, transparent);
-        }
-        /* 移动端改纯文字紧凑列表（2026-11-15 批次 #2，哥哥拍板不显示图片）：
-           隐藏封面区，卡片变单行——标题单行省略、日期靠右，3 篇总高从三张
-           16/9 大卡压到三行；桌面（≥768px 三列带图卡）不受影响。 */
-        @media (max-width: 767.98px) {
-          .related-card {
-            flex-direction: row;
-          }
-          .related-card-cover {
-            display: none;
-          }
-          .related-card-body {
-            flex: 1;
-            min-width: 0;
-            flex-direction: row;
-            align-items: baseline;
-            gap: 0.6rem;
-            padding: 0.7rem 0.9rem;
-          }
-          .related-card-title {
-            display: block;
-            flex: 1;
-            min-width: 0;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-          }
-          .related-card-date {
-            flex-shrink: 0;
-          }
-        }
-      </style>
-    </section>
+    <nav
+      class="post-nav"
+      th:with="postCursor = ${postFinder.cursor(post.metadata.name)}"
+      aria-label="Post navigation"
+    >
+      <a
+        th:if="${postCursor.hasPrevious()}"
+        class="post-nav-card post-nav-card--prev"
+        th:href="@{${postCursor.previous.status.permalink}}"
+        th:title="${postCursor.previous.spec.title}"
+      >
+        <span class="post-nav-icon" aria-hidden="true">
+          <span class="icon-[material-symbols--arrow-back-rounded]"></span>
+        </span>
+        <span class="post-nav-text">
+          <span class="post-nav-label" th:text="#{post.prevPost}">
+            上一篇
+          </span>
+          <span
+            class="post-nav-title"
+            th:text="${postCursor.previous.spec.title}"
+          ></span>
+        </span>
+      </a>
+      <div
+        th:unless="${postCursor.hasPrevious()}"
+        class="post-nav-card post-nav-card--prev is-empty"
+      >
+        <span class="post-nav-icon" aria-hidden="true">
+          <span class="icon-[material-symbols--arrow-back-rounded]"></span>
+        </span>
+        <span class="post-nav-text">
+          <span class="post-nav-label" th:text="#{post.prevPost}">
+            上一篇
+          </span>
+          <span class="post-nav-title" th:text="#{common.noOlderPost}">
+            没有更早的文章
+          </span>
+        </span>
+      </div>
+      <a
+        th:if="${postCursor.hasNext()}"
+        class="post-nav-card post-nav-card--next"
+        th:href="@{${postCursor.next.status.permalink}}"
+        th:title="${postCursor.next.spec.title}"
+      >
+        <span class="post-nav-icon" aria-hidden="true">
+          <span class="icon-[material-symbols--arrow-forward-rounded]"></span>
+        </span>
+        <span class="post-nav-text">
+          <span class="post-nav-label" th:text="#{post.nextPost}">
+            下一篇
+          </span>
+          <span
+            class="post-nav-title"
+            th:text="${postCursor.next.spec.title}"
+          ></span>
+        </span>
+      </a>
+      <div
+        th:unless="${postCursor.hasNext()}"
+        class="post-nav-card post-nav-card--next is-empty"
+      >
+        <span class="post-nav-icon" aria-hidden="true">
+          <span class="icon-[material-symbols--arrow-forward-rounded]"></span>
+        </span>
+        <span class="post-nav-text">
+          <span class="post-nav-label" th:text="#{post.nextPost}">
+            下一篇
+          </span>
+          <span class="post-nav-title" th:text="#{common.noNewerPost}">
+            没有更新的文章
+          </span>
+        </span>
+      </div>
+    </nav>
   </div>
 
-  <nav
-    class="mb-4 flex w-full flex-col justify-between gap-4 overflow-hidden md:flex-row"
-    th:with="postCursor = ${postFinder.cursor(post.metadata.name)}"
-    aria-label="Post navigation"
-  >
-    <a
-      th:if="${postCursor.hasPrevious()}"
-      class="w-full overflow-hidden font-bold active:scale-95"
-      th:href="@{${postCursor.previous.status.permalink}}"
-      th:title="${postCursor.previous.spec.title}"
-    >
-      <div class="btn-card flex h-15 w-full max-w-full justify-start! gap-4 rounded-2xl px-4">
-        <span class="icon-[material-symbols--chevron-left-rounded] text-2xl! font-black text-(--primary)"></span>
-        <span
-          class="max-w-[calc(100%-3rem)] overflow-hidden overflow-ellipsis whitespace-nowrap text-black/75 transition dark:text-white/75"
-          th:text="${postCursor.previous.spec.title}"
-        ></span>
-      </div>
-    </a>
-    <div
-      th:unless="${postCursor.hasPrevious()}"
-      class="btn-card h-15 w-full rounded-2xl px-4 text-30"
-    >
-      <span th:text="#{common.noOlderPost}">没有更早的文章</span>
-    </div>
-    <a
-      th:if="${postCursor.hasNext()}"
-      class="w-full overflow-hidden font-bold active:scale-95"
-      th:href="@{${postCursor.next.status.permalink}}"
-      th:title="${postCursor.next.spec.title}"
-    >
-      <div class="btn-card flex h-15 w-full max-w-full justify-end! gap-4 rounded-2xl px-4">
-        <span
-          class="max-w-[calc(100%-3rem)] overflow-hidden overflow-ellipsis whitespace-nowrap text-black/75 transition dark:text-white/75"
-          th:text="${postCursor.next.spec.title}"
-        ></span>
-        <span class="icon-[material-symbols--chevron-right-rounded] text-2xl! font-black text-(--primary)"></span>
-      </div>
-    </a>
-    <div
-      th:unless="${postCursor.hasNext()}"
-      class="btn-card h-15 w-full rounded-2xl px-4 text-30"
-    >
-      <span th:text="#{common.noNewerPost}">没有更新的文章</span>
-    </div>
-  </nav>
+  <style is:global>
+    /* ── 文章页文末：相关推荐 + 上下篇（同一卡片区块，与正文栏同宽同内距）── */
+    .post-related + .post-nav {
+      margin-top: 1.35rem;
+      padding-top: 1.35rem;
+      border-top: 1px solid var(--line-divider);
+    }
+
+    .related-posts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+      gap: 0.7rem;
+    }
+    .related-card {
+      position: relative;
+      display: flex;
+      align-items: stretch;
+      gap: 0.65rem;
+      min-height: 4.75rem;
+      padding: 0.5rem;
+      border-radius: 0.85rem;
+      border: 1px solid var(--line-color);
+      background: color-mix(in oklab, var(--primary) 3.5%, var(--card-bg));
+      color: var(--deep-text);
+      text-decoration: none;
+      transition:
+        transform 0.22s ease,
+        border-color 0.22s ease,
+        background-color 0.22s ease,
+        box-shadow 0.22s ease;
+    }
+    .related-card:hover {
+      transform: translateY(-2px);
+      border-color: color-mix(in srgb, var(--primary) 38%, transparent);
+      background: color-mix(in oklab, var(--primary) 6%, var(--card-bg));
+      box-shadow:
+        0 10px 22px -14px color-mix(in srgb, var(--primary) 45%, transparent),
+        0 2px 6px rgb(0 0 0 / 0.04);
+    }
+    :root.dark .related-card:hover {
+      box-shadow:
+        0 10px 24px -14px rgb(0 0 0 / 0.65),
+        0 2px 6px rgb(0 0 0 / 0.3);
+    }
+    .related-card:active {
+      transform: translateY(0) scale(0.985);
+    }
+    .related-card:focus-visible,
+    .post-nav-card:focus-visible {
+      outline: 2px solid var(--focus-ring);
+      outline-offset: 2px;
+    }
+    .related-card-cover {
+      position: relative;
+      flex: 0 0 4.5rem;
+      width: 4.5rem;
+      min-height: 3.25rem;
+      overflow: hidden;
+      border-radius: 0.6rem;
+      background: color-mix(in oklab, var(--primary) 9%, var(--card-bg));
+    }
+    .related-card-img {
+      position: absolute;
+      inset: 0;
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s cubic-bezier(0.22, 0.61, 0.36, 1);
+    }
+    .related-card:hover .related-card-img {
+      transform: scale(1.06);
+    }
+    .related-card-placeholder {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .related-card-placeholder > span {
+      font-size: 1.5rem;
+      transition: transform 0.3s ease;
+    }
+    .related-card:hover .related-card-placeholder > span {
+      transform: scale(1.08);
+    }
+    .related-card-body {
+      display: flex;
+      flex: 1;
+      min-width: 0;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.35rem;
+      padding: 0.1rem 0;
+    }
+    .related-card-title {
+      display: -webkit-box;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 2;
+      line-clamp: 2;
+      overflow: hidden;
+      font-size: 0.92rem;
+      font-weight: 600;
+      line-height: 1.45;
+      color: var(--deep-text);
+      transition: color 0.2s ease;
+    }
+    .related-card:hover .related-card-title {
+      color: var(--primary);
+    }
+    .related-card-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+    .related-card-date {
+      font-size: max(0.75rem, 11px);
+      font-variant-numeric: tabular-nums;
+      color: color-mix(in oklab, var(--deep-text) 72%, transparent);
+    }
+    .related-card-arrow {
+      flex-shrink: 0;
+      font-size: 1rem;
+      color: color-mix(in oklab, var(--deep-text) 55%, transparent);
+      transition:
+        transform 0.22s ease,
+        color 0.22s ease;
+    }
+    .related-card:hover .related-card-arrow {
+      color: var(--primary);
+      transform: translateX(2px);
+    }
+    @media (max-width: 767.98px) {
+      .related-card {
+        gap: 0.6rem;
+        padding: 0.45rem;
+      }
+      .related-card-cover {
+        flex-basis: 3.9rem;
+        width: 3.9rem;
+      }
+    }
+
+    /* 上下篇：左右两张方向卡（移动端上下堆叠） */
+    .post-nav {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.7rem;
+    }
+    .post-nav-card {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      min-height: 4.75rem;
+      padding: 0.8rem 0.9rem;
+      border-radius: 0.9rem;
+      border: 1px solid var(--line-color);
+      background: color-mix(in oklab, var(--primary) 3.5%, var(--card-bg));
+      color: var(--deep-text);
+      text-decoration: none;
+      transition:
+        transform 0.22s ease,
+        border-color 0.22s ease,
+        background-color 0.22s ease,
+        box-shadow 0.22s ease;
+    }
+    .post-nav-card:not(.is-empty):hover {
+      transform: translateY(-2px);
+      border-color: color-mix(in srgb, var(--primary) 38%, transparent);
+      background: color-mix(in oklab, var(--primary) 6%, var(--card-bg));
+      box-shadow:
+        0 10px 22px -14px color-mix(in srgb, var(--primary) 45%, transparent),
+        0 2px 6px rgb(0 0 0 / 0.04);
+    }
+    :root.dark .post-nav-card:not(.is-empty):hover {
+      box-shadow:
+        0 10px 24px -14px rgb(0 0 0 / 0.65),
+        0 2px 6px rgb(0 0 0 / 0.3);
+    }
+    .post-nav-card:not(.is-empty):active {
+      transform: translateY(0) scale(0.985);
+    }
+    .post-nav-card--next {
+      flex-direction: row-reverse;
+    }
+    .post-nav-icon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      width: 2.5rem;
+      height: 2.5rem;
+      border-radius: 9999px;
+      background: var(--btn-regular-bg);
+      color: var(--primary);
+      font-size: 1.2rem;
+      transition:
+        background-color 0.22s ease,
+        color 0.22s ease,
+        transform 0.22s ease;
+    }
+    .post-nav-card:not(.is-empty):hover .post-nav-icon {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .post-nav-card--prev:not(.is-empty):hover .post-nav-icon {
+      transform: translateX(-3px);
+    }
+    .post-nav-card--next:not(.is-empty):hover .post-nav-icon {
+      transform: translateX(3px);
+    }
+    .post-nav-text {
+      display: flex;
+      flex: 1;
+      min-width: 0;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.2rem;
+    }
+    .post-nav-card--next .post-nav-text {
+      align-items: flex-end;
+      text-align: right;
+    }
+    .post-nav-label {
+      font-size: max(0.72rem, 11px);
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      line-height: 1.3;
+      color: var(--primary);
+    }
+    .post-nav-title {
+      display: -webkit-box;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 2;
+      line-clamp: 2;
+      overflow: hidden;
+      font-size: 0.95rem;
+      font-weight: 600;
+      line-height: 1.45;
+      color: var(--deep-text);
+      transition: color 0.2s ease;
+    }
+    .post-nav-card:not(.is-empty):hover .post-nav-title {
+      color: var(--primary);
+    }
+    .post-nav-card.is-empty {
+      border-style: dashed;
+      background: transparent;
+    }
+    .post-nav-card.is-empty .post-nav-icon {
+      background: transparent;
+      border: 1px dashed var(--line-color);
+      color: color-mix(in oklab, var(--deep-text) 55%, transparent);
+    }
+    .post-nav-card.is-empty .post-nav-label,
+    .post-nav-card.is-empty .post-nav-title {
+      color: color-mix(in oklab, var(--deep-text) 72%, transparent);
+    }
+    .post-nav-card.is-empty .post-nav-title {
+      font-weight: 500;
+    }
+    @media (max-width: 767.98px) {
+      .post-related + .post-nav {
+        margin-top: 1.1rem;
+        padding-top: 1.1rem;
+      }
+      .post-nav {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0.6rem;
+      }
+      .post-nav-card {
+        min-height: 4.5rem;
+        padding: 0.7rem 0.8rem;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .related-card,
+      .related-card-img,
+      .related-card-title,
+      .related-card-arrow,
+      .related-card-placeholder > span,
+      .post-nav-card,
+      .post-nav-icon,
+      .post-nav-title {
+        transition: none;
+      }
+      .related-card:hover,
+      .related-card:active,
+      .post-nav-card:not(.is-empty):hover,
+      .post-nav-card:not(.is-empty):active,
+      .related-card:hover .related-card-img,
+      .related-card:hover .related-card-placeholder > span,
+      .related-card:hover .related-card-arrow,
+      .post-nav-card--prev:not(.is-empty):hover .post-nav-icon,
+      .post-nav-card--next:not(.is-empty):hover .post-nav-icon {
+        transform: none;
+      }
+    }
+  </style>
 
   <div
     class="card-base relative z-10 w-full px-6 pb-4 pt-6 md:px-9"
