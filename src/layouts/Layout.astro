@@ -11,6 +11,7 @@ import {
 } from "../utils/speed-style";
 import { bannerModeThWith } from "../utils/image-suffix";
 import ReloadRestore from "../components/misc/ReloadRestore.astro";
+import { assetVersion } from "../utils/asset-version";
 import {
   AUTO_MODE,
   BANNER_EXTEND_ROUNDING,
@@ -342,9 +343,9 @@ const themeSettingScript = `<script type="application/json" id="theme-config" da
     <meta
       name="description"
       th:content={description}
-      th:if={descriptionShowIfExpr
-        ? "${" + descriptionShowIfExpr + "}"
-        : undefined}
+      th:if={
+        descriptionShowIfExpr ? "${" + descriptionShowIfExpr + "}" : undefined
+      }
     />
     <!-- 注意：不在此输出 og:url / canonical。Halo 模板上下文不暴露请求对象
          （#httpServletRequest 恒为 null，会导致空属性）；文章页 canonical 由
@@ -364,15 +365,13 @@ const themeSettingScript = `<script type="application/json" id="theme-config" da
     <!-- SEO：og:description 与 twitter 卡片——文章页由 post.astro 在 head 插槽
          自行输出 og:description（避免重复），此处只补非文章页；各页 description
          均由页面传入（见 src/pages/* 的 description prop），空串时不输出 -->
-    {
-      !setOGTypeArticle && description && (
-        <meta
-          property="og:description"
-          th:content={description}
-          th:if="${theme.config?.misc?.seo?.enable_metadata != false}"
-        />
-      )
-    }
+    {!setOGTypeArticle && description && (
+      <meta
+        property="og:description"
+        th:content={description}
+        th:if="${theme.config?.misc?.seo?.enable_metadata != false}"
+      />
+    )}
     <meta
       name="twitter:card"
       content="summary_large_image"
@@ -383,15 +382,13 @@ const themeSettingScript = `<script type="application/json" id="theme-config" da
       th:content={title}
       th:if="${theme.config?.misc?.seo?.enable_metadata != false}"
     />
-    {
-      description && (
-        <meta
-          name="twitter:description"
-          th:content={description}
-          th:if="${theme.config?.misc?.seo?.enable_metadata != false}"
-        />
-      )
-    }
+    {description && (
+      <meta
+        name="twitter:description"
+        th:content={description}
+        th:if="${theme.config?.misc?.seo?.enable_metadata != false}"
+      />
+    )}
     <!-- SEO：og:image 兜底——非文章页（post == null）用侧边栏头像，保证首页等
          分享有预览图；文章页由 post.astro 输出封面，避免重复 -->
     <meta
@@ -969,23 +966,20 @@ const themeSettingScript = `<script type="application/json" id="theme-config" da
     data-overlayscrollbars-initialize
   >
     <ConfigCarrier />
-    {
-      /* Swup 换页播报区（route-change announcement）。
+    {/* Swup 换页播报区（route-change announcement）。
         @swup/a11y-plugin 启动时会先找页面里已存在的 #swup-announcer，找到就直接复用、
         不再自建（其 getRegion() → createRegion()），所以在这里预置可以拿回两件事：
         ① aria-live="polite" —— 插件自建的是 assertive，会打断读屏正在念的内容；
         ② sr-only 视觉隐藏 —— 与插件内联样式等价，但不必等 JS 才存在。
         播报文案由 astro.config.mjs 的 accessibility.announcements 提供（插件默认是英文
         "Navigated to: {title}"）。
-        ⚠️ 必须留在 Swup 容器之外：换页不替换本节点，播报区才能常驻复用。 */
-    }
+        ⚠️ 必须留在 Swup 容器之外：换页不替换本节点，播报区才能常驻复用。 */}
     <p
       id="swup-announcer"
       class="sr-only"
       aria-live="polite"
       aria-atomic="true"
-    >
-    </p>
+    ></p>
     <!-- 访客样式覆盖启动脚本：紧跟 ConfigCarrier（body 首元素），在可见内容
          解析前应用 body class 与壁纸变量，无 FOUC。抽成共享组件供
          layouts/Layout.astro（主题页外壳）与 pages/layout.astro（插件页外壳）复用，
@@ -1332,6 +1326,13 @@ const themeSettingScript = `<script type="application/json" id="theme-config" da
     <script>
       import "../scripts/app";
     </script>
+    <!-- 全站图片微光占位状态脚本（经典脚本，源码 src/scripts/assets/image-loading.ts；
+         插件页外壳 src/pages/layout.astro 必须同步加载同款） -->
+    <script
+      src={`${import.meta.env.BASE_URL.replace(/\/+$/, "")}/assets/image-loading.js?v=${assetVersion("assets/image-loading.js")}`}
+      defer
+      is:inline
+    ></script>
     <!-- 全屏沉浸（hero）布局：滚动模糊斜坡 + 首页标题淡出（脚本内部按
          data-banner-display / data-fullscreen-layout 自门控，无条件加载） -->
     <FullscreenHeroEffect />

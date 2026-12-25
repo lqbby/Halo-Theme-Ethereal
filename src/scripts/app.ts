@@ -18,6 +18,7 @@ import "../styles/external-link-modal.css";
 import "../styles/link-apply-modal.css";
 import "../styles/profile-status.css";
 import "../styles/user-panel.css";
+import "../styles/image-loading.css";
 
 // ── 第三方 ──
 import "overlayscrollbars/styles/overlayscrollbars.css";

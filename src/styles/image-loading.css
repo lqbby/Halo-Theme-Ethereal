@@ -1,0 +1,97 @@
+/* 全站图片主色微光占位：占位画在 img 自身背景图上，图片解码后自然遮盖；加载完成由
+   image-loading.js 加 .img-loaded 移除。排除图标 / 页脚 / 灯箱 / 二维码等。
+   菜单栏的网站 Logo 与账户面板头像参与占位，自定义菜单图标由下方规则排除。
+
+   🔴 整文件包进 @layer components：本仓库 components.css / hero-wallpaper.css 同样
+   在该层内；无分层规则恒胜于分层声明（与特异度无关），会压过组件层对图片背景 /
+   动画的既有声明。放同层后按常规特异度竞争（hero 头像等自带底色的图已显式排除）。 */
+@layer components {
+  :root {
+    --img-placeholder-animation: img-placeholder-shimmer 1.7s ease-in-out
+      infinite;
+  }
+
+  img:where(
+    :not(
+      [src^="data:"],
+      [src$=".svg"],
+      [src*=".svg?"],
+      [class*="icon"],
+      .music-cover,
+      .item-cover
+    )
+  ) {
+    background-image:
+      linear-gradient(
+        100deg,
+        transparent 15%,
+        color-mix(in oklab, var(--primary) 32%, transparent) 50%,
+        transparent 85%
+      ),
+      linear-gradient(
+        color-mix(in oklab, var(--primary) 10%, var(--btn-regular-bg)),
+        color-mix(in oklab, var(--primary) 10%, var(--btn-regular-bg))
+      );
+    background-size:
+      220% 100%,
+      100% 100%;
+    background-repeat: no-repeat, no-repeat;
+    background-position:
+      160% 0,
+      0 0;
+    animation: var(--img-placeholder-animation);
+  }
+
+  /* 只清理占位写入的属性，保留图片自身的背景色兜底 */
+  img.img-loaded {
+    background-image: none;
+    animation: none;
+  }
+
+  /* 不适用占位的图片：
+     · 图标 / 页脚备案徽章 / 二维码 / 灯箱 / 表情 / 外链提示头像等（随上游排除名单）
+     · 本地 hero：AI 娘角色与贴纸为透明底 WebP，头像自带白底边框（避免出现色块）
+     · 本地头像 / 统计页透明插画 / 验证码等自带底色或透明底的图
+     · 导航双档（classic / floating_pill）：只按菜单图标类排除，站点 Logo
+       （.navbar-logo）两档都保留占位，不用 #navbar-card img 这类宽泛选择器。 */
+  footer img,
+  .nav-menu-icon img,
+  .navbar-icon img,
+  .reward-qr-box img,
+  .ext-avatar img,
+  .hbf-logo,
+  img.tk-owo-emotion,
+  .OwO-items-image img,
+  .pswp__img,
+  .chars img,
+  .home-wallpaper-card__avatar,
+  .home-wallpaper-card__avatar-sticker,
+  .home-wallpaper-sticker img,
+  .about-avatar__image,
+  .friends-avatar,
+  .link-apply-captcha-img,
+  #statistics-dashboard .stats-deployment__art img,
+  #statistics-dashboard .stats-activity__art img {
+    background-image: none;
+    animation: none;
+  }
+
+  @keyframes img-placeholder-shimmer {
+    from {
+      background-position:
+        160% 0,
+        0 0;
+    }
+    to {
+      background-position:
+        -60% 0,
+        0 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :root {
+      --img-placeholder-animation: none;
+    }
+  }
+}

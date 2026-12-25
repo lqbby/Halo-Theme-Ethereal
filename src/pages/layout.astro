@@ -39,8 +39,9 @@ import "../styles/markdown.css";
 import "../styles/transition.css";
 import "../styles/speed.css";
 import "../styles/scrollbar.css";
-// 插件页也渲染导航栏（含账户面板），面板样式必须一起引入
+// 插件页也渲染导航栏（含账户面板），面板与图片占位样式必须一起引入
 import "../styles/user-panel.css";
+import "../styles/image-loading.css";
 import ReloadRestore from "../components/misc/ReloadRestore.astro";
 import { assetVersion } from "../utils/asset-version";
 
@@ -293,9 +294,7 @@ const contentSlot = `<th:block th:replace="\${content}" />`;
 
     <!-- 插件页正文 -->
     <div id="main-panel-wrapper" class="relative z-30">
-      <div
-        class="relative mx-auto w-full max-w-(--page-width) px-4 py-6 md:px-4"
-      >
+      <div class="relative mx-auto w-full max-w-(--page-width) px-4 py-6 md:px-4">
         <main id="main-grid" class="min-w-0">
           <div id="content-wrapper" class="onload-animation">
             <Fragment set:html={contentSlot} />
@@ -308,25 +307,33 @@ const contentSlot = `<th:block th:replace="\${content}" />`;
       <Footer />
     </div>
 
-    {
-      /* 页脚友链随机渲染（源码 src/scripts/assets/footer-friends.ts）。
+    {/* 页脚友链随机渲染（源码 src/scripts/assets/footer-friends.ts）。
          🔴🔴 插件页外壳**也必须挂**：本外壳同样渲染 <Footer />（上面的友链块），
          但**不走** MainGridLayout ⇒ 漏了这里，插件页（如 /bangumis、/schedule-calendar）
          页脚的友链会永远是空的（「两个外壳」老坑，对照 ConfigCarrier）。
          门控条件必须与 MainGridLayout / FooterFriendLinks 的 <nav> th:if 完全一致。
-         ⚠️ 插件页不加载 Swup，所以本脚本在这里只在 DOMContentLoaded 跑一次，无需幂等顾虑。 */
-    }
+         ⚠️ 插件页不加载 Swup，所以本脚本在这里只在 DOMContentLoaded 跑一次，无需幂等顾虑。 */}
     <script
       th:if="${pluginFinder.available('PluginLinks') && pluginFinder.available('ethereal-companion') && theme.config?.footer?.friendLinks?.enable_friend_links == true}"
       src={`${import.meta.env.BASE_URL.replace(/\/+$/, "")}/assets/footer-friends.js?v=${assetVersion("assets/footer-friends.js")}`}
-      defer></script>
+      defer
+    ></script>
 
     <!-- 樱花特效：插件页外壳不走 MainGridLayout，必须在此再挂一次（「两个外壳」约定，
          门控条件与 MainGridLayout 保持完全一致） -->
     <script
       th:if="${theme.config?.style?.styleSwitches?.sakura == true or theme.config?.layout?.mobileMenu?.visitorStyle?.enable != false}"
       src={`${import.meta.env.BASE_URL.replace(/\/+$/, "")}/assets/sakura.js?v=${assetVersion("assets/sakura.js")}-${assetVersion("assets/sakura-worker.js")}-${assetVersion("assets/images/effects/sakura.png")}`}
-      defer></script>
+      defer
+    ></script>
+
+    <!-- 全站图片微光占位状态脚本（经典脚本，源码 src/scripts/assets/image-loading.ts；
+         与 src/layouts/Layout.astro 同款，插件页也要生效） -->
+    <script
+      src={`${import.meta.env.BASE_URL.replace(/\/+$/, "")}/assets/image-loading.js?v=${assetVersion("assets/image-loading.js")}`}
+      defer
+      is:inline
+    ></script>
 
     <!-- Halo 核心页脚注入（备案/统计等）；halo: 前缀元素无法直接写 JSX，按
          halo:comment 惯例用字符串注入，避免 Astro 把 <halo:footer /> 改写为 <halo :footer> -->

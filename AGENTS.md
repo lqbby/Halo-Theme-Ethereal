@@ -137,6 +137,11 @@ Halo 应用市场的 Markdown 渲染器不支持 `<picture>`（GitHub 深浅色�
 
 **面板文案 i18n**：`display.*` 键需同时维护 `i18n/*.properties` 与 `Layout.astro` 的 `i18nInlineScript` 两处，缺一会回退到组件内的中文兜底。
 
+## 图片加载占位（image-loading）
+
+- 样式 `src/styles/image-loading.css`（整文件包在 `@layer components`，与 `components.css` / `hero-wallpaper.css` 同层，避免无分层规则压过组件层对图片背景/动画的既有声明）；状态脚本 `src/scripts/assets/image-loading.ts`（经典脚本产物 `image-loading.js`）。样式需同时引入 `src/scripts/app.ts` 与 `src/pages/layout.astro`，脚本需同时输出在 `src/layouts/Layout.astro` 与 `src/pages/layout.astro`，否则插件页不生效。
+- 占位画在 `img` 自身背景，加载完成/失败加 `.img-loaded` 移除；捕获阶段监听覆盖动态插入图，Swup `content:replace` 后重扫。透明底 / 自带底色 / 图标 / 页脚 / 二维码 / 灯箱 / 表情等不适用占位的图片必须列入 CSS 排除名单（本地 hero 角色贴纸、hero 头像、关于页/朋友圈头像、统计页透明插画、验证码等已排除）。导航 classic / floating_pill 两档只按 `.nav-menu-icon img` / `.navbar-icon img` 排除菜单图标，站点 Logo（`.navbar-logo`）两档都保留占位。
+
 ## 提交规范
 
 提交信息格式：`<type>: <中文描述> (#N)`，`type` 参考 `feat`（新功能）/ `fix`（修复）/ `chore`（构建、版本等），issue 编号写在括号里，多个用空格分隔（如 `(#17 #19)`）。复杂改动在提交信息正文用 `-` 逐项列出。
