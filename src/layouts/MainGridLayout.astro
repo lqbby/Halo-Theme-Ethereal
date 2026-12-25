@@ -58,12 +58,22 @@ const {
       display: none !important;
     }
 
-    /* 移动端所有卡片统一左右内缩，与 hero 卡同宽（hero 宽 = min(100vw − 2rem, 360px)）：
-       390 视口左右各 15px、320 视口各 14px；#main-grid 原为 px-0 导致卡片贴边。
-       也顺带把 featured is-mid 叠层的 +5px 位移收进视口，消除横向滚动。 */
+    /* 移动端所有卡片统一左右内缩固定 1rem（移动端根字号 14px ⇒ 左右各 14px，
+       落在 12-16px 合理边距内），与 hero 卡同宽（hero 宽 = 100vw − 2rem）。
+       ⚠️ 不要按 360px 反推 padding（旧值 max(1rem, calc((100vw - 360px) / 2))）：
+       那会把内容栏锁死在 360px 居中，390 以上（393/430 等真机宽度）左右空白随
+       视口变宽而越来越大（430 时每侧 35px），卡片被压窄居中。
+       #main-grid 原为 px-0 导致卡片贴边，这里顺带把 featured is-mid 叠层的
+       +5px 位移收进视口，消除横向滚动。 */
     #main-grid,
     #home-moments-wrap {
-      padding-inline: max(1rem, calc((100vw - 360px) / 2)) !important;
+      padding-inline: 1rem !important;
+    }
+
+    /* 底部为手机端悬浮按钮 dock 留出等高空间（dock 约 4.5rem 高），让页脚与
+       正文末尾能滚到 dock 上方；safe-area 给 iPhone 底部手势条让位。 */
+    #main-grid {
+      padding-bottom: calc(4.5rem + env(safe-area-inset-bottom, 0px));
     }
   }
 
@@ -181,6 +191,52 @@ const {
 
     .banner-mobile-enabled #banner-mobile {
       display: block;
+    }
+
+    /* 移动端横幅裁切：非首页只露出 35svh 可见带，但 #banner 媒体盒仍是首页高度
+       65svh（--banner-height-home），object-fit:cover 会按 65svh 高度缩放图片
+       ⇒ 横图被放大约 2 倍、左右各裁掉近一半；再叠加 --bannerOffset 位移后，
+       可见带只剩图片中间一小块。把媒体本身钉到可见带：top 抵消 wrapper 的
+       -extend 与 #banner 的 --bannerOffset（两者相加恰好让媒体顶边落在视口顶），
+       高度改用 --banner-height，让 cover 按 35svh 可见带比例计算裁切。首页保持
+       65svh 全幅（img 高 100%）。首页↔其他页换页时 top/height 与 wrapper/banner
+       的 translate 同速过渡（同 --dur-banner、同缓动），媒体顶边始终贴视口顶。 */
+    html[data-banner-display="banner"] #banner img,
+    html[data-banner-display="banner"] #banner video,
+    html[data-banner-display="banner"] #banner-mobile img,
+    html[data-banner-display="banner"] #banner-mobile video {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      html[data-banner-display="banner"] #banner img,
+      html[data-banner-display="banner"] #banner video,
+      html[data-banner-display="banner"] #banner-mobile img,
+      html[data-banner-display="banner"] #banner-mobile video {
+        transition:
+          top var(--dur-banner, 700ms)
+            var(
+              --default-transition-timing-function,
+              cubic-bezier(0.4, 0, 0.2, 1)
+            ),
+          height var(--dur-banner, 700ms)
+            var(
+              --default-transition-timing-function,
+              cubic-bezier(0.4, 0, 0.2, 1)
+            ),
+          opacity var(--dur-banner-transition, 700ms) ease,
+          transform var(--dur-banner-transition, 700ms) ease;
+      }
+    }
+    html[data-banner-display="banner"] body:not(.is-home) #banner img,
+    html[data-banner-display="banner"] body:not(.is-home) #banner video,
+    html[data-banner-display="banner"] body:not(.is-home) #banner-mobile img,
+    html[data-banner-display="banner"] body:not(.is-home) #banner-mobile video {
+      top: calc(var(--banner-height-extend) - var(--bannerOffset));
+      height: var(--banner-height);
     }
   }
 

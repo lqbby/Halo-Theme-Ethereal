@@ -95,8 +95,10 @@
       <span
         class="pill-count"
         th:with="totalPosts = ${postFinder.list({page: 1, size: 1}).total}"
-        th:text="${totalPosts}">0</span
+        th:text="${totalPosts}"
       >
+        0
+      </span>
     </a>
 
     <div class="category-divider shrink-0" aria-hidden="true"></div>
@@ -110,7 +112,9 @@
           data-no-swup
         >
           <span th:text="${category.spec.displayName}">Category</span>
-          <span class="pill-count" th:text="${category.postCount ?: 0}">0</span>
+          <span class="pill-count" th:text="${category.postCount ?: 0}">
+            0
+          </span>
         </a>
       </div>
     </div>
@@ -124,8 +128,7 @@
       data-no-swup
     >
       <span th:text="#{common.more}">更多</span>
-      <span class="icon-[material-symbols--chevron-right-rounded] text-sm"
-      ></span>
+      <span class="icon-[material-symbols--chevron-right-rounded] text-sm"></span>
     </a>
   </div>
 </div>
@@ -440,18 +443,32 @@
       box-shadow: none;
     }
 
-    .category-scroll.can-scroll-left,
-    .category-scroll.can-scroll-right,
-    .category-scroll.can-scroll-left.can-scroll-right {
-      /* 上面渐隐遮罩是带 -webkit- 前缀定义的，复位必须两条都写，
-         否则 Safari 里遮罩摘不掉 */
-      -webkit-mask-image: none;
-      mask-image: none;
-    }
+    /* ⚠️ 不再在移动端复位 .can-scroll-left/right 的渐隐遮罩：手机分类栏宽度
+       有限，分类多时滚动区必然在胶囊中间截断；去掉遮罩后是生硬的「半截胶囊」
+       切口（看起来像分类条被截断），保留渐隐才能看出右侧还可横滑。 */
 
     .category-pill:hover {
       transform: none;
       box-shadow: none;
+    }
+  }
+
+  /* 手机端分类栏紧凑化：胶囊左右内距 px-4 → 0.75rem、间距 gap-2 → 0.375rem，
+     给可横滑的分类区多让出约 30px，360/390 宽度下尽量完整露出分类胶囊。 */
+  @media (max-width: 767.98px) {
+    .category-bar .category-scroll {
+      /* 占满「首页 / 归档 / 更多」之外的剩余宽度：flex:1 1 0 让它既吃掉全部
+         剩余空间（分类少时「更多」仍贴右缘），又能收缩到可用宽（min-width:0
+         是 flex 子项可收缩的前提，缺了会被内容撑开把右侧「更多」挤出栏外）。 */
+      flex: 1 1 0;
+      min-width: 0;
+    }
+    .category-bar .category-pill {
+      padding-inline: 0.75rem;
+    }
+    .category-bar .category-bar-track,
+    .category-bar .category-scroll {
+      gap: 0.375rem;
     }
   }
 

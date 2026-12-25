@@ -783,7 +783,9 @@
   }
   @media (max-width: 767px) {
     .home-wallpaper-card {
-      width: min(calc(100vw - 2rem), 360px);
+      /* 占满可用宽 − 2rem（移动端根字号 14px ⇒ 左右各 14px），不再用 360px 封顶：
+         旧值在 393/430 等真机宽度下会把 hero 卡压窄居中、两侧留大片空白 */
+      width: calc(100vw - 2rem);
       padding: 1.7rem 1rem 0;
     }
     .home-wallpaper-card::after {
@@ -835,7 +837,9 @@
        只有 (0,1,0) 会被压掉 ⇒ 移动端的 note-in-mobile 与 translateX(-50%) 都不生效，
        便签贴到 left:50% 偏移处（2026-11-19 Standards 轴评审指出）。 */
     #banner-overlay.banner-entrance-ready .home-wallpaper-sticker--note {
-      inset: 8% auto auto 50% !important;
+      /* 下移到固定导航栏之下：原先 8%（≈44px）落进 navbar 带（高 4.5rem≈63px，
+         z-50 在 overlay 之上），便签顶部及胶带被导航条裁掉。 */
+      inset: calc(var(--navbar-height, 4.5rem) + 0.75rem) auto auto 50% !important;
       width: min(116px, 31vw);
       min-height: 54px;
       padding: 12px 8px 8px;
@@ -852,6 +856,13 @@
         opacity: 1;
         transform: translateX(-50%) rotate(4deg) translateY(0);
       }
+    }
+  }
+  /* 超窄屏（≤379px，如 360/320）：hero 标题折行后卡片变高、导航栏与卡片顶边之间
+     放不下便签，直接隐藏这张装饰便签，避免与卡片/导航栏重叠。 */
+  @media (max-width: 379.98px) {
+    #banner-overlay .home-wallpaper-sticker--note {
+      display: none;
     }
   }
   @media (prefers-reduced-motion: reduce) {

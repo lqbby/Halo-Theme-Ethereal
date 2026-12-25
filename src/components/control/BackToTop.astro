@@ -88,7 +88,8 @@ import { Icon } from "astro-icon/components";
         <span
           th:if="${btn.icon != null && btn.icon.value != null}"
           th:utext="${btn.icon.value}"
-          class="custom-btn-icon"></span>
+          class="custom-btn-icon"
+        ></span>
       </a>
     </div>
   </div>
@@ -109,14 +110,16 @@ import { Icon } from "astro-icon/components";
         cx="24"
         cy="24"
         r="19"
-        pathLength="100"></circle>
+        pathLength="100"
+      ></circle>
       <circle
         id="scroll-progress-circle-value"
         class="scroll-progress-circle__value"
         cx="24"
         cy="24"
         r="19"
-        pathLength="100"></circle>
+        pathLength="100"
+      ></circle>
     </svg>
     <span id="scroll-progress-circle-label">0%</span>
   </div>
@@ -416,6 +419,80 @@ import { Icon } from "astro-icon/components";
   .custom-btn-icon svg {
     width: 1.75rem;
     height: 1.75rem;
+  }
+
+  /* ── 手机端：悬浮按钮改底部 dock ─────────────────────────────────────────
+     右侧竖排按钮（3.5rem 宽 + right: 0.75rem）在手机宽度下必然压住正文栏：
+     正文栏已占满可用宽 − 左右各 14px，按钮放不进 14px 边距，只能盖在文字上。
+     改为底部通栏 dock（一行居中排列，按钮 3rem ≈ 44px 触控热区），正文右侧
+     不再被遮挡；#main-grid 同步加底部留白（见 MainGridLayout.astro），让页脚
+     和正文末尾能滚到 dock 上方。 */
+  @media (max-width: 767.98px) {
+    .floating-controls {
+      left: 0;
+      right: 0;
+      bottom: 0;
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.5rem 0.75rem calc(0.5rem + env(safe-area-inset-bottom, 0px));
+      background-color: var(--card-bg);
+      border-top: 1px solid var(--line-divider);
+      box-shadow: 0 -4px 16px -6px rgb(0 0 0 / 0.12);
+      pointer-events: auto;
+      transition: opacity var(--dur-swup, 200ms) ease;
+    }
+    :root.dark .floating-controls {
+      box-shadow: 0 -4px 16px -6px rgb(0 0 0 / 0.35);
+    }
+    /* 抽屉打开时收起 dock（components.css 里是 @layer components 规则，会被本
+       文件无分层声明压过，故同层这里显式再关一次 pointer-events） */
+    body.nav-menu-open .floating-controls {
+      pointer-events: none;
+    }
+    /* 没有任何可见按钮时（如首页顶部）不显示空 dock 条，只留进度环 */
+    .floating-controls:not(:has(.floating-btn:not(.hide))) {
+      background-color: transparent;
+      border-top-color: transparent;
+      box-shadow: none;
+      pointer-events: none;
+    }
+
+    .floating-controls .floating-btn {
+      position: relative;
+      right: auto;
+      bottom: auto !important;
+      flex: 0 0 auto;
+      font-size: 1.75rem;
+    }
+    .floating-controls .floating-btn.hide {
+      display: none;
+    }
+    .floating-controls .floating-btn .btn-card {
+      width: 3rem;
+      height: 3rem;
+    }
+
+    /* 进度环进 dock 行：JS 会写 inline bottom（按右侧按钮堆 rect 算），用
+       !important 压掉，尺寸与按钮对齐 */
+    .floating-controls .scroll-progress-circle {
+      position: relative;
+      right: auto;
+      bottom: auto !important;
+      flex: 0 0 auto;
+      width: 3rem;
+      height: 3rem;
+    }
+
+    /* 自定义按钮包装器同样进入 dock 行（JS 会写 inline bottom） */
+    .floating-controls .custom-btns-wrapper {
+      position: static !important;
+      bottom: auto !important;
+      flex-direction: row !important;
+      gap: 0.5rem !important;
+    }
   }
 
   /* 移动端目录弹窗（swup 容器，换页整容器替换自动关闭并重建 TOC）。
