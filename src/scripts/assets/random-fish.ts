@@ -226,7 +226,10 @@ import { toast } from "../../utils/toast";
       .catch(function (err) {
         clearTimer();
         console.warn("[random-fish] fetch friends page failed:", err);
-        toast("获取朋友圈文章失败，请稍后重试", "error");
+        toast(
+          t("page.friends.randomFishFailed", "获取朋友圈文章失败，请稍后重试"),
+          "error",
+        );
         stopSwing(btn);
       });
   }

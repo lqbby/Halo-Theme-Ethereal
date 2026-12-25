@@ -11,42 +11,8 @@ import { fetchWithTimeout } from "../../utils/fetch-timeout";
 // 直接读 window.i18nResources，不依赖全局助手已注入）
 import { t } from "../../utils/i18n";
 // 友链页脚本合并（构建产物：public/assets/links.bundle.js，源码在 src/scripts/assets/，esbuild 编译，勿手改产物）
-// 由 requirements / collapse / copy / link-apply / random-visit / link-filter 合并，各 IIFE 守卫独立保留；
+// 由 collapse / copy / link-apply / random-visit / link-filter 合并，各 IIFE 守卫独立保留；
 // link-apply 与 random-visit 的原 th:if 门控移除，改由内部守卫（元素不存在即不绑定/不执行）
-
-// 渲染友链须知和免责申明列表
-(function () {
-  function render() {
-    var lists = document.querySelectorAll(
-      ".requirements-list, .disclaimer-list",
-    );
-    lists.forEach(function (list) {
-      if (list.dataset.rendered) return;
-      list.dataset.rendered = "true";
-      var text = list.getAttribute("data-text");
-      if (text) {
-        var lines = text.split("\n");
-        lines.forEach(function (line) {
-          if (line.trim()) {
-            var li = document.createElement("li");
-            li.textContent = line.trim();
-            list.appendChild(li);
-          }
-        });
-      }
-    });
-  }
-
-  // 初始化
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", render);
-  } else {
-    render();
-  }
-
-  // 换页后重新渲染由 SwupScriptsPlugin 重执行覆盖；
-  // 原 swup:contentReplaced 监听删除（v3 事件名从未触发）。
-})();
 
 // 折叠面板交互（平滑展开/收起动画）
 (function () {
@@ -229,24 +195,42 @@ import { t } from "../../utils/i18n";
 (function () {
   var API_BASE = "/apis/api.link.halo.run/v1alpha1/link-applications";
 
-  // 稳定错误类型 → 展示文案（依据 plugin-links 文档按 status + type 判断）
+  // 稳定错误类型 → i18n 键与兜底文案（依据 plugin-links 文档按 status + type 判断）
   var ERROR_MESSAGES = {
-    "400 https://halo.run/probs/invalid-link-application":
+    "400 https://halo.run/probs/invalid-link-application": [
+      "page.links.applyErrorInvalid",
       "请检查申请内容是否填写正确",
-    "400 https://halo.run/probs/invalid-link-application-captcha":
+    ],
+    "400 https://halo.run/probs/invalid-link-application-captcha": [
+      "page.links.applyErrorCaptcha",
       "验证码错误或已过期，请重新输入",
-    "403 https://halo.run/probs/link-application-disabled": "友链申请暂未开放",
-    "409 https://halo.run/probs/duplicate-link-application":
+    ],
+    "403 https://halo.run/probs/link-application-disabled": [
+      "page.links.applyErrorDisabled",
+      "友链申请暂未开放",
+    ],
+    "409 https://halo.run/probs/duplicate-link-application": [
+      "page.links.applyErrorDuplicate",
       "该链接已经提交过申请，请勿重复提交",
-    "409 https://halo.run/probs/link-application-capacity-reached":
+    ],
+    "409 https://halo.run/probs/link-application-capacity-reached": [
+      "page.links.applyErrorCapacity",
       "待审核申请已满，请稍后再试",
-    "429 https://halo.run/probs/request-not-permitted":
+    ],
+    "429 https://halo.run/probs/request-not-permitted": [
+      "page.links.applyErrorRateLimited",
       "提交过于频繁，请稍后再试",
-    "503 https://halo.run/probs/link-application-unavailable":
+    ],
+    "503 https://halo.run/probs/link-application-unavailable": [
+      "page.links.applyErrorUnavailable",
       "服务暂时不可用，请稍后再试",
+    ],
   };
 
-  var DEFAULT_ERROR = "暂时无法提交，请稍后再试";
+  var DEFAULT_ERROR = [
+    "page.links.applyErrorDefault",
+    "暂时无法提交，请稍后再试",
+  ];
 
   // 状态挂 window 共享：本脚本会被 SwupScriptsPlugin 在换页时克隆重执行，
   // 新闭包必须操作同一份状态（监听器只在首次执行绑定一次，见文末守卫），
@@ -291,7 +275,10 @@ import { t } from "../../utils/i18n";
       .then(function (res) {
         // 插件对验证码生成限流（每 IP 每分钟 10 次），直接给简单提示
         if (res.status === 429) {
-          toast("操作太频繁，稍后再试", "error");
+          toast(
+            t("page.links.applyErrorRateLimited", "提交过于频繁，请稍后再试"),
+            "error",
+          );
           throw new Error("captcha-rate-limited");
         }
         if (!res.ok) throw new Error("captcha unavailable");
@@ -318,7 +305,10 @@ import { t } from "../../utils/i18n";
         if (img) img.removeAttribute("src");
         // 限流提示已在 429 分支给出，此处不再覆盖
         if (!err || err.message !== "captcha-rate-limited") {
-          toast("验证码加载失败，请稍后重试", "error");
+          toast(
+            t("page.links.applyErrorCaptchaLoad", "验证码加载失败，请稍后重试"),
+            "error",
+          );
         }
       });
   }
@@ -357,7 +347,10 @@ import { t } from "../../utils/i18n";
     if (submitBtn) {
       submitBtn.disabled = submitting;
       var text = submitBtn.querySelector(".link-apply-submit-text");
-      if (text) text.textContent = submitting ? "提交中..." : "提交申请";
+      if (text)
+        text.textContent = submitting
+          ? t("page.links.applySubmitting", "提交中...")
+          : t("page.links.applySubmit", "提交申请");
     }
     if (closeBtn) closeBtn.disabled = submitting;
   }
@@ -371,15 +364,27 @@ import { t } from "../../utils/i18n";
     var captchaCode = form.elements.captchaCode.value.trim();
 
     if (!url || !displayName) {
-      toast("请填写必填项（网站地址、网站名称）", "error");
+      toast(
+        t(
+          "page.links.applyErrorRequired",
+          "请填写必填项（网站地址、网站名称）",
+        ),
+        "error",
+      );
       return;
     }
     if (!captchaCode) {
-      toast("请输入验证码", "error");
+      toast(t("page.links.applyErrorCaptchaRequired", "请输入验证码"), "error");
       return;
     }
     if (!state.challengeId) {
-      toast("验证码加载失败，请点击验证码重试", "error");
+      toast(
+        t(
+          "page.links.applyErrorCaptchaRetry",
+          "验证码加载失败，请点击验证码重试",
+        ),
+        "error",
+      );
       return;
     }
 
@@ -413,7 +418,10 @@ import { t } from "../../utils/i18n";
     })
       .then(function (res) {
         if (res.status === 201) {
-          toast("申请已提交，请等待审核", "success");
+          toast(
+            t("page.links.applySuccess", "申请已提交，请等待审核"),
+            "success",
+          );
           form.reset();
           return;
         }
@@ -421,18 +429,20 @@ import { t } from "../../utils/i18n";
           .json()
           .then(function (problem) {
             var key = problem.status + " " + problem.type;
-            var text =
-              ERROR_MESSAGES[key] ||
-              (problem.detail ? String(problem.detail) : "") ||
-              DEFAULT_ERROR;
+            var mapped = ERROR_MESSAGES[key];
+            var text = mapped
+              ? t(mapped[0], mapped[1])
+              : problem.detail
+                ? String(problem.detail)
+                : t(DEFAULT_ERROR[0], DEFAULT_ERROR[1]);
             toast(text, "error");
           })
           .catch(function () {
-            toast(DEFAULT_ERROR, "error");
+            toast(t(DEFAULT_ERROR[0], DEFAULT_ERROR[1]), "error");
           });
       })
       .catch(function () {
-        toast(DEFAULT_ERROR, "error");
+        toast(t(DEFAULT_ERROR[0], DEFAULT_ERROR[1]), "error");
       })
       .finally(function () {
         setSubmitting(false);
@@ -489,6 +499,7 @@ import { t } from "../../utils/i18n";
       resetPageScrollLock();
       state.submitting = false;
       state.challengeId = null;
+      state.captchaCooldownUntil = 0;
       // 页面切换后模态框 DOM 被重建（图片无 src），需重新加载验证码
       state.captchaLoaded = false;
       // 新页面若仍渲染了申请模态框（links 页面），重新挂载到 body
@@ -621,44 +632,15 @@ import { t } from "../../utils/i18n";
   });
 })();
 
-// 友链就地筛选（搜索框 + 分组胶囊）：点击/输入即就地刷新卡片列表，不跳转、不重载。
-// 交互参考 cuteleaf/friends 的 friend-filter 自定义元素（点击分类胶囊就地重渲染 + 淡入）。
+// 友链就地搜索：输入即就地刷新卡片列表，不跳转、不重载。
+// 分组筛选由页头 FilterTabs 走服务端（/links?group=...）渲染，本脚本只处理搜索框。
 // 关键设计：
-//  - 分组筛选完全在客户端做 ⇒ 全部分组恒渲染（links.astro 已去掉 param.group 的 SSR 过滤），
-//    任何过滤状态都能就地还原，不受 URL 参数影响。
 //  - 卡片 = a[data-link-group]，分组区 = section[data-link-section]，均由 SSR 输出。
 //  - 事件委托 + guardOnce：Swup 换页后 DOM 重建，委托依然生效，逻辑只绑一次；
-//    换页后靠 astro:after-swap 把新页面重置回初始态（全部 + 空搜索）。
+//    换页后靠 astro:after-swap 把新页面重置回初始态（空搜索）。
 (function () {
   // 只绑一次：同 random-visit，不守卫会让多个闭包各持状态重复响应。
   if (guardOnce("link-filter")) return;
-
-  // 「全部」胶囊的哨兵值（与 SSR 的 data-link-group-filter="__all__" 对应）
-  var ALL = "__all__";
-
-  // 激活态样式由页面级 CSS 的 .link-chip.is-active 承担（见 links.astro <style is:global>），
-  // 这里只维护状态钩子与 aria-pressed。
-  function filterEl() {
-    return document.getElementById("links-filter");
-  }
-
-  function setActive(btn) {
-    var filter = filterEl();
-    if (!filter) return;
-    var chips = filter.querySelectorAll("[data-link-group-filter]");
-    for (var i = 0; i < chips.length; i++) {
-      var on = chips[i] === btn;
-      chips[i].classList.toggle("is-active", on);
-      chips[i].setAttribute("aria-pressed", on ? "true" : "false");
-    }
-  }
-
-  function currentGroup() {
-    var filter = filterEl();
-    if (!filter) return ALL;
-    var active = filter.querySelector("[data-link-group-filter].is-active");
-    return active ? active.getAttribute("data-link-group-filter") : ALL;
-  }
 
   // animate：true 才重播卡片入场动画（用户点击/输入触发）；
   // 初次挂载为 false，避免与页面 .onload-animation 的入场动画打架。
@@ -666,7 +648,6 @@ import { t } from "../../utils/i18n";
     var grid = document.getElementById("links-grid");
     if (!grid) return;
 
-    var group = currentGroup();
     var input = document.getElementById("links-search");
     var query = ((input && input.value) || "").trim().toLowerCase();
 
@@ -679,7 +660,6 @@ import { t } from "../../utils/i18n";
     for (var s = 0; s < sections.length; s++) {
       var section = sections[s];
       var groupName = section.getAttribute("data-link-section") || "";
-      var groupOk = group === ALL || group === groupName;
       var cards = section.querySelectorAll("a[data-link-group]");
       var shown = 0;
 
@@ -692,7 +672,7 @@ import { t } from "../../utils/i18n";
           " " +
           groupName
         ).toLowerCase();
-        var match = groupOk && (!query || haystack.indexOf(query) !== -1);
+        var match = !query || haystack.indexOf(query) !== -1;
 
         if (match) {
           card.style.display = "";
@@ -707,7 +687,7 @@ import { t } from "../../utils/i18n";
         }
       }
 
-      section.style.display = groupOk && shown > 0 ? "" : "none";
+      section.style.display = shown > 0 ? "" : "none";
       visibleTotal += shown;
     }
 
@@ -725,15 +705,11 @@ import { t } from "../../utils/i18n";
     if (empty) empty.classList.toggle("hidden", visibleTotal > 0);
   }
 
-  // 重置为新页面初始态：首个胶囊 =「全部」（SSR 默认），搜索清空
+  // 重置为新页面初始态：搜索清空
   function reset() {
-    var filter = filterEl();
-    if (!filter) return;
-    var chips = filter.querySelectorAll("[data-link-group-filter]");
-    if (!chips.length) return;
-    setActive(chips[0]);
     var input = document.getElementById("links-search");
-    if (input) input.value = "";
+    if (!input) return;
+    input.value = "";
     applyFilter(false);
   }
 
@@ -748,15 +724,7 @@ import { t } from "../../utils/i18n";
         input.focus();
       }
       applyFilter(true);
-      return;
     }
-    var btn = target.closest("[data-link-group-filter]");
-    if (!btn) return;
-    var filter = filterEl();
-    if (!filter || !filter.contains(btn)) return;
-    e.preventDefault();
-    setActive(btn);
-    applyFilter(true);
   });
 
   document.addEventListener("input", function (e) {

@@ -88,7 +88,8 @@ import { assetVersion } from "../utils/asset-version";
         object-fit: cover;
       }
       .links-avatar + .links-avatar,
-      .links-avatar + .links-avatar-more {
+      .links-avatar + .links-avatar-more,
+      .links-avatar-more + .links-avatar-more {
         margin-left: -1rem;
       }
       @media (min-width: 561px) {
@@ -97,6 +98,9 @@ import { assetVersion } from "../utils/asset-version";
           + .links-avatar,
         .links-avatars:not(:has(.links-avatar:nth-child(13))):hover
           .links-avatar
+          + .links-avatar-more,
+        .links-avatars:not(:has(.links-avatar:nth-child(13))):hover
+          .links-avatar-more
           + .links-avatar-more {
           margin-left: -0.375rem;
         }
@@ -125,6 +129,37 @@ import { assetVersion } from "../utils/asset-version";
         user-select: none;
         transition: margin-left 0.3s cubic-bezier(0.4, 0, 0.2, 1);
       }
+      /* 各断点隐藏的头像数不同：+N 渲染四份，只显示当前断点对应的一份，
+         保证「可见头像数 + N」恒等于总数（CSS 隐藏头像的断点与下方规则一致） */
+      .links-avatar-more--md,
+      .links-avatar-more--lg,
+      .links-avatar-more--xl {
+        display: none;
+      }
+      @media (min-width: 561px) {
+        .links-avatar-more--sm {
+          display: none;
+        }
+        .links-avatar-more--md {
+          display: grid;
+        }
+      }
+      @media (min-width: 768px) {
+        .links-avatar-more--md {
+          display: none;
+        }
+        .links-avatar-more--lg {
+          display: grid;
+        }
+      }
+      @media (min-width: 1024px) {
+        .links-avatar-more--lg {
+          display: none;
+        }
+        .links-avatar-more--xl {
+          display: grid;
+        }
+      }
       @media (max-width: 1023px) {
         .links-avatar:nth-child(n + 17) {
           display: none;
@@ -147,8 +182,10 @@ import { assetVersion } from "../utils/asset-version";
         }
         .links-avatar + .links-avatar,
         .links-avatar + .links-avatar-more,
+        .links-avatar-more + .links-avatar-more,
         .links-avatars:hover .links-avatar + .links-avatar,
-        .links-avatars:hover .links-avatar + .links-avatar-more {
+        .links-avatars:hover .links-avatar + .links-avatar-more,
+        .links-avatars:hover .links-avatar-more + .links-avatar-more {
           margin-left: -0.75rem;
         }
         .links-avatar-more {
@@ -166,6 +203,12 @@ import { assetVersion } from "../utils/asset-version";
         .links-avatar,
         .links-avatar-more {
           transition: none;
+        }
+        .links-avatar:hover {
+          transform: none;
+        }
+        .random-visit-btn.spinning .random-visit-icon {
+          animation: none;
         }
       }
 
@@ -346,14 +389,14 @@ import { assetVersion } from "../utils/asset-version";
   <section class="card-base onload-animation mb-4 px-6 py-6 md:px-9">
     <div
       th:if="${not #lists.isEmpty(groups) and theme.config?.links?.features?.enable_random_visit != false}"
-      th:with="rawAvatarMax=${#strings.isEmpty(theme.config?.links?.features?.avatar_max) ? 10 : #conversions.convert(theme.config?.links?.features?.avatar_max, 'java.lang.Integer')}, avatarMax=${rawAvatarMax > 20 ? 20 : (rawAvatarMax < 1 ? 1 : rawAvatarMax)}, allTotal=${(#aggregates.sum(groups.![links == null ? 0 : links.size()]) ?: 0)}"
+      th:with="rawAvatarMax=${theme.config?.links?.features?.avatar_max == null ? 10 : (('' + theme.config?.links?.features?.avatar_max) matches '-?\d+' ? #conversions.convert(theme.config?.links?.features?.avatar_max, 'java.lang.Integer') : 10)}, avatarMax=${rawAvatarMax > 20 ? 20 : (rawAvatarMax < 1 ? 1 : rawAvatarMax)}, smMax=${avatarMax > 8 ? 8 : avatarMax}, mdMax=${avatarMax > 12 ? 12 : avatarMax}, lgMax=${avatarMax > 16 ? 16 : avatarMax}, allTotal=${(#aggregates.sum(groups.![links == null ? 0 : links.size()]) ?: 0)}"
       class="links-toolbar mb-4"
     >
       <div th:if="${allTotal > 0}" class="links-avatars" aria-hidden="true">
         <div
           th:each="group, groupStat : ${groups}"
           th:if="${(#lists.isEmpty(param.group) or #lists.contains(param.group, group.spec.displayName)) and not #lists.isEmpty(group.links)}"
-          th:with="groupOffset=${#lists.isEmpty(param.group) and groupStat.index > 0 ? (#aggregates.sum(groups.subList(0, groupStat.index).![links == null ? 0 : links.size()]) ?: 0) : 0}"
+          th:with="groupOffset=${#lists.isEmpty(param.group) and groupStat.index > 0 ? (#aggregates.sum(groups.subList(0, groupStat.index).![links == null ? 0 : links.size()]) ?: 0) : 0}, groupTotal=${#lists.size(group.links)}"
           th:remove="tag"
         >
           <span
@@ -373,14 +416,44 @@ import { assetVersion } from "../utils/asset-version";
             ></span>
           </span>
           <span
-            th:if="${not #lists.isEmpty(param.group) and #lists.size(group.links) > avatarMax}"
-            class="links-avatar-more"
-            th:text="|+${#lists.size(group.links) - avatarMax}|"
+            th:if="${not #lists.isEmpty(param.group) and groupTotal > smMax}"
+            class="links-avatar-more links-avatar-more--sm"
+            th:text="|+${groupTotal - smMax}|"
+          ></span>
+          <span
+            th:if="${not #lists.isEmpty(param.group) and groupTotal > mdMax}"
+            class="links-avatar-more links-avatar-more--md"
+            th:text="|+${groupTotal - mdMax}|"
+          ></span>
+          <span
+            th:if="${not #lists.isEmpty(param.group) and groupTotal > lgMax}"
+            class="links-avatar-more links-avatar-more--lg"
+            th:text="|+${groupTotal - lgMax}|"
+          ></span>
+          <span
+            th:if="${not #lists.isEmpty(param.group) and groupTotal > avatarMax}"
+            class="links-avatar-more links-avatar-more--xl"
+            th:text="|+${groupTotal - avatarMax}|"
           ></span>
         </div>
         <span
+          th:if="${#lists.isEmpty(param.group) and allTotal > smMax}"
+          class="links-avatar-more links-avatar-more--sm"
+          th:text="|+${allTotal - smMax}|"
+        ></span>
+        <span
+          th:if="${#lists.isEmpty(param.group) and allTotal > mdMax}"
+          class="links-avatar-more links-avatar-more--md"
+          th:text="|+${allTotal - mdMax}|"
+        ></span>
+        <span
+          th:if="${#lists.isEmpty(param.group) and allTotal > lgMax}"
+          class="links-avatar-more links-avatar-more--lg"
+          th:text="|+${allTotal - lgMax}|"
+        ></span>
+        <span
           th:if="${#lists.isEmpty(param.group) and allTotal > avatarMax}"
-          class="links-avatar-more"
+          class="links-avatar-more links-avatar-more--xl"
           th:text="|+${allTotal - avatarMax}|"
         ></span>
       </div>
@@ -869,8 +942,8 @@ import { assetVersion } from "../utils/asset-version";
     </div>
   </div>
 
-  <!-- 友链页脚本（I27）：由 requirements/collapse/copy/link-apply/random-visit/search
-       六个脚本合并为单请求；link-apply 与 random-visit 的原 th:if 门控改由脚本内部守卫
+  <!-- 友链页脚本（I27）：由 collapse/copy/link-apply/random-visit/search
+       五个脚本合并为单请求；link-apply 与 random-visit 的原 th:if 门控改由脚本内部守卫
        （按钮/模态框不存在即不绑定，行为等价，见 links.bundle.js 各 IIFE 注释） -->
   <script
     src={`${import.meta.env.BASE_URL.replace(/\/+$/, "")}/assets/links.bundle.js?v=${assetVersion("assets/links.bundle.js")}`}

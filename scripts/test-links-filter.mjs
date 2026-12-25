@@ -1,11 +1,9 @@
-// 友链页「就地筛选」桩测（jsdom 真执行内联/打包脚本）
+// 友链页「就地搜索」桩测（jsdom 真执行内联/打包脚本）
 //
-// 目的：在不部署、不截图的前提下，证明 links 页的就地筛选（搜索框 + 分组胶囊）
-// 在**真实渲染出的友链 DOM** 上行为正确：
+// 目的：在不部署、不截图的前提下，证明 links 页的就地搜索在**真实渲染出的友链 DOM** 上行为正确：
 //   - 初始：全部分组的卡片可见
-//   - 点分组胶囊：只显示该分组，其他分组区整体隐藏（不跳转、不重载）
 //   - 搜索：按「卡片全文 + 所属分组名」匹配，无结果显示空态块
-//   - 组合：分组胶囊 + 搜索同时生效
+//   - 清空搜索恢复全部卡片
 //
 // 桩来源：线上真实友链页 HTML（SITE，默认 https://www.lqbby.com/links）
 //   —— 卡片是 SSR 渲染的，与主题产出结构一致，比手写 stub 更可信。
@@ -83,25 +81,12 @@ function prepare(dom, html) {
   grid.appendChild(clone);
   groupNames.push(CLONE);
 
-  // 搜索框 + 分组胶囊（与 links.astro SSR 结构一致）
+  // 搜索框（与 links.astro SSR 结构一致）
   const block = document.createElement("div");
   block.className = "mb-6";
   block.innerHTML =
     '<div class="links-search mb-3">' +
     '<input id="links-search" type="text" class="links-search-input" placeholder="搜索友链..."/>' +
-    "</div>" +
-    '<div id="links-filter" class="flex flex-wrap gap-2">' +
-    [null, ...groupNames]
-      .map((name, i) => {
-        const value = name === null ? "__all__" : name;
-        const label = name === null ? "全部" : name;
-        return `<button type="button" class="btn-card link-chip${
-          i === 0 ? " is-active" : ""
-        } h-9" data-link-group-filter="${value}" aria-pressed="${
-          i === 0 ? "true" : "false"
-        }">${label}</button>`;
-      })
-      .join("") +
     "</div>";
   grid.parentNode.insertBefore(block, grid);
 
@@ -148,12 +133,6 @@ function emptyHidden(dom) {
     .getElementById("links-empty")
     .classList.contains("hidden");
 }
-function clickChip(dom, value) {
-  const btn = dom.window.document.querySelector(
-    `[data-link-group-filter="${value}"]`,
-  );
-  btn.dispatchEvent(new dom.window.MouseEvent("click", { bubbles: true }));
-}
 function typeSearch(dom, text) {
   const input = dom.window.document.getElementById("links-search");
   input.value = text;
@@ -183,36 +162,11 @@ check("初始·可见卡片", visibleCards(dom).length, allCards);
 check("初始·可见分组区", visibleSections(dom).length, 2);
 check("初始·空态隐藏", emptyHidden(dom), true);
 
-// 2) 点第一个分组胶囊 → 只留该组
-clickChip(dom, FIRST);
-check(`点「${FIRST}」·可见卡片`, visibleCards(dom).length, perGroup);
-check(`点「${FIRST}」·可见分组区`, visibleSections(dom).length, 1);
-check(
-  `点「${FIRST}」·可见区名正确`,
-  visibleSections(dom)[0].getAttribute("data-link-section"),
-  FIRST,
-);
-
-// 3) 换第二个分组
-clickChip(dom, CLONE);
-check(`点「${CLONE}」·可见卡片`, visibleCards(dom).length, perGroup);
-
-// 4) 回到全部
-clickChip(dom, "__all__");
-check("回「全部」·可见卡片", visibleCards(dom).length, allCards);
-check(
-  "回「全部」·aria-pressed 正确",
-  dom.window.document
-    .querySelector('[data-link-group-filter="__all__"]')
-    .getAttribute("aria-pressed"),
-  "true",
-);
-
-// 5) 搜索：按分组名命中第二个分组（haystack 含分组名）
+// 2) 搜索：按分组名命中第二个分组（haystack 含分组名）
 typeSearch(dom, CLONE);
 check(`搜索「${CLONE}」·可见卡片`, visibleCards(dom).length, perGroup);
 
-// 6) 搜索真实卡片名（从 DOM 动态取第一个卡片名）
+// 3) 搜索真实卡片名（从 DOM 动态取第一个卡片名）
 const sampleName = dom.window.document
   .querySelector("a[data-link-group] .font-bold, a[data-link-group] div")
   .textContent.trim();
@@ -223,25 +177,19 @@ check(
   true,
 );
 
-// 7) 无结果 → 空态出现
+// 4) 无结果 → 空态出现
 typeSearch(dom, "zzz_绝不存在的关键词_qqq");
 check("搜索无结果·可见卡片", visibleCards(dom).length, 0);
 check("搜索无结果·可见分组区", visibleSections(dom).length, 0);
 check("搜索无结果·空态显示", emptyHidden(dom), false);
 
-// 8) 清空搜索 → 恢复
+// 5) 清空搜索 → 恢复
 typeSearch(dom, "");
 check("清空搜索·可见卡片", visibleCards(dom).length, allCards);
 
-// 9) 组合：分组胶囊 + 搜索无结果
-clickChip(dom, FIRST);
-typeSearch(dom, "zzz_绝不存在的关键词_qqq");
-check("组合（分组+无结果）·可见卡片", visibleCards(dom).length, 0);
-check("组合（分组+无结果）·空态显示", emptyHidden(dom), false);
-
 console.log(
   failures === 0
-    ? "\n✔ 友链就地筛选桩测全部通过"
+    ? "\n✔ 友链就地搜索桩测全部通过"
     : `\n✖ 有 ${failures} 项未通过`,
 );
-process.exitCode = (failures === 0 ? 0 : 1);
+process.exitCode = failures === 0 ? 0 : 1;
